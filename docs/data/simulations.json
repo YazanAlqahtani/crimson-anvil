@@ -1,0 +1,1905 @@
+[
+ {
+  "id": "cylinder_validation",
+  "title": "Cylinder validation checks at Reynolds number 100",
+  "kind": "simulation",
+  "status": "partly failed (first attempt crashed, repeat finished)",
+  "dates": "2026-11-12",
+  "summary": "The first flow simulations Rumh ran: water flowing past a 10 mm cylinder at 0.01 m/s, a textbook case with published answers, used to check that the CFD tools give sensible numbers. The Reynolds number (flow speed x diameter / viscosity, which sets the flow regime) is 100. The first attempt crashed before it started; the repeat in OpenFOAM gave a drag coefficient Cd of 1.394 and a Strouhal number St of 0.162 (published: Cd 1.33 to 1.40, St 0.164), and the same case in SOLIDWORKS Flow Simulation gave a coarser answer, Cd 1.219 and St 0.135.",
+  "facts": [
+   [
+    "Terms",
+    "Cd = drag coefficient (drag force made dimensionless). Cl = lift coefficient (sideways force); 'Cl rms' is the size of its fluctuation. St = Strouhal number = shedding frequency x diameter / speed, the dimensionless rate at which vortices peel off the cylinder."
+   ],
+   [
+    "Case (all three runs)",
+    "Cylinder diameter 0.01 m, speed 0.01 m/s, water at 293.15 K and 101325 Pa from CoolProp (density 998.21 kg/m3, viscosity 1.0016e-3 Pa s), Reynolds number 99.66, laminar"
+   ],
+   [
+    "check_re100",
+    "OpenFOAM, coarse mesh, 80 flow times requested. State left as 'running / starting' with no results: the solver process crashed on import (see failures). Started 2026-11-12 08:01"
+   ],
+   [
+    "check_re100_2",
+    "OpenFOAM v2606, coarse mesh 4,592 cells, 2,624 time steps, 80 s simulated, analysed from 40.0 s (6.5 shedding cycles). Cd 1.394, Cl rms 0.256, shedding at 0.1624 Hz, St 0.162. Against typical measured values: Cd -4.9 %, St -2.7 %. Wall time about 20 s. State: finished (12:12)"
+   ],
+   [
+    "fs_re100",
+    "SOLIDWORKS Flow Simulation 2024, 2D, 558 time steps, 120.5 s simulated, analysed from 60.6 s (8.1 cycles). Cd 1.219, Cl rms 0.114, shedding at 0.1346 Hz, St 0.135. Against typical measured values: Cd -16.8 %, St -19.3 %. Wall time about 76 s. State: finished (12:26), with four warnings"
+   ],
+   [
+    "Published values quoted in the README",
+    "At Re = 100: Cd 1.33 to 1.40, St 0.164. The README records OpenFOAM in 2D and 3D both giving Cd 1.39 and St 0.163"
+   ],
+   [
+    "README check at Re 10 000 (25 mm cylinder, 0.4 m/s water)",
+    "2D, medium mesh, k-omega SST: Cd 1.69, St 0.248, 8 min on 1 core. 3D, coarse mesh, DDES: Cd 1.44, St 0.201, 18 min on 7 cores. Measured: Cd about 1.0 to 1.2, St about 0.20. The run folders for these two runs are not among the 129 entries in output/cfd"
+   ],
+   [
+    "Rig Reynolds number script",
+    "output/viv_rig_reynolds.py computes Re for a 25 mm cylinder at 0.4 m/s in water at 20 degC (density x speed x diameter / viscosity, CoolProp properties or table values 998.2 kg/m3 and 1.002e-3 Pa s). Its printed result is not stored"
+   ],
+   [
+    "Known limits (README)",
+    "The cylinder is fixed, smooth and rigid; the span is periodic (no end effects, no free surface). Flow Simulation is 2D only and uses its installed validation example's own mesh and run length"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-11-12 08:01",
+    "what": "check_re100 is started in OpenFOAM. The run process dies on import; status.json stays at 'running / starting' with the heartbeat equal to the start time."
+   },
+   {
+    "when": "2026-11-12 12:12",
+    "what": "After the import fix the same case is run again as check_re100_2 and finishes in about 20 seconds: Cd 1.394, St 0.162."
+   },
+   {
+    "when": "2026-11-12 12:24 to 12:26",
+    "what": "fs_re100 repeats the case in SOLIDWORKS Flow Simulation, by re-using the cylinder validation example installed with it and rescaling the answer: Cd 1.219, St 0.135."
+   }
+  ],
+  "failures": [
+   {
+    "what": "check_re100 never ran. The run process stopped with 'ImportError: cannot import name mesh_plan from partially initialized module jarvis.cfd.openfoam_case (most likely due to a circular import)'. Because the process died before it could write anything, status.json still says state 'running', stage 'starting'.",
+    "cause": "A circular import: jarvis.cfd.specs imported jarvis.tools.flow at module top, which loads jarvis.tools, which imports the CFD tools, which import openfoam_case again while it is half loaded.",
+    "fix": "specs.py now imports from jarvis.tools.flow inside the function instead of at the top of the module (recorded as a standing rule in CLAUDE.md). The repeat run check_re100_2, four hours later, finished normally.",
+    "source": "output/cfd/check_re100/run.log; CLAUDE.md (Gotchas, circular import)"
+   },
+   {
+    "what": "The Flow Simulation answer is well off the published values (Cd 1.219 against 1.33 to 1.40, St 0.135 against 0.164), and the run warns that the lift oscillation was still growing when it ended.",
+    "cause": "Flow Simulation cannot build a project from nothing through automation, so Rumh re-uses the installed cylinder validation example at the same Reynolds number and rescales the result. The mesh, run length and turbulence treatment are the example's own; quality, flow_times and turbulence_model do not apply.",
+    "fix": "Not fixed; recorded as a limit. The run's own warning says to expect a coarser answer than OpenFOAM, and OpenFOAM is the default backend. The part was left open and unsaved in SolidWorks.",
+    "source": "output/cfd/fs_re100/status.json; README.md (Simulating flow (CFD))"
+   },
+   {
+    "what": "Known limit: 2D simulations over-predict drag and Strouhal number at high Reynolds number (at Re 10 000: Cd 1.69 in 2D against 1.44 in 3D and about 1.0 measured).",
+    "cause": "Above a Reynolds number of about 190 a real wake becomes three-dimensional, which a 2D simulation cannot show.",
+    "fix": "Use 3D when the numbers matter; the README notes the 3D coarse-mesh drag is still high and that medium and fine 3D meshes had not been run.",
+    "source": "README.md (Simulating flow (CFD)); CLAUDE.md (Gotchas)"
+   },
+   {
+    "what": "Known limit: OpenFOAM on Windows will not run without Microsoft MPI 10's msmpi.dll, even on one core. The DLL shipped with SolidWorks Simulation (MS-MPI 9) does not work.",
+    "cause": "The Windows build of OpenFOAM is linked against MS-MPI 10.",
+    "fix": "The OpenFOAM backend looks in OpenFOAM\\thirdParty\\msmpi first; the README says to install MS-MPI or put msmpi.dll, mpiexec.exe and smpd.exe there.",
+    "source": "CLAUDE.md (Gotchas); HANDOFF.md (CFD notes); README.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/cylinder_validation/01_wake_re100_openfoam.jpg",
+    "caption": "check_re100_2: vorticity behind the cylinder at t = 80 s (Re 99.66, OpenFOAM). Alternating red and blue patches are the vortices shed from each side.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/cylinder_validation/02_forces_re100_openfoam.jpg",
+    "caption": "check_re100_2: drag and lift coefficient against time and the lift spectrum. The shaded half is the part analysed: mean Cd 1.394, shedding at 0.1624 Hz (St 0.162).",
+    "failed": false
+   },
+   {
+    "src": "docs/img/cylinder_validation/03_forces_re100_flow_simulation.jpg",
+    "caption": "fs_re100: the same case in SOLIDWORKS Flow Simulation 2024. Mean Cd 1.219, St 0.135; the lift oscillation is still growing at the end of the run, as its warning says.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/cfd/check_re100/case.json",
+   "output/cfd/check_re100/status.json",
+   "output/cfd/check_re100/run.log",
+   "output/cfd/check_re100_2/status.json",
+   "output/cfd/fs_re100/status.json",
+   "output/viv_rig_reynolds.py",
+   "README.md",
+   "CLAUDE.md"
+  ]
+ },
+ {
+  "id": "pipeline_flow",
+  "title": "Pipeline flow cases (both failed)",
+  "kind": "simulation",
+  "status": "failed",
+  "dates": "2026-11-12",
+  "summary": "Two attempts to simulate water flowing at 1 m/s across a 50 mm pipe with SOLIDWORKS Flow Simulation, one in 3D and one in 2D. Both failed within seconds and produced no results: the 3D request was refused because that backend is 2D only, and the 2D request died when SolidWorks threw an error while loading the Flow Simulation add-in.",
+  "facts": [
+   [
+    "Case",
+    "Cylinder (pipe) diameter 0.05 m, speed 1.0 m/s, water at 293.15 K and 101325 Pa (density 998.21 kg/m3, viscosity 1.0016e-3 Pa s), 150 flow times requested"
+   ],
+   [
+    "Reynolds number",
+    "Not recorded in the results (both runs failed). From the case.json values, speed x diameter x density / viscosity is about 49,800"
+   ],
+   [
+    "pipeline_flow",
+    "Backend SOLIDWORKS Flow Simulation, 3D, span 1.0 m, medium mesh, k-omega SST DDES. State: failed about 1 s after the start (20:27)"
+   ],
+   [
+    "pipeline_flow_2d",
+    "Backend SOLIDWORKS Flow Simulation, 2D, medium mesh, k-omega SST. State: failed about 7 s after the start (20:27)"
+   ],
+   [
+    "Results",
+    "None (no Cd, Cl or St, no pictures)"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-11-12 20:27",
+    "what": "pipeline_flow (3D) is started with the SolidWorks backend and refused at once."
+   },
+   {
+    "when": "2026-11-12 20:27",
+    "what": "pipeline_flow_2d is started three seconds later with the same backend in 2D; SolidWorks raises a COM error while loading the Flow Simulation add-in."
+   },
+   {
+    "when": "2026-11-12 21:17",
+    "what": "The next cylinder runs on record (the VIV rig runs viv_bare_*) use OpenFOAM instead."
+   }
+  ],
+  "failures": [
+   {
+    "what": "pipeline_flow failed with 'The Flow Simulation backend is 2D only. Use backend=openfoam for a 3D simulation.'",
+    "cause": "A 3D run (span 1.0 m, DDES) was requested from the SolidWorks Flow Simulation backend, which only works by re-using an installed 2D validation example.",
+    "fix": "No repeat under this name is on record. The error message itself names the cure (OpenFOAM for 3D); the limit is documented in README.md and CLAUDE.md.",
+    "source": "output/cfd/pipeline_flow/status.json; output/cfd/pipeline_flow/run.log"
+   },
+   {
+    "what": "pipeline_flow_2d failed with 'SOLIDWORKS Flow Simulation call failed: com_error(-2147417851, The server threw an exception.)'. The traceback shows the error came from sw.LoadAddIn on the Flow Simulation add-in DLL (FW03.dll).",
+    "cause": "SolidWorks threw an exception while loading the Flow Simulation add-in. Why it did is not recorded.",
+    "fix": "Not recorded. No repeat of this case exists in output/cfd.",
+    "source": "output/cfd/pipeline_flow_2d/status.json; output/cfd/pipeline_flow_2d/run.log"
+   }
+  ],
+  "images": [],
+  "files": [
+   "output/cfd/pipeline_flow/case.json",
+   "output/cfd/pipeline_flow/status.json",
+   "output/cfd/pipeline_flow/run.log",
+   "output/cfd/pipeline_flow_2d/case.json",
+   "output/cfd/pipeline_flow_2d/status.json",
+   "output/cfd/pipeline_flow_2d/run.log"
+  ]
+ },
+ {
+  "id": "viv_first_runs",
+  "title": "First VIV rig runs: bare cylinder in 2D and 3D, a hand-built strake case, and the wake animation",
+  "kind": "simulation",
+  "status": "finished, with one failed meshing attempt, one restart and a faulty video",
+  "dates": "2026-11-12 to 2026-11-13",
+  "summary": "The first simulations for the vortex-induced-vibration (VIV) project: a fixed 25 mm cylinder in seawater at the test rig's speeds, in 2D at three speeds and in 3D at 0.10 m/s, plus a 3D case with three helical strakes (spiral fins) that Rumh built by hand because the cylinder tool could not yet model devices. In 3D the bare cylinder gave a drag coefficient Cd of 1.342 and a Strouhal number St of 0.205; the strakes cut the fluctuating lift by about 98 % and raised the mean drag by about 30 %, though that run was cut short and is not statistically settled. The runs were then continued for a few seconds to make a wake animation whose mp4 was reported faulty.",
+  "facts": [
+   [
+    "Terms",
+    "Reynolds number Re = speed x diameter / kinematic viscosity. Cd = mean drag coefficient. Cl rms = size of the fluctuating sideways (lift) force coefficient, the forcing that drives VIV. St = Strouhal number = shedding frequency x diameter / speed. D/U = one 'flow time', the time the stream takes to travel one diameter"
+   ],
+   [
+    "Common set-up",
+    "Fixed cylinder, D = 25 mm, seawater density 1025 kg/m3, viscosity 0.0009635 Pa s (kinematic 9.4e-7 m2/s), OpenFOAM v2606, 150 flow times requested"
+   ],
+   [
+    "viv_bare_U003 (2D)",
+    "0.03 m/s, Re 798, laminar, medium mesh 12,048 cells, 1 core: Cd 1.504, Cl rms 0.965, St 0.230 (0.276 Hz). Finished in about 5 min"
+   ],
+   [
+    "viv_bare_U010 (2D)",
+    "0.10 m/s, Re 2660, k-omega SST, medium mesh 12,816 cells, 1 core: Cd 1.510, Cl rms 1.018, St 0.236 (0.944 Hz). Finished in about 10 min"
+   ],
+   [
+    "viv_bare_U020 (2D)",
+    "0.20 m/s, Re 5319, k-omega SST, medium mesh 13,200 cells, 1 core: Cd 1.625, Cl rms 1.172, St 0.244 (1.952 Hz). Finished in about 12 min"
+   ],
+   [
+    "viv_bare_3d_U010 (3D)",
+    "0.10 m/s, Re 2660, k-omega SST DDES, coarse mesh 111,552 cells, span 78.5 mm (3.14 D), 7 cores: Cd 1.342, Cl rms 0.766, St 0.205 (0.818 Hz). Finished in about 28 min, with a warning that the lift oscillation was still changing at the end"
+   ],
+   [
+    "viv_strakes_3d_U010 (3D, hand-built)",
+    "0.10 m/s, Re 2660, k-omega SST DDES, 675,626 cells (no prism layers), span one strake pitch 437.5 mm with cyclic ends, 12 then 18 cores: Cd 1.75, Cl rms 0.018, no clear shedding peak (St not defined). 20 s of flow = 80 D/U, averaged over 6 to 20 s. Total about 2.1 h"
+   ],
+   [
+    "Strake geometry",
+    "3-start helical strakes, fin height 6.25 mm (0.25 D), thickness 1.25 mm (0.05 D), pitch 437.5 mm (17.5 D), right-handed"
+   ],
+   [
+    "2D against typical measured values",
+    "Cd +34.7 % (0.03 m/s), +43.5 % (0.10 m/s), +57.4 % (0.20 m/s); St +19.2 %, +20.1 %, +23.7 %"
+   ],
+   [
+    "3D against typical measured values",
+    "viv_bare_3d_U010: Cd +27.6 %, St +4.1 %"
+   ],
+   [
+    "Strakes against the bare 3D run",
+    "rms lift about 98 % lower (0.018 against 0.77); mean drag about 30 % higher (1.75 against 1.34), part of it from the larger projected width (1.5 D at the fin tips)"
+   ],
+   [
+    "Strake mesh quality",
+    "checkMesh 'Mesh OK': max non-orthogonality 64.5, max skewness 2.86; y+ on the cylinder average 2.2, max 9.9; fins about 1.6 cells thick"
+   ],
+   [
+    "Wake animation",
+    "Each of the five runs was continued (2 to 11 s of flow, 21 s to 26 min of computing) and sampled; output viv_wakes_10s.gif (125 frames, 640 x 1024, 13.7 MB), viv_wakes_10s.mp4 (250 frames at 25 fps, 640 x 480, 0.59 MB) and viv_wakes_last_frame.png"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-11-12 21:17",
+    "what": "The three 2D bare-cylinder runs start through the cfd_cylinder_flow tool; all finish by 21:28."
+   },
+   {
+    "when": "2026-11-12 21:18 to 21:46",
+    "what": "viv_bare_3d_U010 runs in 3D on 7 cores."
+   },
+   {
+    "when": "2026-11-12 21:20",
+    "what": "First attempt to mesh the strake case fails in snappyHexMesh after 2 seconds; the second attempt 35 seconds later succeeds (49 s)."
+   },
+   {
+    "when": "2026-11-12 21:22 to 21:38",
+    "what": "The strake solve runs on 12 cores up to t = 0.642 s, then is stopped cleanly to free cores for the bare 3D run."
+   },
+   {
+    "when": "2026-11-12 21:47 to 23:33",
+    "what": "The strake solve is resumed on 18 cores and runs to t = 20 s (6,361 s of computing). The planned end time of 37.5 s was cut to 20 s."
+   },
+   {
+    "when": "2026-11-13 04:06",
+    "what": "Post-processing writes results.md, the force plot and the lift spectrum for the strake case."
+   },
+   {
+    "when": "2026-11-13 04:09 to 04:38",
+    "what": "All five runs are continued for a few seconds and sampled for the wake animation; the first mp4 is made at about 04:40."
+   },
+   {
+    "when": "2026-11-13 (before a restart)",
+    "what": "A handoff note records that viv_wakes_10s.mp4 'has a problem that needs fixing'; the fault itself was not written down."
+   },
+   {
+    "when": "2026-11-13 12:33",
+    "what": "The gif, the mp4 and the last-frame picture are rendered again (render_hq.log)."
+   }
+  ],
+  "failures": [
+   {
+    "what": "The first snappyHexMesh run for the strake case failed after 2 seconds on 12 cores: 'job aborted ... application aborted, aborting MPI_COMM_WORLD, error 1' (abort code 1).",
+    "cause": "Not recorded. run.log keeps only the MPI abort message; the mesher's own log was overwritten by the second attempt.",
+    "fix": "The case was prepared again and meshed 35 seconds later; snappyHexMesh then finished in 49 s and checkMesh reported 'Mesh OK' (675,626 cells).",
+    "source": "output/cfd/viv_strakes_3d_U010/run.log"
+   },
+   {
+    "what": "The strake run was stopped at t = 0.642 s and restarted, and its end time was cut from 37.5 s to 20 s. The result is not statistically converged: Cd was still falling (1.79 in the first half of the averaging window, 1.71 in the second) and the lift is dominated by a slowly decaying start-up oscillation.",
+    "cause": "The stop was deliberate, to free cores while the bare 3D case was still running (the first 0.64 s took 927 s on 12 cores). At about 0.69 s per time step the full 37.5 s would have taken about 4.7 h, above the time budget.",
+    "fix": "Restarted cleanly on 18 cores (the time step was reset at the restart, which leaves small blips at 0.64 s) and run to 20 s. results.md says a longer run would settle the mean Cd, probably a little below 1.75. No longer run of this hand-built case is on record; the strake case was later repeated properly in the 28 November screening and the 82-run sweep.",
+    "source": "output/cfd/viv_strakes_3d_U010/results.md; output/cfd/viv_strakes_3d_U010/run.log"
+   },
+   {
+    "what": "The SolidWorks STL of the strake pipe could not be used directly as the CFD body.",
+    "cause": "The STL is in millimetres, sits at z = 2.7 to 452.7 mm and has an offset axis.",
+    "fix": "build_case.py generated the closed outer surface analytically with the same section (D 25 mm, three fins 6.25 mm high and 1.25 mm thick, pitch 437.5 mm); the STL was used only to confirm units and size. The twist direction against the SolidWorks part was not checked.",
+    "source": "output/cfd/viv_strakes_3d_U010/results.md"
+   },
+   {
+    "what": "viv_wakes_10s.mp4 (the wake animation) was reported faulty: the handoff note says it 'has a problem that needs fixing. The exact fault was not recorded; ask the user what is wrong with it if unclear.'",
+    "cause": "Not recorded. What can be seen today: the mp4 is 640 x 480, while the gif and the last-frame picture made with it are portrait (640 x 1024 and 1600 x 2560), so the five stacked panels are squeezed in the video.",
+    "fix": "The video, gif and last frame were rendered again at 12:33 the same day (render_hq.log). Whether that cured the reported fault is not recorded. For the film (v3, 22 November) the video was bypassed: the film reads the 80 mid-span vorticity samples of each run directly, 'not the 640 x 480 video'.",
+    "source": "output/HANDOFF_NOTES.md; output/cfd/anim/render_hq.log; output/film_v3/NOTES.md"
+   },
+   {
+    "what": "The bare 3D run ended with the warning 'The lift oscillation was still changing in size at the end of the run; run for longer (flow_times) for settled values.'",
+    "cause": "150 flow times (37.5 s, about 15 shedding cycles analysed) was not long enough for the 3D lift to settle.",
+    "fix": "Not rerun longer. The same run was reused as the 0.10 m/s bare reference in the later 3D screening and sweep, where its drift across the averaging window is listed as +13 %.",
+    "source": "output/cfd/viv_bare_3d_U010/status.json; output/viv_sweep/HANDOFF.md"
+   },
+   {
+    "what": "The 2D runs over-predict drag by 35 to 57 % and the Strouhal number by about 20 % against typical measured values.",
+    "cause": "A 2D slice cannot show the three-dimensional wake that exists at these Reynolds numbers (known limit).",
+    "fix": "The 3D run at the same speed is much closer (Cd +27.6 %, St +4.1 %); later campaigns use 3D for the numbers that matter.",
+    "source": "output/cfd/viv_bare_U010/status.json; README.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/viv_first_runs/01_wake_2d_u010.jpg",
+    "caption": "viv_bare_U010 (2D, Re 2660): vorticity at t = 37.5 s. A regular street of alternating vortices, as a 2D simulation always gives.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_first_runs/02_forces_2d_u010.jpg",
+    "caption": "viv_bare_U010: drag and lift coefficients against time and the lift spectrum. Mean Cd 1.510, a single sharp peak at 0.944 Hz (St 0.236).",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_first_runs/03_wake_3d_u010.jpg",
+    "caption": "viv_bare_3d_U010 (3D DDES, Re 2660): vorticity on the mid-span slice at t = 37.5 s. The wake breaks up a few diameters downstream instead of staying a clean street.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_first_runs/04_forces_3d_u010.jpg",
+    "caption": "viv_bare_3d_U010: force histories and spectrum. Mean Cd 1.342, shedding at 0.818 Hz (St 0.205); the drag and lift amplitudes wander, which is why the run warns it had not settled.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_first_runs/05_strakes_force_coefficients.jpg",
+    "caption": "viv_strakes_3d_U010: Cd and Cl against time for the cylinder with helical strakes; the grey band is the averaging window (6 to 20 s). Cd is still drifting down and the lift dies away to almost nothing (rms 0.0177).",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_first_runs/06_strakes_lift_spectrum.jpg",
+    "caption": "viv_strakes_3d_U010: lift spectrum in the averaging window. No clear shedding peak; the largest bin is at 0.143 Hz (St 0.036), which is not a shedding frequency.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_first_runs/07_wake_animation_last_frame.jpg",
+    "caption": "Last frame of the wake animation: spanwise vorticity behind the fixed cylinder for the three 2D runs (0.03, 0.10, 0.20 m/s), the bare 3D run and the 3D strake run, stacked.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_first_runs/08_wake_animation_mp4_frame.jpg",
+    "caption": "A frame of viv_wakes_10s.mp4 as it is now (640 x 480): the same five panels squeezed into a landscape frame. The handoff note of 13 November says this video had a fault that was not written down.",
+    "failed": true
+   }
+  ],
+  "files": [
+   "output/cfd/viv_bare_U003/status.json",
+   "output/cfd/viv_bare_U010/status.json",
+   "output/cfd/viv_bare_U020/status.json",
+   "output/cfd/viv_bare_3d_U010/status.json",
+   "output/cfd/viv_strakes_3d_U010/results.md",
+   "output/cfd/viv_strakes_3d_U010/results.json",
+   "output/cfd/viv_strakes_3d_U010/run.log",
+   "output/cfd/anim/anim_run.log",
+   "output/cfd/anim/render_hq.log",
+   "output/HANDOFF_NOTES.md"
+  ]
+ },
+ {
+  "id": "viv_devices_u010",
+  "title": "Suppression-device comparison at 0.10 m/s (first try, coarse 3D)",
+  "kind": "simulation",
+  "status": "finished, with warnings",
+  "dates": "2026-11-18 to 2026-11-19",
+  "summary": "A first side-by-side comparison of three passive devices meant to stop vortex-induced vibration (a splitter plate, helical strakes and a fairing) against a plain cylinder, all held fixed in seawater at 0.10 m/s (Reynolds number 2660, the ratio of inertia to viscous forces). The four coarse 3D runs finished; the strakes cut the fluctuating lift by 70 % at the price of 91 % more drag, while the splitter plate and fairing came out worse than the plain cylinder for lift. Two of the four runs carry warnings that they were too short to be settled, and the numbers were superseded by the later 3D screening and the 82-run sweep.",
+  "facts": [
+   [
+    "Terms",
+    "Cd = mean drag coefficient. Cl rms = fluctuating lift coefficient (the forcing that drives vibration). St = Strouhal number (dimensionless shedding frequency). All coefficients use the plain cylinder's diameter"
+   ],
+   [
+    "Common set-up",
+    "D = 25 mm, 0.10 m/s, seawater (1025 kg/m3, 0.0009635 Pa s), Re 2660, OpenFOAM v2606, 3D with span 145.8 mm (5.83 D), coarse mesh by snappyHexMesh, k-omega SST DDES, 150 flow times (37.5 s), 4 cores each, bodies fixed"
+   ],
+   [
+    "viv_devices_U010__none (plain cylinder)",
+    "119,976 cells: Cd 0.899, Cl rms 0.1037, St 0.204. Finished after 67 min; warning: lift oscillation still changing at the end"
+   ],
+   [
+    "viv_devices_U010__splitter_plate",
+    "126,696 cells: Cd 0.877 (-3 %), Cl rms 0.1812 (+75 %), St 0.092. Finished after 68 min; 6.9 shedding cycles analysed"
+   ],
+   [
+    "viv_devices_U010__helical_strakes",
+    "125,110 cells: Cd 1.717 (+91 %), Cl rms 0.0309 (-70 %), St 0.056. Finished after 79 min; two warnings (only about 4.2 cycles analysed; lift still changing)"
+   ],
+   [
+    "viv_devices_U010__fairing",
+    "121,176 cells: Cd 0.899 (-0 %), Cl rms 0.1247 (+20 %), St 0.190. Finished after 67 min"
+   ],
+   [
+    "Against a typical measured bare cylinder (Cd 1.052, St 0.197)",
+    "Plain cylinder: Cd -14.5 %, St +3.7 %"
+   ],
+   [
+    "Notes in the comparison",
+    "A lower Cl rms on a fixed body means less excitation, but the amplitude of a free cylinder also depends on its mass and damping. The fairing is held fixed here; in reality it turns with the flow"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-11-18 23:17",
+    "what": "The four runs start together, 4 cores each (at the same moment as the seven runs of the rig speed sweep)."
+   },
+   {
+    "when": "2026-11-19 00:24",
+    "what": "The plain cylinder, splitter plate and fairing runs finish."
+   },
+   {
+    "when": "2026-11-19 00:36",
+    "what": "The helical-strake run finishes; comparison.md and comparison.png are written."
+   }
+  ],
+  "failures": [
+   {
+    "what": "The helical-strake run warns: 'Only about 4.2 shedding cycles were analysed; run for longer for a reliable frequency' and 'The lift oscillation was still changing in size at the end of the run'. Its St of 0.056 is the largest bump in a broad spectrum, not a shedding frequency.",
+    "cause": "150 flow times is too short for a body that has no regular shedding; the lift is small and irregular.",
+    "fix": "Not rerun under this name. The strake case was repeated in the 28 November screening and the 82-run sweep on a 667,789-cell mesh spanning one full strake pitch, where the handoff reports the strake Strouhal number as 'no coherent shedding'.",
+    "source": "output/cfd/viv_devices_U010__helical_strakes/status.json; output/viv_sweep/HANDOFF.md"
+   },
+   {
+    "what": "The plain-cylinder run warns that the lift oscillation was still changing at the end, and its numbers (Cd 0.899, Cl rms 0.104) are far below the earlier 3D run at the same speed, viv_bare_3d_U010 (Cd 1.342, Cl rms 0.766).",
+    "cause": "Not recorded. The recorded differences between the two runs are the span (145.8 mm against 78.5 mm), the mesher setting (snappyHexMesh), the cell count (119,976 against 111,552) and the core count (4 against 7).",
+    "fix": "None recorded. The later handoff notes that the bare 3D lift 'varies a lot from speed to speed' and that the runs are not statistically converged; it recommends longer runs (200+ D/U).",
+    "source": "output/cfd/viv_devices_U010__none/status.json; output/cfd/viv_bare_3d_U010/status.json; output/viv_sweep/HANDOFF.md"
+   },
+   {
+    "what": "The splitter plate and the fairing show more fluctuating lift than the plain cylinder (+75 % and +20 %), the opposite of what the devices are for.",
+    "cause": "Not recorded for this study. Stated limits: coarse mesh, bodies held fixed (a real fairing turns with the flow), short runs.",
+    "fix": "Superseded: in the later 3D runs at 0.10 m/s on the medium mesh the splitter plate cut Cl rms by 72 % and the fairing by 50 %.",
+    "source": "output/cfd/viv_devices_U010/comparison.md; output/viv_sweep/HANDOFF.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/viv_devices_u010/01_comparison.jpg",
+    "caption": "Bar charts from comparison.md: fluctuating lift, mean drag and Strouhal number for the plain cylinder (grey) and the three devices. Strakes have the least lift and by far the most drag.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_devices_u010/02_wake_plain.jpg",
+    "caption": "Plain cylinder: vorticity on the mid-span slice at t = 37.5 s.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_devices_u010/03_wake_splitter_plate.jpg",
+    "caption": "Splitter plate: the plate behind the cylinder stretches the two shear layers before they roll up.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_devices_u010/04_wake_helical_strakes.jpg",
+    "caption": "Helical strakes: a wide, irregular wake with no regular vortex street.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_devices_u010/05_wake_fairing.jpg",
+    "caption": "Fairing (held fixed at zero angle): the shear layers leave the tail and roll up further downstream.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_devices_u010/06_forces_helical_strakes.jpg",
+    "caption": "Helical strakes: force histories and lift spectrum. The drag wanders slowly and the lift is small and irregular; the 'shedding' line at 0.224 Hz (St 0.056) is only the largest bump, which is what the run's warnings are about.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_devices_u010/07_forces_plain.jpg",
+    "caption": "Plain cylinder: force histories. Drag and lift amplitude change through the run (mean Cd 0.899), hence the warning that it had not settled.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/cfd/viv_devices_U010/comparison.md",
+   "output/cfd/viv_devices_U010/study.json",
+   "output/cfd/viv_devices_U010__none/status.json",
+   "output/cfd/viv_devices_U010__splitter_plate/status.json",
+   "output/cfd/viv_devices_U010__helical_strakes/status.json",
+   "output/cfd/viv_devices_U010__fairing/status.json"
+  ]
+ },
+ {
+  "id": "rig_viv_sweep",
+  "title": "VIV rig speed sweep: a spring-mounted cylinder free to vibrate",
+  "kind": "simulation",
+  "status": "finished",
+  "dates": "2026-11-18 to 2026-11-19",
+  "summary": "Seven 2D simulations of the rig's 25 mm cylinder mounted on a spring and free to move across the flow, at speeds from 0.03 to 0.15 m/s, to find where vortex-induced vibration locks in. Lock-in is when the vortex-shedding frequency and the structure's natural frequency meet and the motion grows large. The cylinder vibrated with an amplitude of about 0.53 to 0.61 diameters from 0.05 to 0.13 m/s and much less at the two ends of the range. All seven runs finished; these are 2D results, with the drag at lock-in well above typical measured values.",
+  "facts": [
+   [
+    "Terms",
+    "U_r = reduced velocity = speed / (natural frequency x diameter). A/D = vibration amplitude divided by the diameter. f/f_n = response frequency over natural frequency. Re = Reynolds number. Cd = mean drag coefficient, Cl rms = fluctuating lift coefficient, St = Strouhal number (dimensionless shedding frequency)"
+   ],
+   [
+    "Set-up",
+    "2D, D = 25 mm, seawater (1025 kg/m3, 0.0009635 Pa s), OpenFOAM v2606, medium mesh (12,048 to 13,072 cells), 300 flow times, 2 cores per run"
+   ],
+   [
+    "Moving cylinder",
+    "Mass per length 1.308 kg/m (mass ratio m* = 2.6), damping ratio 0.005, natural frequency in still fluid 0.5 Hz, free to move across the flow only"
+   ],
+   [
+    "Turbulence model",
+    "Laminar at 0.03, 0.05 and 0.07 m/s; k-omega SST at 0.09 m/s and above (chosen by the tool)"
+   ],
+   [
+    "U = 0.03 m/s",
+    "U_r 2.40, Re 798, 12,048 cells: A/D 0.054, f/f_n 0.576, Cd 1.565, Cl rms 1.107, St 0.238. Finished"
+   ],
+   [
+    "U = 0.05 m/s",
+    "U_r 4.00, Re 1330, 12,432 cells: A/D 0.603 (top 10 % mean 0.598), f/f_n 0.907, Cd 1.836, Cl rms 1.487, St 0.229. Finished"
+   ],
+   [
+    "U = 0.07 m/s",
+    "U_r 5.60, Re 1862, 12,560 cells: A/D 0.533, f/f_n 1.269, Cd 2.311, Cl rms 0.459, St 0.226. Finished"
+   ],
+   [
+    "U = 0.09 m/s",
+    "U_r 7.20, Re 2394, 12,688 cells: A/D 0.541, f/f_n 1.296, Cd 1.578, Cl rms 0.297, St 0.178. Finished"
+   ],
+   [
+    "U = 0.11 m/s",
+    "U_r 8.80, Re 2926, 12,816 cells: A/D 0.605, f/f_n 1.291, Cd 1.345, Cl rms 0.188, St 0.144. Finished"
+   ],
+   [
+    "U = 0.13 m/s",
+    "U_r 10.40, Re 3457, 12,944 cells: A/D 0.585, f/f_n 1.248, Cd 1.172, Cl rms 0.148, St 0.122. Finished"
+   ],
+   [
+    "U = 0.15 m/s",
+    "U_r 12.00, Re 3989, 13,072 cells: A/D 0.189 (top 10 % mean 0.182), f/f_n 1.280, Cd 0.997, Cl rms 0.123, St 0.200. Finished"
+   ],
+   [
+    "Run times",
+    "All seven started at 23:17 on 18 November and finished between 01:02 and 01:29 on 19 November (105 to 132 minutes each)"
+   ],
+   [
+    "Drag against typical measured fixed-cylinder values",
+    "+40.2 % (0.03 m/s), +69.6 % (0.05), +116.8 % (0.07), +49.4 % (0.09), +28.3 % (0.11), +12.3 % (0.13), -4.1 % (0.15 m/s)"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-11-18 23:17",
+    "what": "All seven speeds start together on 2 cores each, alongside the four device-comparison runs."
+   },
+   {
+    "when": "2026-11-19 01:02 to 01:29",
+    "what": "The runs finish one by one; response.md and response.png collect amplitude and frequency against reduced velocity."
+   }
+  ],
+  "failures": [
+   {
+    "what": "No run failed. The results carry the 2D limits: at the lock-in speeds the mean drag is far above typical measured values for a fixed cylinder (+69.6 % at 0.05 m/s, +116.8 % at 0.07 m/s), and the curve has a change of turbulence model in the middle (laminar up to 0.07 m/s, k-omega SST from 0.09 m/s).",
+    "cause": "A 2D slice over-predicts drag and lift above Reynolds numbers of about 190 (how much of the excess here is due to the cylinder's own motion is not separated out in the files); the model switch is made automatically by Reynolds number.",
+    "fix": "None in this study. The later sweep handoff states the same caveat for its 2D runs: the step between 0.07 and 0.09 m/s is a model change, not physics.",
+    "source": "output/cfd/rig_viv_sweep/response.md; output/cfd/rig_viv_sweep__U0_05/status.json; output/viv_sweep/HANDOFF.md"
+   },
+   {
+    "what": "At 0.15 m/s the motion had not settled: the displacement trace is still growing when the run ends at 50 s.",
+    "cause": "300 flow times is only 50 s of flow at this speed. Not discussed in the study's own notes.",
+    "fix": "None recorded; no longer run exists.",
+    "source": "output/cfd/rig_viv_sweep__U0_15/motion.png"
+   },
+   {
+    "what": "The code that made these runs (the vibrating cylinder, response sweeps and resumable runs) lives on a local branch, claude/jarvis-improvements, that was never pushed.",
+    "cause": "The branch dates from 18 November and predates most of the main branch.",
+    "fix": "Open. The project handoff notes it 'will conflict' with main.",
+    "source": "HANDOFF.md (branch table)"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/rig_viv_sweep/01_response.jpg",
+    "caption": "The response curve: vibration amplitude A/D (left) and response frequency over natural frequency (right) against reduced velocity. Amplitude is about 0.53 to 0.61 D from U_r 4 to 10.4 and small at both ends.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/rig_viv_sweep/02_motion_u005.jpg",
+    "caption": "0.05 m/s (Re 1330): cross-flow displacement against time. The motion beats, with peaks of 0.603 D, at 0.907 of the natural frequency.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/rig_viv_sweep/03_wake_u005.jpg",
+    "caption": "0.05 m/s: vorticity at t = 150 s behind the vibrating cylinder; the vortices are thrown wider than behind a fixed cylinder.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/rig_viv_sweep/04_motion_u011.jpg",
+    "caption": "0.11 m/s (Re 2926): a steady vibration of 0.605 D at 1.291 times the natural frequency.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/rig_viv_sweep/05_motion_u015.jpg",
+    "caption": "0.15 m/s (Re 3989): after the start-up kick the motion is small (largest value in the analysed part 0.189 D) but still growing when the run ends.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/rig_viv_sweep/06_forces_u007.jpg",
+    "caption": "0.07 m/s (Re 1862): force histories and lift spectrum of the spring-mounted cylinder. Mean Cd 2.311, the highest of the sweep.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/rig_viv_sweep/07_wake_u003.jpg",
+    "caption": "0.03 m/s (Re 798): vorticity at t = 250 s. Below lock-in the cylinder barely moves (0.054 D) and the wake is a plain vortex street.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/cfd/rig_viv_sweep/response.md",
+   "output/cfd/rig_viv_sweep/study.json",
+   "output/cfd/rig_viv_sweep__U0_03/status.json",
+   "output/cfd/rig_viv_sweep__U0_05/status.json",
+   "output/cfd/rig_viv_sweep__U0_07/status.json",
+   "output/cfd/rig_viv_sweep__U0_09/status.json",
+   "output/cfd/rig_viv_sweep__U0_11/status.json",
+   "output/cfd/rig_viv_sweep__U0_13/status.json",
+   "output/cfd/rig_viv_sweep__U0_15/status.json"
+  ]
+ },
+ {
+  "id": "viv3d_screening",
+  "title": "3D screening of the suppression devices at three speeds (28 November)",
+  "kind": "simulation",
+  "status": "finished; its handoff was later found wrong in places and replaced",
+  "dates": "2026-11-28 to 2026-11-29",
+  "summary": "Ten new 3D runs of four fixed bodies (bare cylinder, fairing, splitter plate, helical strakes) at 0.05, 0.10 and 0.15 m/s, made with the project's Vivid case writer to replace earlier 2D device results that were known to be inaccurate. Helical strakes removed regular vortex shedding (fluctuating lift 93 to 98 % below the bare cylinder) at a drag coefficient of about 1.7; the fairing and splitter plate cut drag by 22 to 34 % at 0.05 and 0.10 m/s but did not reduce the lift at 0.15 m/s. All ten runs finished, but several lift histories were not settled, and the handoff written from them misquoted its own table.",
+  "facts": [
+   [
+    "Terms",
+    "Cd = mean drag coefficient. Cl' rms = fluctuating lift coefficient. St = Strouhal number (dimensionless shedding frequency). Re = Reynolds number. D/U = one flow time. DDES = a turbulence method that resolves the large eddies in the wake and models them near the wall"
+   ],
+   [
+    "Set-up",
+    "OpenFOAM v2606, pimpleFoam, k-omega SST DDES with Spalding wall functions, cases written by Vivid (snappyHexMesh, quality 'medium'), cyclic span ends, domain x -10 to +20 D, y +/-10 D, 1 % inflow turbulence, D = 25 mm, seawater (1025 kg/m3, 0.94e-6 m2/s), fixed bodies, 100 D/U per run, statistics over the last 60 %"
+   ],
+   [
+    "Meshes (checkMesh logs)",
+    "Bare 99,072 cells, fairing 118,896, splitter 121,488 (span 3.14 D); strakes 667,789 cells (span one pitch, 17.5 D)"
+   ],
+   [
+    "Bare, 0.05 m/s (Re 1330)",
+    "viv3d_bare_U005: Cd 1.248, Cl' 0.539, St 0.217, 13 cycles. Finished"
+   ],
+   [
+    "Bare, 0.10 m/s (Re 2660)",
+    "viv_bare_3d_U010 (the 12 November run, reused; 150 D/U): Cd 1.340, Cl' 0.757, St 0.200, 18 cycles"
+   ],
+   [
+    "Bare, 0.15 m/s (Re 3989)",
+    "viv3d_bare_U015: Cd 1.006, Cl' 0.284, St 0.217, 13 cycles. Finished"
+   ],
+   [
+    "Fairing",
+    "0.05 m/s: Cd 0.976, Cl' 0.227, St 0.200. 0.10 m/s: Cd 0.980, Cl' 0.379, St 0.233. 0.15 m/s: Cd 0.955, Cl' 0.546, St 0.083 (not clean, 5 cycles). All finished"
+   ],
+   [
+    "Splitter plate",
+    "0.05 m/s: Cd 0.938, Cl' 0.209, St 0.200. 0.10 m/s: Cd 0.888, Cl' 0.216, St 0.117 (not clean, 7 cycles). 0.15 m/s: Cd 0.930, Cl' 0.465, St 0.233. All finished"
+   ],
+   [
+    "Helical strakes",
+    "0.05 m/s (viv3d_strakes_U005): Cd 1.653, Cl' 0.017. 0.10 m/s (viv_strakes_3d_U010, the 12 November run, reused; 80 D/U): Cd 1.732, Cl' 0.016. 0.15 m/s (viv3d_strakes_U015): Cd 1.681, Cl' 0.020. No coherent shedding"
+   ],
+   [
+    "Device dimensions (assumed, not measured)",
+    "Fairing: teardrop, chord 2 D. Splitter plate: 1 D long, 0.05 D thick. Strakes: 3 starts, height 0.25 D, thickness 0.05 D, pitch 17.5 D"
+   ],
+   [
+    "Run times",
+    "About 10 minutes each for bare, fairing and splitter; 98 min (strakes 0.05 m/s) and 103 min (strakes 0.15 m/s); run one after another"
+   ],
+   [
+    "Corrected headline (from the later handoff)",
+    "Strakes: Cl' 93 to 98 % below bare at Cd about +30 to +70 %. Fairing and splitter: Cd -22 to -34 % and Cl' -50 to -72 % at 0.05 and 0.10 m/s, but at 0.15 m/s only -5 to -8 % in Cd and Cl' went up (+64 to +92 %) against a bare run whose own Cl' (0.28) looks low"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-11-14",
+    "what": "The Vivid case writer is finished (VIVID_STATUS.md): every body runs in 2D and 3D, and a bug in the depth of the 2D device meshes, which had made drag coefficients ten times too low, is fixed."
+   },
+   {
+    "when": "2026-11-28 19:55 to 21:16",
+    "what": "Eight short runs in sequence: fairing and splitter at 0.10 m/s, then bare, fairing and splitter at 0.05 and 0.15 m/s. A watcher script (guard.py) was set to phone the owner if a run failed or the runner stopped early."
+   },
+   {
+    "when": "2026-11-28 21:16 to 22:54",
+    "what": "viv3d_strakes_U005 runs for 98 minutes."
+   },
+   {
+    "when": "2026-11-28 22:54 to 2026-11-29 00:37",
+    "what": "viv3d_strakes_U015 runs for 103 minutes; all ten runs are done."
+   },
+   {
+    "when": "2026-11-29 01:47",
+    "what": "The results table, two figures and a handoff for a cloud session are written."
+   },
+   {
+    "when": "2026-11-29 06:06",
+    "what": "The owner's follow-up, an 82-run sweep with matching 2D baselines, starts (see the next entry)."
+   },
+   {
+    "when": "2026-12-01 11:14",
+    "what": "The handoff of 29 November is backed up and replaced; the new one lists what was wrong with it."
+   }
+  ],
+  "failures": [
+   {
+    "what": "The handoff written from these runs misquoted its own table. It said the fairing and splitter cut Cd by 25 to 30 % (the table gives 22 to 34 % at 0.05 and 0.10 m/s but only 5 to 8 % at 0.15 m/s), that their Cl' fell to 40 to 85 % of bare (it is 29 to 50 %), that strakes cut Cl' by 95 to 98 % (93 to 98 %), and that bare Cd of 1.0 to 1.34 matched the experimental 1.0 to 1.2.",
+    "cause": "Not recorded (the summary text was written separately from the table).",
+    "fix": "The handoff was replaced on 1 December by one generated by a script (finish_handoff.py) from the results file; the old one is kept in output/viv_sweep/old_handoff_backup.",
+    "source": "output/viv_sweep/HANDOFF.md (section 13)"
+   },
+   {
+    "what": "Other faults of the first handoff: it covered only these 11 or 12 runs at three speeds with no matching 2D baselines; it did not say which repository branch to work on; its scripts could not be run from the handoff folder (analyze.py read forces.csv by a path that only exists on the PC, and run_all.py needs Vivid, which was not included); and its results file showed strake St values (0.02 to 0.05) that the table reported as 'none' without saying why.",
+    "cause": "Not recorded.",
+    "fix": "All addressed in the replacement handoff: 82 runs with 2D baselines, the branch named, scripts and thinned force histories bundled, and strake St given as a value with the note 'no coherent shedding'.",
+    "source": "output/viv_sweep/HANDOFF.md (section 13)"
+   },
+   {
+    "what": "Several lift histories are not statistically settled. The splitter plate at 0.15 m/s goes from Cl' 0.31 in the first half of the window to 0.58 in the second; the fairing at 0.10 m/s falls from 0.461 to 0.275.",
+    "cause": "The fairing and splitter spans are only 3.14 D and the runs only 100 D/U.",
+    "fix": "Not fixed. The handoff asks for longer runs (200+ D/U) and probably a longer span (about 6 D); the 82-run sweep kept the same span and length and flags the drifting rows.",
+    "source": "output/viv_sweep/old_handoff_backup/VIV_3D_handoff_for_Claude_20261201_1114/HANDOFF.md; output/viv3d/report/results_3d.csv"
+   },
+   {
+    "what": "The bare-cylinder lift at 0.15 m/s (Cl' 0.28) is far below the value at 0.10 m/s (0.76), which inflates or flips the 'versus bare' percentages.",
+    "cause": "The handoff calls it run-to-run variability, not physics.",
+    "fix": "Not fixed; the later handoff says to compare devices with each other as well as with bare.",
+    "source": "output/viv_sweep/old_handoff_backup/VIV_3D_handoff_for_Claude_20261201_1114/HANDOFF.md; output/viv_sweep/HANDOFF.md"
+   },
+   {
+    "what": "Before these runs, the 2D device meshes written by Vivid had the wrong depth, which made drag coefficients ten times too low.",
+    "cause": "A mesh-depth error in the 2D device case writer.",
+    "fix": "Fixed in Vivid stage 2 (commit 0bb87c8), before this campaign. Vivid also stops a diverging run with a message.",
+    "source": "output/VIVID_STATUS.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/viv3d_screening/01_3d_vs_speed.jpg",
+    "caption": "Mean drag, fluctuating lift and Strouhal number against speed for the four bodies. Strakes (red) sit at Cd about 1.7 with almost no lift; the bare cylinder's lift (black) drops sharply at 0.15 m/s.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv3d_screening/02_lift_histories.jpg",
+    "caption": "Lift coefficient against time for all twelve cases; the dotted line marks the start of the averaging window. The fairing and splitter traces drift and change character within the window, the sign that they are not settled.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv3d_screening/03_slice_test.jpg",
+    "caption": "A test from 29 November of the method later used for the sweep video: sample points on a mid-span slice around the strake section (left) and two vorticity frames rebuilt from the samples.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/viv3d/run_all.log",
+   "output/viv3d/report/results_3d.csv",
+   "output/viv3d/report/results_3d.json",
+   "output/viv_sweep/old_handoff_backup/VIV_3D_handoff_for_Claude_20261201_1114/HANDOFF.md",
+   "output/viv_sweep/HANDOFF.md",
+   "output/VIVID_STATUS.md"
+  ]
+ },
+ {
+  "id": "viv_device_sweep",
+  "title": "VIV suppression-device sweep: 82 runs across the rig's speed range and up to Reynolds number 100 000",
+  "kind": "simulation",
+  "status": "interrupted, resumed; all 82 runs finished",
+  "dates": "2026-11-29 to 2026-12-01",
+  "summary": "The main CFD campaign of the VIV project: a bare cylinder, helical strakes, a splitter plate and a fairing, all held fixed, simulated in 3D and in matching 2D at nine rig speeds (0.03 to 0.20 m/s) and at four higher Reynolds numbers (10 000 to 100 000). It ran unattended for about two days, was paused twice and then stopped for a PC restart that killed six runs in progress; those six were redone from scratch and all 82 runs finished with none failed. In 3D the strakes cut the fluctuating lift by 95 % on average at rig speeds but raised drag by 47 %, while the splitter plate and fairing cut drag but, at higher speeds, made the lift worse.",
+  "facts": [
+   [
+    "Terms",
+    "Re = Reynolds number = speed x diameter / kinematic viscosity. Cd = mean drag coefficient. Cl' = rms of the fluctuating lift coefficient, the forcing that drives vibration. St = Strouhal number (dimensionless shedding frequency). D/U = one flow time. 'vs bare' = change against the bare cylinder run with the same model and speed"
+   ],
+   [
+    "Set-up",
+    "OpenFOAM v2606 (native Windows), pimpleFoam; cases written by Vivid (gmsh meshes in 2D, snappyHexMesh in 3D), mesh quality medium, fixed bodies at zero angle, uniform inflow. D = 25 mm, seawater 1025 kg/m3, kinematic viscosity 0.94e-6 m2/s"
+   ],
+   [
+    "Turbulence",
+    "2D: laminar up to Re 2000, k-omega SST (unsteady RANS) above. 3D: k-omega SST DDES"
+   ],
+   [
+    "Duration and statistics",
+    "150 D/U in 2D, 100 D/U in 3D; statistics over the last 60 % of each run; St = largest peak of the lift spectrum"
+   ],
+   [
+    "Span and mesh size (checkMesh logs)",
+    "3D: strakes one pitch (17.5 D), 667,789 cells; bare 99,072, splitter 121,488, fairing 118,896 cells on a span of 3.14 D with cyclic ends. 2D: bare 7,680, splitter 13,459, fairing 13,101 cells. (The handoff rounds these to 'about 119k' and '676k'.)"
+   ],
+   [
+    "Runs",
+    "82 = 54 at rig speeds (9 strake 3D, 18 other 3D, 27 2D) + 28 at high Re (4 strake 3D, 12 other 3D, 12 2D). The 3D bare, splitter and fairing runs at 0.05, 0.10 and 0.15 m/s were reused from 28 November. 2D strakes were not run (a 2D section cannot represent a helix)"
+   ],
+   [
+    "Cores and wall time",
+    "3D strakes 10 cores (8 when a second lane helps), 104 to 204 min each; other 3D 7 cores, 21 to 56 min; 2D 1 core each, five at a time, 3.5 to 72 min (bare about 5 min), apart from the three runs caught by the pause (368 to 408 min)"
+   ],
+   [
+    "3D, Re 798 (0.03 m/s)",
+    "Bare Cd 1.268, Cl' 0.518, St 0.217. Strakes Cd 1.616, Cl' 0.018 (-96 %). Splitter Cd 0.968, Cl' 0.261 (-50 %), St 0.183. Fairing Cd 0.965, Cl' 0.299 (-42 %), St 0.167"
+   ],
+   [
+    "3D, Re 1330 (0.05 m/s)",
+    "Bare Cd 1.248, Cl' 0.539, St 0.217. Strakes Cd 1.653, Cl' 0.017 (-97 %). Splitter Cd 0.938, Cl' 0.209 (-61 %). Fairing Cd 0.976, Cl' 0.227 (-58 %)"
+   ],
+   [
+    "3D, Re 2660 (0.10 m/s)",
+    "Bare Cd 1.340, Cl' 0.757, St 0.200. Strakes Cd 1.688, Cl' 0.026 (-97 %). Splitter Cd 0.888, Cl' 0.216 (-72 %). Fairing Cd 0.980, Cl' 0.379 (-50 %)"
+   ],
+   [
+    "3D, Re 3989 (0.15 m/s)",
+    "Bare Cd 1.006, Cl' 0.284, St 0.217. Strakes Cd 1.681, Cl' 0.020 (-93 %). Splitter Cd 0.930, Cl' 0.465 (+64 %). Fairing Cd 0.955, Cl' 0.546 (+92 %)"
+   ],
+   [
+    "3D, Re 5319 (0.20 m/s)",
+    "Bare Cd 0.936, Cl' 0.239, St 0.217. Strakes Cd 1.706, Cl' 0.020 (-92 %). Splitter Cd 0.860, Cl' 0.312 (+31 %). Fairing Cd 0.893, Cl' 0.300 (+26 %)"
+   ],
+   [
+    "3D, Re 10 000 (0.376 m/s)",
+    "Bare Cd 0.828, Cl' 0.157, St 0.217. Strakes Cd 1.723, Cl' 0.023 (-85 %). Splitter Cd 0.776, Cl' 0.220 (+40 %). Fairing Cd 0.805, Cl' 0.291 (+86 %)"
+   ],
+   [
+    "3D, Re 20 000 (0.752 m/s)",
+    "Bare Cd 0.774, Cl' 0.195, St 0.200. Strakes Cd 1.681, Cl' 0.010 (-95 %). Splitter Cd 0.737, Cl' 0.374 (+92 %). Fairing Cd 0.764, Cl' 0.309 (+59 %)"
+   ],
+   [
+    "3D, Re 50 000 (1.88 m/s)",
+    "Bare Cd 0.772, Cl' 0.146, St 0.167. Strakes Cd 1.750, Cl' 0.024 (-83 %). Splitter Cd 0.721, Cl' 0.347 (+138 %). Fairing Cd 0.665, Cl' 0.545 (+273 %)"
+   ],
+   [
+    "3D, Re 100 000 (3.76 m/s)",
+    "Bare Cd 0.740, Cl' 0.154, St 0.050 (few cycles, not clean). Strakes Cd 1.748, Cl' 0.036 (-76 %). Splitter Cd 0.714, Cl' 0.386 (+151 %). Fairing Cd 0.667, Cl' 0.451 (+193 %)"
+   ],
+   [
+    "3D averages at rig speeds (Re 800 to 5300, 9 speeds)",
+    "Strakes: Cd +47 %, Cl' -95 %. Splitter plate: Cd -20 %, Cl' -20 %. Fairing: Cd -14 %, Cl' +23 %"
+   ],
+   [
+    "3D averages at high Re (1e4 to 1e5, 4 speeds)",
+    "Strakes: Cd +122 %, Cl' -85 %. Splitter plate: Cd -5 %, Cl' +105 %. Fairing: Cd -7 %, Cl' +153 %"
+   ],
+   [
+    "2D for comparison",
+    "Bare cylinder Cd 1.603 at Re 798, 1.354 at Re 2660 and 0.931 at Re 100 000, with Cl' 0.77 to 1.2 and St 0.233 to 0.289. 2D averages at rig speeds: splitter Cd -36 %, Cl' -58 %; fairing Cd -30 %, Cl' -20 %"
+   ],
+   [
+    "Smoke tests before the high-Re queue",
+    "20 D/U of the 2D fairing and splitter at Re 100 000 ran cleanly: 605 s and 689 s"
+   ],
+   [
+    "Video and plots",
+    "viv_sweep_wakes.mp4 (1920 x 1080, 30 fps, 1,680 frames, about 1 min, silent, 17.7 MB): four bodies side by side at five Reynolds numbers, each 3D run continued for 24 D/U and sampled 96 times. Plus a poster frame and two plots"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-11-29 06:06",
+    "what": "run_sweep.py starts the 54 rig-speed runs in two lanes: the 3D strake runs one at a time on 10 cores, and the 2D runs five at a time followed by the short 3D runs."
+   },
+   {
+    "when": "2026-11-29 06:12 to 06:24",
+    "what": "Two 20 D/U smoke tests of the 2D fairing and splitter at Re 100 000 run cleanly; at 06:15 the high-Re extension (run_hiRe.py) is queued to wait for the main sweep."
+   },
+   {
+    "when": "2026-11-29 07:12",
+    "what": "A test of the automatic handoff writer produces a partial handoff: 9 of 82 runs done."
+   },
+   {
+    "when": "2026-11-29 08:55",
+    "what": "All 27 rig-speed 2D runs have ended; the short 3D runs begin."
+   },
+   {
+    "when": "2026-11-30 00:37",
+    "what": "The rig-speed sweep is finished: 54 of 54 runs succeeded. The phone call announcing it is refused because of quiet hours."
+   },
+   {
+    "when": "2026-11-30 00:39",
+    "what": "The high-Re runs start: strakes at Re 10 000 in 3D and five 2D runs."
+   },
+   {
+    "when": "2026-11-30 00:42",
+    "what": "The whole process tree of the high-Re queue is suspended (paused) with pause_sweep.py."
+   },
+   {
+    "when": "2026-11-30 06:45",
+    "what": "The paused processes are resumed. The three 2D runs at Re 10 000 finish between 06:47 and 07:27."
+   },
+   {
+    "when": "2026-11-30 07:34",
+    "what": "Paused again, this time ahead of a PC restart."
+   },
+   {
+    "when": "2026-11-30 07:39 to 07:40",
+    "what": "The queue, the watcher, the handoff writer and the video renderer are stopped. 59 of 82 runs are finished and checked intact; the six runs in progress are moved to output/cfd/_interrupted_20261130."
+   },
+   {
+    "when": "2026-12-01 02:39",
+    "what": "After the restart the queue is relaunched. It skips the finished runs and starts the six interrupted ones from scratch."
+   },
+   {
+    "when": "2026-12-01 04:32",
+    "what": "All high-Re 2D runs have ended; the 3D high-Re runs follow."
+   },
+   {
+    "when": "2026-12-01 11:12",
+    "what": "The last run (strakes at Re 100 000) finishes: 82 of 82 succeeded, 0 failed. The handoff is written at 11:14 and the owner is phoned at 11:15."
+   },
+   {
+    "when": "2026-12-01 11:14 to 13:34",
+    "what": "Twenty 3D runs are continued for 24 D/U and sampled (137 min); the wake video, poster and plots are rendered."
+   }
+  ],
+  "failures": [
+   {
+    "what": "A PC restart on 30 November interrupted six runs in progress: viv_fairing_hiRe_Re20k (at t = 4.896 of 4.987 s), viv_splitter_hiRe_Re20k (4.971 of 4.987 s), viv_splitter_hiRe_Re50k (1.266 of 1.995 s), viv_fairing_hiRe_Re50k (0.303 of 1.995 s), viv_splitter_hiRe_Re100k (0.033 of 0.997 s) and the 3D viv_strake_hiRe_Re10k (1.520 of 6.649 s).",
+    "cause": "The PC was restarted while the high-Re queue was running. The runs had been paused and were then stopped for the restart; the restart notes say they 'cannot be continued'.",
+    "fix": "Their half-finished folders were moved to output/cfd/_interrupted_20261130 (kept, not deleted) and a note was added to run_hiRe.log. After the relaunch on 1 December the queue redid all six from scratch; they finished in 57.5, 56.5, 72.3, 58.8, 69.7 and 115.6 minutes. Before the restart, check_finished.py confirmed that the 59 finished runs were intact (every forces.csv parses and reaches its end time).",
+    "source": "output/viv_sweep/RESTART_NOTES.md; output/viv_sweep/run_hiRe.log; output/cfd/_interrupted_20261130/*/log.pimpleFoam"
+   },
+   {
+    "what": "The high-Re queue stood suspended from 00:42 to 06:45 on 30 November, three minutes after it started. The three 2D runs at Re 10 000 therefore show wall times of 368.1, 406.6 and 407.9 minutes; about 363 minutes of each is the pause.",
+    "cause": "The process tree was suspended on purpose with pause_sweep.py (it freezes processes without killing them). Why it was paused that night is not recorded.",
+    "fix": "Resumed at 06:45 with the saved process list; the runs carried on and finished. The inflated wall times remain in the run table.",
+    "source": "output/viv_sweep/paused_pids_resumed_20261130_064523.txt; output/viv_sweep/run_hiRe.log; output/viv_sweep/pause_sweep.py"
+   },
+   {
+    "what": "After the restart the pause list was stale: it named processes that no longer existed, and the watcher would have repeated its 'rig speeds finished' phone call.",
+    "cause": "The helper scripts had been written for a pause and resume, not for a restart of the PC.",
+    "fix": "paused_pids.txt was renamed paused_pids_killed_for_restart_20261130.txt with the instruction not to run resume_sweep.ps1; watch_sweep.py was made restart-safe (it no longer repeats the rig-speed call and waits for two missed checks before deciding the queue has stopped); relaunch_after_restart.ps1 starts each helper only if it is not already running.",
+    "source": "output/viv_sweep/RESTART_NOTES.md"
+   },
+   {
+    "what": "The phone call announcing the end of the rig-speed runs was never placed: seven attempts between 00:39 and 01:39 on 30 November were each refused.",
+    "cause": "'It is quiet hours (23:00 to 07:00), so I did not call.'",
+    "fix": "None needed; the watcher stopped trying after 01:39. The final call on 1 December at 11:15 went through.",
+    "source": "output/viv_sweep/watch_calls.log"
+   },
+   {
+    "what": "finish_handoff.py was started three times within about a minute on 29 November (07:13:20, 07:13:47 and 07:14:23), so three copies waited for the sweep.",
+    "cause": "Not recorded.",
+    "fix": "Not recorded. After the restart a single copy was started (1 December 02:39) and wrote the handoff.",
+    "source": "output/viv_sweep/finish_handoff.log"
+   },
+   {
+    "what": "Many results are not settled. The handoff flags rows where Cl' drifts by more than 25 % across the averaging window (up to +133 % for the 3D fairing at 0.20 m/s) or where fewer than about 8 shedding cycles were analysed, and the 3D bare lift varies widely from speed to speed (Cl' 0.28 to 0.76 between 0.05 and 0.15 m/s), which inflates or flips the 'vs bare' percentages.",
+    "cause": "Short spans (3.14 D for bare, splitter and fairing) and short runs (100 D/U).",
+    "fix": "Not fixed. The handoff proposes longer runs (200+ D/U) and a 6 D span as the next refinement, and says to check the flags before quoting a single number.",
+    "source": "output/viv_sweep/HANDOFF.md (sections 7 and 10)"
+   },
+   {
+    "what": "The 2D curves have a step between 0.07 m/s (Re 1862) and 0.09 m/s (Re 2394), and laminar 2D device runs at Re 800 to 1900 show large, slowly drifting lift.",
+    "cause": "The 2D model switches from laminar to k-omega SST between those speeds: a model change, not physics.",
+    "fix": "Documented as a caveat; the 3D rows are the ones to use, and 2D only for same-model ratios.",
+    "source": "output/viv_sweep/HANDOFF.md (section 10)"
+   },
+   {
+    "what": "The 3D numbers at Re 20 000 to 100 000 are trends, not values.",
+    "cause": "They use the same medium mesh with wall functions, so the boundary layer and the drag-crisis region are under-resolved; no y+ check, mesh study or time-step check was done for the sweep, and the device dimensions are assumed, not measured from the built parts.",
+    "fix": "Not fixed; listed as caveats and next steps (a mesh check at one rig speed and at Re 100 000).",
+    "source": "output/viv_sweep/HANDOFF.md (sections 3, 10 and 12)"
+   },
+   {
+    "what": "The project's earlier 2D strake results were wrong in kind: 2D strake sections had shown +37 % lift and +119 % drag, where 3D shows the lift almost removed.",
+    "cause": "A 2D section cannot represent a helix.",
+    "fix": "No 2D strake runs were made in this sweep; strakes exist only in 3D.",
+    "source": "output/viv_sweep/HANDOFF.md (sections 5 and 11)"
+   },
+   {
+    "what": "No run diverged. The queue was built to cope if one did: a failed 2D run is retried once on the fine mesh ('the usual cure for a diverging 2D case') and a failed 3D run once with the same settings.",
+    "cause": "Not applicable (the retry path was never used).",
+    "fix": "Not needed: run_sweep.log and run_hiRe.log contain no failure, and the handoff states 'No run failed'.",
+    "source": "output/viv_sweep/run_hiRe.py; output/viv_sweep/run_sweep.log; output/viv_sweep/HANDOFF.md (section 9)"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/viv_device_sweep/01_sweep_vs_re.jpg",
+    "caption": "The sweep report's plot: mean drag, fluctuating lift and Strouhal number against Reynolds number for each body, 2D on top and 3D below. In 3D the strakes (blue) hold Cd near 1.7 with almost no lift.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_device_sweep/02_cfd_sweep_vs_re.jpg",
+    "caption": "The same data as redrawn for the project web page, 3D on top. Hollow markers are runs that had not settled (lift drifting by more than 25 %, or fewer than 8 cycles).",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_device_sweep/03_change_vs_bare.jpg",
+    "caption": "Change in mean drag (left) and fluctuating lift (right) against the bare cylinder, 3D runs. Strakes cost 25 to 136 % more drag but stay near -100 % lift; the splitter and fairing lines climb above zero at higher Reynolds numbers.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_device_sweep/04_wakes_poster_re2660.jpg",
+    "caption": "Poster frame of the sweep video at Re 2660: mid-span vorticity behind the bare cylinder, helical strakes, splitter plate and fairing, each with its Cd, Cl' and St.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_device_sweep/05_wakes_re1330.jpg",
+    "caption": "Frame of the sweep video at Re 1330 (0.05 m/s): the bare cylinder sheds a regular street; the strake wake is wide and disordered.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_device_sweep/06_wakes_re100000.jpg",
+    "caption": "Frame of the sweep video at Re 100 000 (3.76 m/s). The on-screen figures show the splitter and fairing raising the lift (+151 % and +193 %) while strakes still cut it by 76 %.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_device_sweep/07_what_each_device_did.jpg",
+    "caption": "Closing table of the sweep video: change in Cl' and Cd against the bare cylinder at five Reynolds numbers, 3D fixed bodies. Red marks where a device made things worse.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_device_sweep/08_partial_report_29nov.jpg",
+    "caption": "The same report plot from the test handoff of 29 November 07:12, when only 9 of 82 runs were done: what the campaign looked like mid-way.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/viv_sweep/HANDOFF.md",
+   "output/viv_sweep/HANDOFF_test.md",
+   "output/viv_sweep/RESTART_NOTES.md",
+   "output/viv_sweep/run_sweep.log",
+   "output/viv_sweep/run_hiRe.log",
+   "output/viv_sweep/finish_handoff.log",
+   "output/viv_sweep/watch_calls.log",
+   "output/viv_sweep/status.txt",
+   "output/viv_sweep/report/results.csv",
+   "output/viv_sweep/report/results.md",
+   "output/viv_sweep/render/render_sweep.log",
+   "output/cfd/_interrupted_20261130"
+  ]
+ },
+ {
+  "id": "fluent_re5000_bare_vs_strake",
+  "title": "Ansys Fluent: bare cylinder against helical strakes at Reynolds number 5000",
+  "kind": "simulation",
+  "status": "finished after an aborted pilot and a stalled run chain",
+  "dates": "2026-12-10",
+  "summary": "The bare-cylinder and helical-strake comparison repeated in a second CFD program, Ansys Fluent (Student edition), in 3D and in time, with water at 0.20 m/s (Reynolds number 5000, the ratio of inertia to viscous forces). The strakes cut the fluctuating lift coefficient from 0.051 to 0.016 and removed the single shedding frequency, while the mean drag coefficient rose from 0.774 to 1.666. Getting there took licence errors, a round of journal-command probes, a turbulence-model pilot that was aborted because it damped the shedding, and a run chain that stopped after the first case.",
+  "facts": [
+   [
+    "Terms",
+    "Cd = mean drag coefficient. Cl rms = fluctuating lift coefficient. St = Strouhal number = shedding frequency x diameter / speed. D/U = one flow time"
+   ],
+   [
+    "Bodies",
+    "Bare: plain cylinder, D = 25 mm. Strake: the SolidWorks model strake_pipe_D25, 3-start helical strakes, height 6.25 mm (0.25 D), thickness 1.25 mm (0.05 D), pitch 437.5 mm (17.5 D). Simulated span one pitch, 437.5 mm, periodic, for both"
+   ],
+   [
+    "Flow",
+    "Water at 20 degC (998.207 kg/m3, 1.0016e-3 Pa s), U = 0.20068 m/s, Re 5000. Domain x -10 D to +20 D, y +/-10 D (symmetry top and bottom), velocity inlet, pressure outlet"
+   ],
+   [
+    "Mesh",
+    "snappyHexMesh converted for Fluent; 0.78 mm (D/32) cells at the wall, wake refinement boxes, no prism layers. Bare 570,366 cells, strake 671,990 cells"
+   ],
+   [
+    "Solver",
+    "Ansys Fluent 2027 R1 Student, 3D transient, laminar (no turbulence model), PISO, 2nd-order momentum, PRESTO pressure, bounded 2nd-order time, time step 0.01 s, 10 iterations per step, 1,100 steps = 11 s = 88 D/U, 4 cores"
+   ],
+   [
+    "Bare cylinder",
+    "Cd mean 0.774, Cl rms 0.051, Cl peak 0.122, shedding at 1.85 Hz, St 0.231 (statistics 5 to 11 s). State: finished"
+   ],
+   [
+    "Helical strakes",
+    "Cd mean 1.666, Cl rms 0.016, Cl peak 0.043, largest spectral peak at 0.02 Hz (St 0.003, not a shedding frequency). Run time 1.88 h. State: finished"
+   ],
+   [
+    "Aborted SST pilot (bare)",
+    "k-omega SST unsteady RANS; reached step 296 (2.96 s) with Cd about 0.554 and Cl about 0.053 before it was stopped"
+   ],
+   [
+    "3D pictures",
+    "Both cases continued for 300 steps (to t = 14.00 s; 0.58 h and 0.65 h), saving data every 2 steps; vortices drawn as Q-criterion surfaces, Q = (U/D)^2 = 64 1/s2"
+   ],
+   [
+    "Videos (not copied)",
+    "Six velocity-vector videos of 301 frames (11.1 to 23.9 MB each) and five 3D videos (2.0 to 4.5 MB each)"
+   ],
+   [
+    "Caveat from the summary",
+    "A laminar 3D model on this Student-size mesh (no wall layers) under-predicts the lift fluctuation and drag of a real Re 5000 cylinder (experiments: Cd about 1.0 to 1.2, St about 0.21). Use the coefficients to compare the two bodies, not as absolute values"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-10 07:19 to 07:34",
+    "what": "First test journals. Fluent starts but one attempt asks for 16 parallel processes and another hits the licence limit."
+   },
+   {
+    "when": "2026-12-10 07:35 to 07:39",
+    "what": "Both meshes are built with OpenFOAM's snappyHexMesh; the mesh script crashes on its last line after the meshes are complete."
+   },
+   {
+    "when": "2026-12-10 07:40 to 08:07",
+    "what": "Twelve short probe journals (p1 to p12) find the Fluent text commands that work."
+   },
+   {
+    "when": "2026-12-10 08:02 to 08:04",
+    "what": "Pilot of the strake case."
+   },
+   {
+    "when": "2026-12-10 08:07 to 08:23",
+    "what": "Pilot of the bare case with the k-omega SST model; aborted at step 296 because the shedding was damped (Cd 0.55)."
+   },
+   {
+    "when": "2026-12-10 08:24 to 08:25",
+    "what": "A laminar pilot of the bare case; the laminar model is adopted."
+   },
+   {
+    "when": "2026-12-10 08:25",
+    "what": "The run chain starts with the bare case."
+   },
+   {
+    "when": "2026-12-10 09:56",
+    "what": "The chain processes have ended with the bare case done and the strake case never started."
+   },
+   {
+    "when": "2026-12-10 10:00 to 11:52",
+    "what": "The finisher re-runs the chain once; it skips the finished bare case and runs the strake case (1.88 h)."
+   },
+   {
+    "when": "2026-12-10 11:54",
+    "what": "Post-processing: coefficients, spectrum, stills and six vector videos; the owner is phoned."
+   },
+   {
+    "when": "2026-12-10 12:08 to 13:32",
+    "what": "Both cases are continued for 300 steps for the 3D vortex pictures and videos."
+   }
+  ],
+  "failures": [
+   {
+    "what": "An early test asked Fluent for 16 parallel processes and failed: 'Insufficient FlexNet Publisher (FNP) license count of HPC Parallel ... only 4 of the requested 16 tasks were available after using the 4 cores included', then 'Unable to spawn node: license not available'.",
+    "cause": "The Ansys Student licence includes 4 cores.",
+    "fix": "All later runs were started with 4 processes (the run script's header reads 'Ansys Student: one session, 4 cores').",
+    "source": "output/cfd/fluent_re5000_bare_vs_strake/_test/out16.txt; output/cfd/fluent_re5000_bare_vs_strake/scripts/s04_run_all.py"
+   },
+   {
+    "what": "A Fluent start was refused with 'ANSYS LICENSE MANAGER ERROR: Maximum licensed number of demo users already reached.' (Abnormal Exit at 07:34).",
+    "cause": "The licence manager would not open another session. Why one was still counted as open is not recorded.",
+    "fix": "Not recorded as such; the cases were afterwards run one after the other in a single session each.",
+    "source": "output/cfd/fluent_re5000_bare_vs_strake/_test/fluenterror.log"
+   },
+   {
+    "what": "The first batch journals did not run: the probe transcripts contain 'Error: invalid command' (three times), 'Error: invalid choice', 'Error: api-create-obj: object with same name exists' and 'Error: api-set-var: the object is invalid'.",
+    "cause": "The Fluent text-interface commands written at first did not match what this Fluent version accepts.",
+    "fix": "Twelve small probe journals (p1 to p12) were run between 07:40 and 08:07 to find the working commands, which were then used for the real journal.",
+    "source": "output/cfd/fluent_re5000_bare_vs_strake/_probe"
+   },
+   {
+    "what": "The mesh script s02_mesh.py crashed for both meshes with 'AttributeError: tuple object has no attribute splitlines' right after checkMesh.",
+    "cause": "A bug in the script's last line, which prints a summary of the checkMesh output.",
+    "fix": "The meshes themselves were complete (all meshing steps had run) and were the ones used for the final runs: 570,366 and 671,990 cells. A separate conversion script, s02b_convert.py, is in the scripts folder; whether the print bug itself was repaired is not recorded.",
+    "source": "output/cfd/fluent_re5000_bare_vs_strake/mesh_bare.log; output/cfd/fluent_re5000_bare_vs_strake/mesh_strake.log"
+   },
+   {
+    "what": "The first full-length attempt at the bare case, with the k-omega SST turbulence model, was aborted at time step 296 of 900 (flow time 2.96 s; 'Abnormal Exit' at 08:23:42). Its drag coefficient had settled near 0.55 with almost no lift oscillation.",
+    "cause": "The summary records it: 'an SST URANS pilot damped the shedding, Cd 0.55'. The turbulence model smoothed away the vortex shedding the study was meant to show.",
+    "fix": "Switched to a laminar 3D model (no turbulence model). A two-minute laminar pilot followed at 08:24 and the production runs used it; the aborted run is kept in _aborted_sst_run_bare.",
+    "source": "output/cfd/fluent_re5000_bare_vs_strake/final/summary.txt; output/cfd/fluent_re5000_bare_vs_strake/_aborted_sst_run_bare/log.fluent; output/cfd/fluent_re5000_bare_vs_strake/_aborted_sst_run_bare/forces.out"
+   },
+   {
+    "what": "The run chain stopped after the bare case: at 09:56 its processes had ended while the status file still showed the bare case as 'running' and the strake case had not been started.",
+    "cause": "Not recorded.",
+    "fix": "A finisher script waiting on the chain noticed 'results missing for [strake]' and re-ran the chain once at 10:00 (it skips finished cases). The strake case then ran to the end with exit code 0 in 1.88 h.",
+    "source": "output/cfd/fluent_re5000_bare_vs_strake/finish_chain.log; output/cfd/fluent_re5000_bare_vs_strake/status.json"
+   },
+   {
+    "what": "The absolute coefficients are low against experiments: bare Cd 0.774 where a real Re 5000 cylinder has about 1.0 to 1.2.",
+    "cause": "A laminar model on a Student-size mesh with no wall layers.",
+    "fix": "Not fixed (the licence caps the mesh size); the results are presented as a comparison between the two bodies only.",
+    "source": "output/cfd/fluent_re5000_bare_vs_strake/final/summary.txt"
+   },
+   {
+    "what": "While rendering the 3D vortex surfaces the log shows the warning 'A cell with a non-manifold triangulation has been encountered. This cell cannot be contoured.'",
+    "cause": "A polyhedral cell the plotting library could not cut.",
+    "fix": "None needed; all 150 frames per case and the videos were produced.",
+    "source": "output/cfd/fluent_re5000_bare_vs_strake/render_orbit_strake.log; output/cfd/fluent_re5000_bare_vs_strake/render_preflight.log"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/fluent_re5000_bare_vs_strake/01_3d_wake_side_by_side.jpg",
+    "caption": "The two wakes in 3D at t = 14.00 s: vortices drawn as surfaces coloured by water speed. Behind the bare cylinder (left) the vortex tubes lie along the span; behind the strakes (right) they are short, tilted and tangled.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fluent_re5000_bare_vs_strake/02_force_coefficients_and_spectrum.jpg",
+    "caption": "Drag and lift coefficients against time and the lift spectrum for both bodies. Strakes (orange) roughly double the drag and flatten the lift; the bare cylinder (blue) has a clear peak at St 0.231, the strakes have none.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fluent_re5000_bare_vs_strake/03_vectors_midspan_side_by_side.jpg",
+    "caption": "Velocity vectors on the mid-span plane at t = 11 s for both bodies, drawn by Fluent.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fluent_re5000_bare_vs_strake/04_vectors_wake_plane_side_by_side.jpg",
+    "caption": "Velocity vectors on the wake plane through the cylinder axis (full span) at t = 11 s.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fluent_re5000_bare_vs_strake/05_bare_near_body.jpg",
+    "caption": "Bare cylinder, close-up of the velocity vectors around the body (the blank patch is the cylinder): flow speeds up round the sides and a slow wake forms behind.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fluent_re5000_bare_vs_strake/06_strake_near_body.jpg",
+    "caption": "Strake cylinder, the same close-up: a wider blank body and a broader, slower wake.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fluent_re5000_bare_vs_strake/07_strake_3d_wake.jpg",
+    "caption": "The strake cylinder alone in 3D at t = 14.00 s, with the helical fins visible on the grey body.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fluent_re5000_bare_vs_strake/08_aborted_sst_pilot.jpg",
+    "caption": "The only picture left by the aborted k-omega SST pilot: the mid-span velocity vectors at the start of the run, a uniform stream with the cylinder as a blank gap. The run was stopped at step 296 because the model damped the shedding.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/fluent_re5000_bare_vs_strake/09_laminar_pilot_bare.jpg",
+    "caption": "The laminar pilot that replaced it: mid-span velocity vectors after the first few steps, with fast flow already wrapping round the cylinder.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/cfd/fluent_re5000_bare_vs_strake/results.json",
+   "output/cfd/fluent_re5000_bare_vs_strake/status.json",
+   "output/cfd/fluent_re5000_bare_vs_strake/status_3d.json",
+   "output/cfd/fluent_re5000_bare_vs_strake/final/summary.txt",
+   "output/cfd/fluent_re5000_bare_vs_strake/final_3d/readme.txt",
+   "output/cfd/fluent_re5000_bare_vs_strake/finish_chain.log",
+   "output/cfd/fluent_re5000_bare_vs_strake/chain_3d.log",
+   "output/cfd/fluent_re5000_bare_vs_strake/_aborted_sst_run_bare/log.fluent"
+  ]
+ },
+ {
+  "id": "aircraft_coarse_cfd",
+  "title": "Coarse external-flow checks of the five aircraft models",
+  "kind": "simulation",
+  "status": "finished; two runs repeated for a wrong moment point",
+  "dates": "2026-12-06 to 2026-12-10",
+  "summary": "Each 1:100 fighter model Rumh built in SolidWorks (F/A-18E, F-16C, F-15SA, Typhoon, F-14D) was exported as one closed solid and put through a quick steady airflow simulation at 30 m/s and 4 degrees angle of attack, to prove the export meshes and solves. All eight runs converged in about two to four minutes on roughly 100,000 to 250,000 cells; two had to be repeated because the point the moments are taken about was given in the wrong units. Most of the trouble was in making a watertight body, not in the flow solver, and the coarse meshes make the drag untrustworthy.",
+  "facts": [
+   [
+    "Terms",
+    "CL = lift coefficient, CD = drag coefficient, Cm = pitching-moment coefficient (positive nose-up), L/D = lift over drag. Re = Reynolds number on the mean aerodynamic chord (MAC). y+ = a measure of how thick the first mesh cell at the wall is; above about 300 skin friction cannot be trusted"
+   ],
+   [
+    "Common set-up",
+    "OpenFOAM v2606, steady simpleFoam, k-omega SST with wall functions, air at 15 degC (1.2255 kg/m3), 30 m/s (Mach 0.088), angle of attack 4 deg, coarse mesh (no boundary-layer cells), 500 iterations, results averaged over the last 100"
+   ],
+   [
+    "fa18e_sim_neutral_coarse_test (6 Dec)",
+    "F/A-18E at model scale (1:100, not scaled up): 107,328 cells, Re 81,632 on a 39.88 mm MAC, reference area 4,628.6 mm2. CL 0.287, CD 0.066, Cm +0.045, L/D 4.35. y+ 6 to 204. 115 s on 2 cores. Finished"
+   ],
+   [
+    "f16c_neutral_coarse (7 Dec)",
+    "F-16C at full size: 103,459 cells, Re 7.06e6, reference 27.87 m2 / 3.45 m. CL 0.307, CD 0.0655, L/D 4.69, but pitching moment wrong (Cm 75.9: moment point in the wrong units). Finished, superseded"
+   ],
+   [
+    "f16c_neutral_coarse_cg (7 Dec)",
+    "The same run with the moment point at the centre of gravity: CL 0.307, CD 0.0655, Cm -0.036, L/D 4.69. y+ 98 to 10,795. 109 s on 2 cores. Finished"
+   ],
+   [
+    "f15sa_neutral_coarse_cg (7 Dec)",
+    "F-15SA with 8 missiles and 4 pylons, gear wells open: 108,027 cells, Re 9.93e6, reference 56.5 m2 / 4.85 m. CL 0.216, CD 0.081, Cm -0.017, L/D 2.68; side force 0.014 and roll 0.013 show asymmetry. y+ 76 to 13,104. Finished"
+   ],
+   [
+    "f15sa_r10_clean_coarse_cg (8 Dec)",
+    "F-15SA rebuilt airframe (stage 10), no stores: 106,925 cells. CL 0.247, CD 0.060, Cm +0.0006, L/D 4.12. y+ 42 to 12,373; 32 open edges in the body file. Finished"
+   ],
+   [
+    "typhoon_neutral_coarse_cg (9 Dec)",
+    "Typhoon: 107,175 cells, Re 1.15e7, reference 50 m2 / 5.61 m. CL 0.186, CD 0.0445, L/D 4.19, but pitching moment wrong (Cm 30.4: moment point in the wrong units). Finished, superseded"
+   ],
+   [
+    "typhoon_neutral_coarse_cg2 (9 Dec)",
+    "The same run with the moment point corrected: CL 0.186, CD 0.0445, Cm +0.0067, L/D 4.19. y+ 31 to 11,197; max skewness 8.8. Finished"
+   ],
+   [
+    "f14d_neutral_coarse (10 Dec)",
+    "F-14D, wings at 20 deg sweep: 245,625 cells, Re 6.12e6, reference 52.5 m2 / 2.99 m. CL 0.459, CD 0.0848, Cm +0.070, L/D 5.41. y+ 13 to 9,692; 556 open edges in the body file. 225 s on 4 cores. Finished"
+   ],
+   [
+    "Convergence",
+    "In all eight runs the residuals dropped three orders of magnitude"
+   ],
+   [
+    "Mesh warnings (all eight runs)",
+    "'Some cells are highly skewed (above 4)' and 'checkMesh reported failed mesh checks; the solution may be less accurate or fail to converge' (one failed check each)"
+   ],
+   [
+    "Accuracy of a coarse run (README)",
+    "A first look: pressure-dominated results to roughly 10 to 15 %, but the skin-friction drag of streamlined bodies is over-predicted by about half again. Checked cases: a sphere at Re 100 gave Cd 1.099 against 1.087 (+1.1 %); a NACA 0012 wing on the coarse mesh gave a lift slope about 12 % low and zero-lift drag about 60 % high"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-06 16:49",
+    "what": "F/A-18E: first external-flow test on the united neutral solid, at model scale."
+   },
+   {
+    "when": "2026-12-07 04:28 to 04:32",
+    "what": "F-16C: a first run, then a repeat two minutes later with the moment point corrected."
+   },
+   {
+    "when": "2026-12-07 16:04",
+    "what": "F-15SA (stage 7b): coarse run on the one-solid export with stores, after three export tries."
+   },
+   {
+    "when": "2026-12-08 16:52 to 17:01",
+    "what": "F-15SA (stage 10): the one-solid union of the rebuilt airframe hangs, so a repaired surface mesh of the airframe is run instead (16:56 to 16:58); the project handoff records SolidWorks stuck in the union script and force-restarted at 17:01."
+   },
+   {
+    "when": "2026-12-09 00:04 to 00:08",
+    "what": "Typhoon: a first run, then a repeat with the moment point corrected."
+   },
+   {
+    "when": "2026-12-10 01:56 to 02:45",
+    "what": "F-14D: 33 minutes lost on a hung union; a second export recipe gives a body that meshes, and the run finishes at 02:44."
+   }
+  ],
+  "failures": [
+   {
+    "what": "f16c_neutral_coarse reported a pitching-moment coefficient of 75.9 (and yaw -0.545); the forces were fine.",
+    "cause": "The first run 'had the moment point given in full-size metres in file axes', so the moments were taken about a point far from the aircraft (846 m along the stream in the case file).",
+    "fix": "Rerun at once as f16c_neutral_coarse_cg with the moment point at the gear-up centre of gravity: Cm -0.036. Forces identical (CL 0.307, CD 0.0655).",
+    "source": "output/f16c/STATUS.md (Stage E); output/cfd/f16c_neutral_coarse/case.json; output/cfd/f16c_neutral_coarse_cg/status.json"
+   },
+   {
+    "what": "typhoon_neutral_coarse_cg made the same mistake: Cm 30.4, roll 0.058 and yaw 0.727.",
+    "cause": "'The moment point was given in metres in the file's mm axes, so its moments are wrong.'",
+    "fix": "Rerun as typhoon_neutral_coarse_cg2: Cm +0.0067 (nose-up about the centre of gravity). The first folder is kept; its forces are the same.",
+    "source": "output/typhoon/simulation/README.md; output/typhoon/STATUS.md"
+   },
+   {
+    "what": "F-15SA, first export try: suppressing the gear-well features to get a clean skin broke the fuselage's later Combine features in memory (volume 72,046 mm3 instead of 44,043.8).",
+    "cause": "The F-16 recipe (suppress the wells) does not suit this fuselage, whose later features depend on them.",
+    "fix": "The saved fuselage was reloaded from disk and the export made without gear and doors, with the wells left as open cavities; a lesson was saved. Three export tries in all.",
+    "source": "output/f15sa/STATUS.md (7b); output/f15sa/simulation/README.md"
+   },
+   {
+    "what": "F-15SA, first run: side-force coefficient 0.014 and rolling moment 0.013 on a symmetric aircraft at zero sideslip.",
+    "cause": "Probably stray inner triangles in the exported STL on the right aft top (the outer-shell split also gave several shells because the SolidWorks STL is not vertex-conforming at the unions).",
+    "fix": "Not re-run; logged as an open item. The stage-10 run on a different body is also not symmetric (side force -0.015, yaw -0.025), put down to the coarse mesh.",
+    "source": "output/f15sa/STATUS.md; output/f15sa/simulation/README.md"
+   },
+   {
+    "what": "F-15SA stage 10: the one-solid union hung in a single Parasolid boolean with the rebuilt fuselage (a 220 MB part) for over 20 minutes.",
+    "cause": "The Boolean union with the very heavy rebuilt fuselage did not finish.",
+    "fix": "SolidWorks was force-restarted (nothing unsaved was lost). The CFD body became the airframe exported as posed, with gear, doors, pylons and missiles hidden, and repaired with the mesh_health_check tool (3 degenerate and 1,213 duplicate triangles removed, 4 holes capped); the remaining non-manifold edges were bridged by the mesher. The one-solid part with stores was not remade.",
+    "source": "output/f15sa/simulation/README.md; output/f15sa/STATUS.md; HANDOFF.md"
+   },
+   {
+    "what": "Typhoon: SolidWorks' own STL of the united solid lost the forebody (no triangles ahead of x = 22 mm, faces missing below x = 45 mm) although the solid itself was complete.",
+    "cause": "A fault in SolidWorks' STL export of this solid, at both custom and fine settings; the reason is not recorded.",
+    "fix": "The CFD body was meshed from the STEP file in FreeCAD instead (linear deflection 0.005 mm): watertight, 0 open edges, volume within 0.02 % of SolidWorks. The bad STLs are kept only as evidence.",
+    "source": "output/typhoon/simulation/README.md"
+   },
+   {
+    "what": "F-14D: the all-pairs union was still in its second pass after 30 minutes; 33 minutes were lost.",
+    "cause": "Every Boolean with the stage-6 fuselage, which has thousands of well, door and relief faces, is slow.",
+    "fix": "SolidWorks was force-restarted at 02:28 and a second recipe used: the clean pre-gear fuselage skin, a 4-minute time box, 23 parts united and 37 left as separate touching solids. The mesh from FreeCAD had 62 holes closed (703 non-manifold edges remain where bodies touch) and snappyHexMesh meshed it (245,625 cells).",
+    "source": "output/f14d/STATUS.md (7d)"
+   },
+   {
+    "what": "In every run the mesh failed one checkMesh test (cells skewed above 4, up to 8.8 for the Typhoon) and y+ ran into the thousands (average about 2,500 to 4,500 on the full-size runs).",
+    "cause": "The coarse mesh has no boundary-layer cells, so the first cell at the wall is far too thick for wall functions.",
+    "fix": "Not fixed: each run reports 'use a finer mesh for trustworthy skin-friction drag' and the notes call the results a first look only. No medium or fine run of these bodies exists in OpenFOAM.",
+    "source": "output/cfd/f15sa_neutral_coarse_cg/status.json; output/fa18e_super_hornet/simulation/README.md"
+   },
+   {
+    "what": "The F/A-18E landing-gear-down export is not one closed shell (6 bodies, 5 small enclosed voids, 2 non-manifold edges) and was not simulated.",
+    "cause": "The real model has 0.02 mm hinge and seal gaps at the nose gear and doors, which no Boolean unites.",
+    "fix": "Left as a decision for the owner (bridging the gaps changes the model).",
+    "source": "output/fa18e_super_hornet/simulation/README.md"
+   },
+   {
+    "what": "Known limit of the external-flow tool: starting two multi-core runs at the same moment can make Microsoft MPI lose its 'smpd' manager and abort a run; and a run started from a Claude Code session can be stopped when that session ends its turn.",
+    "cause": "MS-MPI process management on Windows; process lifetime tied to the session that started it.",
+    "fix": "The tool retries the affected angle once when it can, cfd_results reports a run that stopped unexpectedly, and the README says to start long studies through Rumh.",
+    "source": "README.md (External flow around any body); HANDOFF.md (CFD notes)"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/aircraft_coarse_cfd/01_convergence_fa18e.jpg",
+    "caption": "F/A-18E test: force coefficients (top) and solver residuals (bottom) against iteration. The coefficients are flat after about 50 iterations; residuals fall three orders or more.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/aircraft_coarse_cfd/02_convergence_f16c_wrong_moment_point.jpg",
+    "caption": "F-16C, first run. The forces converge normally (CL 0.307, CD 0.0655), but this is the run whose moments were taken about the wrong point and had to be repeated.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/aircraft_coarse_cfd/03_convergence_f16c_cg.jpg",
+    "caption": "F-16C, repeat with the moment point at the centre of gravity: the same force and residual histories.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/aircraft_coarse_cfd/04_convergence_f15sa.jpg",
+    "caption": "F-15SA with stores (stage 7b): CL 0.216, CD 0.081; the green side-force line sits visibly above zero, the asymmetry noted in the build log.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/aircraft_coarse_cfd/05_convergence_f15sa_stage10.jpg",
+    "caption": "F-15SA rebuilt airframe without stores (stage 10): CL 0.247, CD 0.060, with a small bump in the residuals near iteration 300.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/aircraft_coarse_cfd/06_convergence_typhoon_wrong_moment_point.jpg",
+    "caption": "Typhoon, first run: forces converge (CL 0.186, CD 0.0445) but the moments were about a point given in the wrong units.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/aircraft_coarse_cfd/07_convergence_typhoon_cg2.jpg",
+    "caption": "Typhoon, repeat with the corrected moment point: identical forces; residuals level off with small regular spikes.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/aircraft_coarse_cfd/08_convergence_f14d.jpg",
+    "caption": "F-14D on its 245,625-cell mesh: CL 0.459, CD 0.0848.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/cfd/fa18e_sim_neutral_coarse_test/status.json",
+   "output/cfd/f16c_neutral_coarse/status.json",
+   "output/cfd/f16c_neutral_coarse_cg/status.json",
+   "output/cfd/f15sa_neutral_coarse_cg/status.json",
+   "output/cfd/f15sa_r10_clean_coarse_cg/status.json",
+   "output/cfd/typhoon_neutral_coarse_cg/status.json",
+   "output/cfd/typhoon_neutral_coarse_cg2/status.json",
+   "output/cfd/f14d_neutral_coarse/status.json",
+   "output/fa18e_super_hornet/simulation/README.md",
+   "output/f16c/simulation/README.md",
+   "output/f15sa/simulation/README.md",
+   "output/typhoon/simulation/README.md",
+   "output/f14d/STATUS.md",
+   "README.md"
+  ]
+ },
+ {
+  "id": "typhoon_test_campaign",
+  "title": "Eurofighter Typhoon test campaign in Ansys Fluent, with a wing stress check",
+  "kind": "simulation",
+  "status": "finished; two cases repeated with another solver, one picture step stuck",
+  "dates": "2026-12-10 to 2026-12-11",
+  "summary": "The Typhoon model, scaled to full size (15.96 m long), was 'flown' through twelve steady airflow cases in Ansys Fluent: an angle-of-attack sweep from 0 to 30 degrees at Mach 0.25, a sideslip case, a transonic case at Mach 0.85 and supersonic cases at Mach 1.2 and 1.6. The air loads were then put on an assumed carbon-fibre wing box for a 9 g pull-up in Ansys Mechanical. All twelve cases finished overnight; the first two had to be repeated because the solver first chosen gave wakes with spurious fast blobs and force swings of +/-13 %. The lift coefficient was still rising at 30 degrees (0.804), the best lift-to-drag ratio was 3.93, and the assumed wing box came out overstressed (margin factor 0.48).",
+  "facts": [
+   [
+    "Terms",
+    "CL, CD, Cm = lift, drag and pitching-moment coefficients (Cm positive nose-up, about the centre of gravity). L/D = lift over drag. Mach = speed over the speed of sound. 'CL osc' = peak-to-peak wobble of CL over the last 100 iterations. von Mises stress = a single number for how hard a material is loaded"
+   ],
+   [
+    "Reference values",
+    "Wing area 50 m2, mean aerodynamic chord 5.61 m, moments about the centre of gravity (x = 1.12 m behind the model reference, 1.23 m below it)"
+   ],
+   [
+    "Meshes",
+    "snappyHexMesh converted for Fluent: half model with a symmetry plane 555,629 cells; full model (for sideslip) 924,188 cells. No boundary-layer prism cells. checkMesh failed one check on each (max skewness 7.85 and 7.82, max non-orthogonality 62.2)"
+   ],
+   [
+    "Solver",
+    "Ansys Fluent 2027 R1 Student, steady, density-based implicit (Roe flux, low-speed preconditioning at Mach 0.25), SST k-omega, ideal gas, pressure far-field 120 to 200 m away. 800 iterations (900 transonic, 1,100 supersonic); each value is the mean of the last 100"
+   ],
+   [
+    "Alpha 0 deg, Mach 0.25",
+    "CL -0.0039, CD 0.0360, Cm -0.0034, L/D -0.11, CL osc 0.046. 20.0 min. Done"
+   ],
+   [
+    "Alpha 4 deg, Mach 0.25",
+    "CL 0.1011, CD 0.0396, Cm 0.0068, L/D 2.55, CL osc 0.045. 20.0 min. Done"
+   ],
+   [
+    "Alpha 8 deg, Mach 0.25",
+    "CL 0.2143, CD 0.0545, Cm 0.0179, L/D 3.93, CL osc 0.056. 19.5 min. Done"
+   ],
+   [
+    "Alpha 12 deg, Mach 0.25",
+    "CL 0.3315, CD 0.0844, Cm 0.0313, L/D 3.93, CL osc 0.048 (rerun; the first, pressure-based run gave CL 0.4789, CD 0.1302). Done"
+   ],
+   [
+    "Alpha 16 deg, Mach 0.25",
+    "CL 0.4675, CD 0.1373, Cm 0.0459, L/D 3.41. 19.5 min. Done"
+   ],
+   [
+    "Alpha 20 deg, Mach 0.25",
+    "CL 0.6070, CD 0.2122, Cm 0.0607, L/D 2.86 (rerun; the first, pressure-based run gave CL 0.8262, CD 0.3024). Done"
+   ],
+   [
+    "Alpha 25 deg, Mach 0.25",
+    "CL 0.7137, CD 0.3171, Cm 0.0753, L/D 2.25. 20.0 min. Done"
+   ],
+   [
+    "Alpha 30 deg, Mach 0.25",
+    "CL 0.8043, CD 0.4402, Cm 0.0870, L/D 1.83. 20.0 min. Done"
+   ],
+   [
+    "Sideslip 5 deg, alpha 8 deg, Mach 0.25 (full model)",
+    "CL 0.3916, CD 0.0690, Cm 0.0249, L/D 5.68; side force CY -0.0525, yaw Cn 0.0158, roll Cl -0.0229. 32.5 min. Done (no Fluent pictures)"
+   ],
+   [
+    "Transonic, Mach 0.85, alpha 4 deg (11,000 m)",
+    "CL 0.0968, CD 0.0507, Cm -0.0131, L/D 1.91. 23.5 min. Done"
+   ],
+   [
+    "Supersonic, Mach 1.2, alpha 2 deg",
+    "CL 0.0004, CD 0.0684, Cm -0.0038, L/D 0.01. 25.0 min. Done"
+   ],
+   [
+    "Supersonic, Mach 1.6, alpha 2 deg",
+    "CL 0.0616, CD 0.0696, Cm -0.0066, L/D 0.89. 25.5 min. Done"
+   ],
+   [
+    "Derived",
+    "Lift-curve slope 0.02727 per degree (0 to 8 deg); drag coefficient at zero angle 0.0360; static margin -9.8 % of the mean chord (unstable in pitch, as the Typhoon is designed to be); directional stability Cn_beta +0.003164 per degree (stable); stall not reached by 30 deg in these steady runs"
+   ],
+   [
+    "Wing stress check (Ansys Mechanical APDL, Student)",
+    "9 g symmetric pull-up at 16 t, total lift 1.41 MN; one wing carries 538 kN, root bending moment 1,031 kN m. Assumed carbon-fibre box (skins 10 to 3 mm, spars 9 to 3 mm, ribs 3 mm), 1,364 nodes, 1,440 shell elements. Peak von Mises stress 421 MPa at limit load and 631 MPa at ultimate (x1.5), against an assumed allowable of 300 MPa: margin factor 0.48. Tip deflection 125 mm at limit, 188 mm at ultimate"
+   ],
+   [
+    "Tests planned but not run",
+    "Control-surface effectiveness (each deflection needs a new export and mesh, about 45 min each); dynamic stability derivatives (time, Student limits); intake and engine-jet effects (the body has closed intakes and nozzles); mesh independence (the Student licence allows about 1 million cells)"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-10 20:26 to 20:30",
+    "what": "The body STL is written, the half and full meshes are built with snappyHexMesh and converted for Fluent, and a probe journal checks Fluent."
+   },
+   {
+    "when": "2026-12-10 20:49 to 21:25",
+    "what": "The chain starts with alpha 12 and alpha 20 degrees, using the pressure-based coupled solver (CL 0.4789 and 0.8262). A first wing stress analysis is made from the 12 degree result."
+   },
+   {
+    "when": "2026-12-10 21:26 to 23:30",
+    "what": "Six more Mach 0.25 angles (0, 4, 8, 16, 25, 30 degrees) run one after another, about 20 minutes each, now with the density-based solver; pictures are rendered after each."
+   },
+   {
+    "when": "2026-12-10 23:31 to 2026-12-11 00:30",
+    "what": "Mach 1.6, then the 5 degree sideslip case on the full model."
+   },
+   {
+    "when": "2026-12-11 00:58",
+    "what": "Fluent's own picture step for the sideslip case has been stuck for 28 minutes and is stopped; the chain moves on."
+   },
+   {
+    "when": "2026-12-11 00:58 to 01:48",
+    "what": "Mach 0.85 and Mach 1.2."
+   },
+   {
+    "when": "2026-12-11 01:50 to 02:36",
+    "what": "The 12 and 20 degree cases are repeated with the density-based solver (CL 0.3315 and 0.6070); the wing stress analysis and pictures are redone."
+   },
+   {
+    "when": "2026-12-11 02:42",
+    "what": "Results summary, plots, videos and the test-programme document are written."
+   },
+   {
+    "when": "2026-12-11 02:42 to 07:02",
+    "what": "Notifying the owner: six WhatsApp attempts fail, twenty phone-call attempts are refused during quiet hours, and the call is placed at 07:02."
+   }
+  ],
+  "failures": [
+   {
+    "what": "The first two subsonic runs (alpha 12 and 20 degrees) were wrong: their wakes showed spurious fast blobs and the forces swung by +/-13 %. They gave CL 0.4789 / CD 0.1302 and CL 0.8262 / CD 0.3024.",
+    "cause": "They used Fluent's pressure-based coupled solver.",
+    "fix": "Both were repeated at the end of the chain with the density-based implicit solver used for every other case: CL 0.3315 / CD 0.0844 and CL 0.6070 / CD 0.2122. The wing stress analysis, which takes its loads from the 12 degree case, was redone too. The first results are kept in folders prefixed _pb_.",
+    "source": "output/cfd/typhoon_test_campaign/results/results_summary.txt; output/cfd/typhoon_test_campaign/logs/chain.log"
+   },
+   {
+    "what": "For the sideslip case Fluent's picture journal (post.jou) hung: 'post.jou stuck (elapsed 28 min, transcript idle 28 min) - stopping it'. The case has 0 Fluent pictures.",
+    "cause": "Not recorded.",
+    "fix": "The chain stopped the stuck step and carried on. The separate 3D renders of the case were still made (18 pictures); the Fluent pictures were not retried.",
+    "source": "output/cfd/typhoon_test_campaign/logs/chain.log; output/cfd/typhoon_test_campaign/logs/render_b05_a08_m025.log"
+   },
+   {
+    "what": "A test of the picture journal at 21:12 failed with 'ANSYS LICENSE MANAGER ERROR: Maximum licensed number of demo users already reached.'",
+    "cause": "It was started while the chain's own Fluent run was in progress (the alpha 20 degree case ran from 21:08 to 21:25); the Student licence did not allow another session.",
+    "fix": "Not recorded; the chain runs its picture step only after each solve has ended.",
+    "source": "output/cfd/typhoon_test_campaign/_post_test/fluenterror.log; output/cfd/typhoon_test_campaign/logs/chain.log"
+   },
+   {
+    "what": "Three videos described in the results README (alpha_sweep_vortices.mp4, mach_sweep_schlieren.mp4, mach_sweep_mach_number.mp4) are not in the videos folder, which holds six. The documentation script stopped at the first of them with 'AttributeError: Image object has no attribute read'.",
+    "cause": "The traceback shows the video encoder calling Image.open on a picture that was already loaded (the cross-faded sweep frames) instead of a file name.",
+    "fix": "Not recorded. The six other videos were encoded before the error.",
+    "source": "output/cfd/typhoon_test_campaign/logs/docs.log; output/cfd/typhoon_test_campaign/results/README.txt"
+   },
+   {
+    "what": "The owner could not be told the campaign had finished for over four hours: six WhatsApp messages failed and twenty phone calls were refused.",
+    "cause": "WhatsApp: 'Twilio could not find a Channel with the specified From address' (the sandbox had not been joined in the last 24 hours). Calls: quiet hours, 23:00 to 07:00.",
+    "fix": "The chain kept trying every ten minutes and the call went through at 07:02 as a message only, because the phone line was not running.",
+    "source": "output/cfd/typhoon_test_campaign/logs/chain.log"
+   },
+   {
+    "what": "Both meshes failed one checkMesh test (max skewness 7.85) and have no boundary-layer cells, so y+ is in the hundreds to thousands and the drag is only approximate.",
+    "cause": "The Student licence caps the mesh at about 1 million cells, so there is one mesh level and no room for boundary-layer cells (the mesh log shows a first half mesh at a coarser surface level with 169,827 cells before the 555,629-cell one that was used). Why the skewness check fails is not recorded.",
+    "fix": "Not fixable under the licence. The summary says lift, pressure distributions, moments, vortices and shocks are more trustworthy than drag, and that the results are trends, not certification-grade numbers.",
+    "source": "output/cfd/typhoon_test_campaign/logs/mesh_half.log; output/cfd/typhoon_test_campaign/mesh_half/mesh_info.json; output/cfd/typhoon_test_campaign/results/results_summary.txt"
+   },
+   {
+    "what": "The high-angle results are mean values of a flow that is really unsteady, and the stall was not found.",
+    "cause": "Steady RANS: above about 20 degrees the real leading-edge vortices burst and the flow becomes unsteady. The proper method (a transient detached-eddy simulation on 3 to 5 million cells) is beyond the licence.",
+    "fix": "Not fixed; the oscillation band of the forces is reported and the limitation is stated.",
+    "source": "output/cfd/typhoon_test_campaign/results/results_summary.txt; output/cfd/typhoon_test_campaign/results/Typhoon_test_programme.txt"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/typhoon_test_campaign/01_vortices_alpha20.jpg",
+    "caption": "Angle of attack 20 degrees, Mach 0.25: the vortices shed by the canards and wing leading edges, drawn as surfaces coloured by local speed. They run back over the wing and give the canard-delta its extra lift.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon_test_campaign/02_surface_cp_top_alpha20.jpg",
+    "caption": "Pressure coefficient on the upper surface at 20 degrees. Deep blue is strong suction, the lift from the vortices.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon_test_campaign/03_skin_friction_lines_alpha20.jpg",
+    "caption": "Skin-friction lines on the upper surface at 20 degrees, a digital version of oil-flow streaks in a wind tunnel, over the surface pressure.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon_test_campaign/04_streamlines_alpha20.jpg",
+    "caption": "Streamlines released at the canards, leading-edge extensions, wing leading edges and tips at 20 degrees; the twisted bundles are the vortices.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon_test_campaign/05_schlieren_mach160.jpg",
+    "caption": "Mach 1.6: numerical schlieren on the centre plane. The dark lines are shock waves and expansion fans from the nose, canopy, intake and tail.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon_test_campaign/06_shock_surfaces_mach160.jpg",
+    "caption": "Mach 1.6: the shock fronts shown in 3D on three planes (glowing lines), with the aircraft in grey.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon_test_campaign/07_alpha_sweep_plots.jpg",
+    "caption": "The angle-of-attack sweep at Mach 0.25: lift curve (still rising at 30 degrees, CL 0.80), drag polar, pitching moment and lift-to-drag ratio (peak 3.93 at 8 to 12 degrees).",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon_test_campaign/08_mach_range_plots.jpg",
+    "caption": "Drag, lift and pitching-moment coefficients across the speed range: Mach 0.25 and 0.85 at 4 degrees, Mach 1.2 and 1.6 at 2 degrees. Drag rises from 0.0396 to about 0.07.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon_test_campaign/09_wing_von_mises_stress.jpg",
+    "caption": "The wing stress check: von Mises stress in the assumed carbon-fibre wing box at 9 g, shown inside the see-through aircraft. Peak 421 MPa at the clamped root corner.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon_test_campaign/10_pressure_based_wake_alpha20.jpg",
+    "caption": "From the first, rejected run of the 20 degree case (pressure-based solver): total-pressure loss on planes behind the aircraft, with large bright patches in the wake. This run was repeated with the density-based solver.",
+    "failed": true
+   }
+  ],
+  "files": [
+   "output/cfd/typhoon_test_campaign/status.json",
+   "output/cfd/typhoon_test_campaign/results/results_summary.txt",
+   "output/cfd/typhoon_test_campaign/results/results_table.csv",
+   "output/cfd/typhoon_test_campaign/results/README.txt",
+   "output/cfd/typhoon_test_campaign/results/Typhoon_test_programme.txt",
+   "output/cfd/typhoon_test_campaign/logs/chain.log",
+   "output/cfd/typhoon_test_campaign/logs/docs.log",
+   "output/cfd/typhoon_test_campaign/logs/fea.log",
+   "output/cfd/typhoon_test_campaign/mesh_half/mesh_info.json",
+   "output/cfd/typhoon_test_campaign/mesh_full/mesh_info.json"
+  ]
+ },
+ {
+  "id": "viv_shootout_film",
+  "title": "The 'VIV Suppression Shootout' film",
+  "kind": "film",
+  "status": "finished (version 6 is current; nobody has listened to it)",
+  "dates": "2026-11-22 to 2026-11-25",
+  "summary": "A 2 minute 17 second opener for the senior design presentation: kinetic typography in red, black and off-white over real flow simulations of a cylinder shedding vortices and of the three devices meant to stop its vibration. It went through six versions in four days, each fixing or changing one thing: wrong rig numbers, a strake simulation replaced by the project's own OpenFOAM runs, a voiceover added, re-voiced and then removed, and finally a results card recomputed at the rig's real mass and damping, which changed the headline figure from -49 % to -14 % vibration amplitude. Version 6 was rendered on this PC at 1080p and 4K.",
+  "facts": [
+   [
+    "Format",
+    "1920 x 1080, 30 fps, 4,110 frames (137 s); also 3840 x 2160. Cut to a music track supplied by the owner"
+   ],
+   [
+    "Simulations shown",
+    "Lattice-Boltzmann runs at Reynolds number 150 (cylinder free to move across the flow, devices fixed to it) for most scenes; from v3 the two strake wake scenes show the project's 3D OpenFOAM runs at Re 2660 (viv_bare_3d_U010 and viv_strakes_3d_U010, fixed cylinder)"
+   ],
+   [
+    "Lattice-Boltzmann figures on screen",
+    "Strakes: amplitude -49 % (v1 to v5) or -14 % (v6), drag +52 %, lift -25 %. Splitter plate: lift -51 %, drag -17 %. Fairing: amplitude -79 %, drag -20 %, lift -63 %. Each against the bare run on the same grid"
+   ],
+   [
+    "v1",
+    "73.5 s, VIV physics only. Superseded: its rig numbers were wrong. Not in output/"
+   ],
+   [
+    "v2",
+    "137 s: physics, the assistant, the three devices, model results, toolkit, team card. In output: viv_suppression_shootout_v2_phone.mp4, 26.5 MB"
+   ],
+   [
+    "v3 (22 Nov)",
+    "v2 with three changes: OpenFOAM strake wakes, the assistant's new window, a voiceover (stock voice, 38 lines). Files: v3.mp4 132.1 MB, v3_phone.mp4 47.1 MB"
+   ],
+   [
+    "v4 (23 Nov)",
+    "v3's picture with the voiceover in the owner's cloned voice. Files: v4.mp4 132.0 MB, v4_phone.mp4 47.2 MB"
+   ],
+   [
+    "v5 (24 Nov)",
+    "v4's picture with v2's soundtrack: no voiceover. Files: v5.mp4 131.9 MB, v5_phone.mp4 47.2 MB"
+   ],
+   [
+    "v6 (24 to 25 Nov)",
+    "v5 with the strake card recomputed at the rig's mass and damping; rendered on this PC. Files: v6.mp4 87.6 MB, v6_phone.mp4 39.2 MB, v6_4k.mp4 286.1 MB, v6_preview_720p.mp4 21.3 MB, v5_4k.mp4 286.4 MB (the old card at 4K), teaser_9x16.mp4 8.4 MB (38.7 s, 1080 x 1920), thumbnail 4K png 2.7 MB and 1280 x 720 jpg"
+   ],
+   [
+    "Strake card, old against new",
+    "At mass ratio 2 and damping ratio 0.002 (v1 to v5): bare peak amplitude 0.393 D, strakes 0.201 D, -49 %. At the rig's mass ratio 4.77 and damping ratio 0.010 (v6): bare 0.367 D, strakes 0.317 D, -14 %"
+   ],
+   [
+    "Render times on this PC",
+    "1080p (v6): 4,110 frames in 120 s plus 31 s encoding. 4K (the v5 card): 4,110 frames in 327 s plus 103 s encoding; the v6 4K encode took 101 s. Teaser: 1,160 frames in 27 s plus 7 s"
+   ],
+   [
+    "Sound",
+    "v3: -11.1 LUFS, peak -1.2 dBFS. v4: -11.2 LUFS, peak -1.5 dBFS. v5 and v6 use v2's mix unchanged"
+   ],
+   [
+    "Checks",
+    "v5's video packets hash the same as v4 (4,110 frames). The PC render of v5's content matches v5 to 30 to 45 dB at 21 times through the film. Speech was checked by transcribing with faster-whisper, not by ear"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "v1",
+    "what": "A 73.5 s film of the VIV physics only, delivered unattended. Its rig numbers (0.4 m/s, 3 Hz) were wrong."
+   },
+   {
+    "when": "v2 (by 2026-11-22)",
+    "what": "Same style with the project content added: the assistant, the three devices and a new 3D strake simulation. A smaller phone copy is made because the full file would not save to a phone."
+   },
+   {
+    "when": "v3, 2026-11-22",
+    "what": "The strake wake scenes are replaced by the project's own OpenFOAM runs, the assistant's new window is recorded, and a voiceover is added. Every other frame is identical to v2."
+   },
+   {
+    "when": "v4, 2026-11-23",
+    "what": "New soundtrack only: the voiceover re-made in the owner's cloned voice with more energy. No frame is rendered again."
+   },
+   {
+    "when": "v5, 2026-11-24",
+    "what": "The voiceover is removed at the owner's request: v4's picture joined to v2's soundtrack by stream copy."
+   },
+   {
+    "when": "2026-11-24",
+    "what": "All lattice-Boltzmann runs are repeated so the film can be rendered away from the rented workspace; every series matches the original exactly. The two 3D runs are then repeated with the rig's mass and damping."
+   },
+   {
+    "when": "v6, 2026-11-24 to 25",
+    "what": "The strake card shows the rig-value runs (-14 %). The film is rendered on this PC at 1080p and 4K, with a vertical teaser and a thumbnail."
+   }
+  ],
+  "failures": [
+   {
+    "what": "v1 showed wrong numbers for the test rig: 0.4 m/s and 3 Hz.",
+    "cause": "They came from example prompts in the assistant's README, not from the rig.",
+    "fix": "Superseded by v2, which uses the project's content.",
+    "source": "viv-shootout/video/shootout-film/HANDOFF.md (a separate repository on the PC, section 1)"
+   },
+   {
+    "what": "The strake simulation available for the film was not correct, and the first 3D replacement blew up: 'Without the Smagorinsky term it diverged at step 1 870.'",
+    "cause": "The existing strake result was a 2D section, which cannot represent a helix. The new 3D lattice-Boltzmann run is coarse (fins 4 cells high and 2 thick) and was unstable without a turbulence term.",
+    "fix": "A 3D run on a 288 x 160 x 93 grid (4.3 million cells) with a Smagorinsky constant of 0.14 ran through. Its released response still had not settled after 11 cycles.",
+    "source": "viv-shootout/video/shootout-film/HANDOFF.md (sections 2 and 5)"
+   },
+   {
+    "what": "The full-quality v2 file (131 MB) would not save to the phone's camera roll.",
+    "cause": "File size.",
+    "fix": "A 47 MB phone copy was made, and phone copies were kept for every later version.",
+    "source": "viv-shootout/video/shootout-film/HANDOFF.md (section 1)"
+   },
+   {
+    "what": "The music track contains swear words, and the audience is examiners.",
+    "cause": "The supplied song.",
+    "fix": "The words are censored by dropping the volume where they occur. Nobody has checked the three censored words by ear.",
+    "source": "viv-shootout/video/shootout-film/HANDOFF.md (sections 2 and 8)"
+   },
+   {
+    "what": "v2's strake scenes showed the film's own lattice-Boltzmann span stack rather than the project's real CFD.",
+    "cause": "The owner asked for their own OpenFOAM strake simulation to be used instead.",
+    "fix": "v3 shows viv_bare_3d_U010 and viv_strakes_3d_U010. The plates were rebuilt from the 80 mid-span vorticity samples of each run at 1440 x 810 (not from the 640 x 480 video), with four in-between frames per sample. The next card still shows the lattice-Boltzmann free-vibration run and is labelled as such, because the OpenFOAM run is a fixed cylinder with no amplitude.",
+    "source": "output/film_v3/NOTES.md"
+   },
+   {
+    "what": "With the settings used for the stock voice, the owner's cloned voice sounded flat: its pitch moved 4.1 semitones against 7.1 for the stock voice.",
+    "cause": "The voice model (multilingual v2) with the cloned voice.",
+    "fix": "v4 uses the newer model with an '[excited]' delivery tag, which gave about 10 semitones on the test lines (median 7.5 over the 38 final lines).",
+    "source": "output/film_v4/NOTES.md"
+   },
+   {
+    "what": "The newer voice model speaks about 40 % slower, ignores the speed setting, and swallowed the start of a line: it read 'Jarvis:' as a speaker label and did not say it. One line, 'a tiny force', is still transcribed wrongly over the loudest part of the music.",
+    "cause": "Behaviour of the voice model; the music drop under that line.",
+    "fix": "Several takes per line were recorded, pauses longer than 0.20 s cut to 0.14 s, and clips played up to 1.22 times faster without changing pitch (seven lines are at that limit); the line was reworded to 'Ask Jarvis out loud...'; the takes that stayed clear over the drop were pinned and raised by 2 and 3 dB. The words are on screen in large type at that moment.",
+    "source": "output/film_v4/NOTES.md"
+   },
+   {
+    "what": "The voiceover was taken out again.",
+    "cause": "The owner asked for it to be removed and everything else kept.",
+    "fix": "v5 was built without rendering: v4's video stream and v2's audio stream, both copied unchanged. A transcription hears only the assistant's own lines in his scene (22 words) where v4 had 304.",
+    "source": "output/film_v5/NOTES.md"
+   },
+   {
+    "what": "The strake results card overstated the effect: -49 % vibration amplitude.",
+    "cause": "The run behind it used a mass ratio of 2 and a damping ratio of 0.002, not the rig's 4.77 and 0.010.",
+    "fix": "v6 repeats the two 3D runs at the rig's values: -14 %. Drag (+52 %) and lift (-25 %) are unchanged because mass and damping do not act on a fixed body. The straked response was still growing when the run ended, so even -14 % may overstate the effect; the team still has to choose which card to show, and a 4K copy with the old card is kept.",
+    "source": "output/film_v6/NOTES.md; HANDOFF.md (section 18.1)"
+   },
+   {
+    "what": "The film could only be rendered in a rented workspace that is kept about 24 hours after last use, on a trial that was nearly spent, and the simulation frames it needs were not in any bundle.",
+    "cause": "v2 to v4 were built in the Higgsfield sandbox.",
+    "fix": "On 24 November every lattice-Boltzmann run was repeated (18 minutes on the PC for the 2D run, about 2 hours in the sandbox for the others) and matched the originals exactly; from v5 on the film renders on this PC from output/film_ws.",
+    "source": "viv-shootout/video/shootout-film/HANDOFF.md (section 5); output/film_v3/NOTES.md; HANDOFF.md"
+   },
+   {
+    "what": "The 4K copy with the old card (v5_4k) lacks the film's last 2 black frames.",
+    "cause": "Not recorded.",
+    "fix": "Not fixed; noted.",
+    "source": "output/film_v6/NOTES.md"
+   },
+   {
+    "what": "No version has been listened to: 'Nobody has listened to any of them.'",
+    "cause": "The assistant cannot hear; speech and sound were checked only by transcription and loudness measurement.",
+    "fix": "Open: listening to the film is the first open item in its handoff.",
+    "source": "output/film_v6/NOTES.md; output/film_v5/NOTES.md; output/film_v4/NOTES.md; output/film_v3/NOTES.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/viv_shootout_film/01_thumbnail.jpg",
+    "caption": "The film's thumbnail: the title over the lock-in wake of a vibrating cylinder (cropped above the credit line).",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_shootout_film/02_lock_in_free_cylinder.jpg",
+    "caption": "50 s in: the cylinder released on a spring. 'It starts following the structure': the wake swings wide as the vibration locks in (lattice-Boltzmann run).",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_shootout_film/03_jarvis_hud_scene.jpg",
+    "caption": "72 s in: the assistant's own window answering a spoken question; the subtitle reads 'Reduced velocity is 4.8, squarely in the lock-in band.'",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_shootout_film/04_openfoam_bare_wake.jpg",
+    "caption": "88 s in, new in v3: the project's 3D OpenFOAM run of the bare cylinder at Re 2660, mid-span slice. 'A bare cylinder sheds in step.'",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_shootout_film/05_openfoam_strake_wake.jpg",
+    "caption": "91 s in, new in v3: the OpenFOAM run with helical strakes. 'Strakes scramble the wake.'",
+    "failed": false
+   },
+   {
+    "src": "docs/img/viv_shootout_film/06_strake_card_v6.jpg",
+    "caption": "94 s in, changed in v6: the 'Let them go' card. Displacement traces of the bare (white) and straked (red) cylinders free to move, at the rig's mass and damping: vibration amplitude -14 %, drag +52 %.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/film_v6/NOTES.md",
+   "output/film_v5/NOTES.md",
+   "output/film_v4/NOTES.md",
+   "output/film_v3/NOTES.md",
+   "output/film_ws/render_v6.log",
+   "output/film_ws/render_4k_v6.log",
+   "output/film_ws/teaser_render.log",
+   "HANDOFF.md"
+  ]
+ }
+]

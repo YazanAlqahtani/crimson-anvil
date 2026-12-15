@@ -1,0 +1,2019 @@
+{
+ "timeline": [
+  {
+   "when": "2026-11-11",
+   "what": "The project starts as a set of engineering calculation tools (beams, stress, vibration, fluids, materials) served to Claude Desktop through a local tool server (commit 4ce3cc4)."
+  },
+  {
+   "when": "2026-11-11",
+   "what": "Tools for analysing time-series sensor data from the owner's vortex-induced-vibration test rig are added (commit fa0dd1b)."
+  },
+  {
+   "when": "2026-11-11",
+   "what": "The first CAD tools arrive: three fixed parts (plate, cylinder, bracket) that either FreeCAD or SolidWorks can build from one shared description (commit 3fa8fc7)."
+  },
+  {
+   "when": "2026-11-11",
+   "what": "The tools are registered in Claude Desktop, so they can be used in ordinary chats (commit f092672)."
+  },
+  {
+   "when": "2026-11-12",
+   "what": "The SolidWorks backend is fixed on a real SolidWorks 2024 install after every call to a no-argument method failed with \"Member not found\" (commit 8b4ecd9)."
+  },
+  {
+   "when": "2026-11-12",
+   "what": "The voice assistant is added: wake word, local speech-to-text on the graphics card, Claude as the brain, and spoken answers (commit 478ba63)."
+  },
+  {
+   "when": "2026-11-12",
+   "what": "CFD tools for flow past a cylinder are added, run through OpenFOAM or SolidWorks Flow Simulation (commit 07fe53c)."
+  },
+  {
+   "when": "2026-11-12",
+   "what": "The voice brain moves to the Claude subscription through the Claude Agent SDK, with an API key as backup and spoken yes/no guardrails before risky actions (commit a268d4d)."
+  },
+  {
+   "when": "2026-11-12",
+   "what": "In the first live voice run the assistant, then called Jarvis, writes its first tool for itself: a thin-wall pressure vessel calculator (commit eee3e27)."
+  },
+  {
+   "when": "2026-11-12",
+   "what": "The voice log starts recording when the assistant starts, stops and crashes, so a silent death can be noticed at the next start (commit 38756b1)."
+  },
+  {
+   "when": "2026-11-13",
+   "what": "An overnight run that stalled is traced to a full 100-message buffer in the SDK; the fix also lets the owner interrupt the assistant by talking over it (commit edb1543)."
+  },
+  {
+   "when": "2026-11-13",
+   "what": "Two crashes in the audio driver are fixed and push to talk is added (commits cd92151 and 7bc44b5)."
+  },
+  {
+   "when": "2026-11-13",
+   "what": "A rewrite of the core in Rust is tried on a side branch with the verdict \"go\", but it is not continued (HANDOFF.md, section 4.4)."
+  },
+  {
+   "when": "2026-11-14",
+   "what": "Reading one full-screen screenshot stops killing the session: the message size limit is raised from 1 MB to 64 MB (commit d7db38b)."
+  },
+  {
+   "when": "2026-11-17",
+   "what": "The assistant gets a formal British-butler manner, a cloud voice from ElevenLabs and desktop icons (commit 865c7c8)."
+  },
+  {
+   "when": "2026-11-17",
+   "what": "The standalone app is released: a window, a tray icon and a floating orb that moves with the voices (commit 78dbb48, pull request 1)."
+  },
+  {
+   "when": "2026-11-18",
+   "what": "A branch with memory, rig tools and resumable CFD runs is written but never pushed, and two pull requests (wake video for every CFD run, a presentation film) are opened and left open (HANDOFF.md, section 4)."
+  },
+  {
+   "when": "2026-11-22",
+   "what": "The app is redrawn in a holographic style and gains the webcam, a MATLAB analysis step for CFD runs and voice latency statistics (commit c463db6)."
+  },
+  {
+   "when": "2026-11-22",
+   "what": "The voice is made to keep one steady tone in every answer after each answer had come out in a slightly different mood (commit 9391ac2)."
+  },
+  {
+   "when": "2026-11-27",
+   "what": "Email, tailored CVs and the assistant's own phone number are merged (commits e749210 and e1eb1b3)."
+  },
+  {
+   "when": "2026-11-27",
+   "what": "The assistant becomes reachable from a phone web page and an Apple Watch shortcut (commit be4033a)."
+  },
+  {
+   "when": "2026-11-27",
+   "what": "Work found uncommitted from another session (file drops, the voice lock, remote security, latency) is committed as it stood so other work can be merged on top (commit 90cc2e3)."
+  },
+  {
+   "when": "2026-11-28",
+   "what": "The speaking voice is tuned by measurement against the source clips of the owner's cloned voice, because the developer sessions cannot hear (developer note jarvis-voice-tuning-by-measurement)."
+  },
+  {
+   "when": "2026-11-29",
+   "what": "The owner's first reaction to the measured voice is \"a little too robotic\"; a robot effect is then chosen by ear from three clips, and the talking model is split from a separate worker model (developer note; HANDOFF.md, section 17)."
+  },
+  {
+   "when": "2026-12-01",
+   "what": "A sweep of 82 CFD runs of four bodies over the test rig's speed range is finished and handed over (HANDOFF.md, section 18.3)."
+  },
+  {
+   "when": "2026-12-02",
+   "what": "A draft pull request to make talking feel more like a conversation is opened; on the same day the phone line goes silent after being talked over (HANDOFF.md, sections 4.3 and 19)."
+  },
+  {
+   "when": "2026-12-04",
+   "what": "The learning design is written and learning phase 1 lands: memory of the owner, skills, lessons, reflection, a study session and a benchmark (commits 5f7ebb2 and 8a1e28a)."
+  },
+  {
+   "when": "2026-12-04",
+   "what": "Learning phase 2 lands: studying YouTube videos, web pages and files into notes (commit 17c132d)."
+  },
+  {
+   "when": "2026-12-04",
+   "what": "General SolidWorks modelling tools replace the three fixed parts, and six benchmark parts build within 0.02 % of their hand-calculated volumes (commit 1963af0)."
+  },
+  {
+   "when": "2026-12-04",
+   "what": "The first benchmark with learning on and off is run: 4 of 4 memory tasks pass with the notes and 0 of 4 without (memory/benchmark/history.jsonl)."
+  },
+  {
+   "when": "2026-12-04",
+   "what": "After studying a revolve tutorial the assistant builds a tyre in SolidWorks whose volume matches his hand calculation of 135,037 cubic millimetres (commit 2820896)."
+  },
+  {
+   "when": "2026-12-04",
+   "what": "Surface tools are checked on real SolidWorks 2024 and a first practice aircraft, a one-part F/A-18C, is built in 1 h 42 min (commit 295b5ab; output/fa18e_super_hornet/build_times.md)."
+  },
+  {
+   "when": "2026-12-05",
+   "what": "Five tool sets built by parallel sessions are merged in one day: SolidWorks robustness, printing checks, materials and stress analysis, assembly tools and the same modelling tools in FreeCAD (pull requests 6 to 10)."
+  },
+  {
+   "when": "2026-12-05",
+   "what": "CFD is generalised to external flow around any STL or STEP body, with OpenFOAM and Ansys Fluent backends (commit b488243, pull requests 12 and 13)."
+  },
+  {
+   "when": "2026-12-05",
+   "what": "The program that keeps the assistant working unattended (the driver) dies four times from a stray Ctrl+C and is rebuilt to survive it (developer note jarvis-driver-ctrl-c)."
+  },
+  {
+   "when": "2026-12-05",
+   "what": "The tools the assistant wrote for himself during the Super Hornet build are committed, and a list of what to build next is written from what went wrong (commits e5b27e2, b817aa5 and 73f872a)."
+  },
+  {
+   "when": "2026-12-05",
+   "what": "At 23:40 everything is paused at the owner's request; 59 SolidWorks documents are saved first (developer note jarvis-paused-2026-12-05)."
+  },
+  {
+   "when": "2026-12-06",
+   "what": "Work resumes at 16:16 with the Super Hornet showcase, and the F-16C is started overnight under a guard that restarts a stalled run up to four times (developer note jarvis-paused-2026-12-05)."
+  },
+  {
+   "when": "2026-12-06",
+   "what": "Arabic speech in and out (Saudi dialect) is written; it is committed four days later (HANDOFF.md, section 4.2; commit 44ebdbd)."
+  },
+  {
+   "when": "2026-12-07",
+   "what": "The F-16C is finished after its first landing gear, built from text with the wheels sideways, is discarded and rebuilt (HANDOFF.md, section 13.2)."
+  },
+  {
+   "when": "2026-12-07",
+   "what": "Research tools for finding and calibrating reference drawings of real hardware are added because of that gear (commit ef22307, pull request 16)."
+  },
+  {
+   "when": "2026-12-07",
+   "what": "The F-15SA is started at 11:18; a forced SolidWorks restart during it loses unsaved mirror configurations and costs 49 minutes (HANDOFF.md, sections 13.2 and 16)."
+  },
+  {
+   "when": "2026-12-08",
+   "what": "The owner rejects the F-15SA (\"This is not okay. Fix it.\") and supplies dimensioned drawings; the fuselage is rebuilt from them as stage 10 (HANDOFF.md, section 3.3)."
+  },
+  {
+   "when": "2026-12-08",
+   "what": "A PC restart at 12:45 finds SolidWorks unreachable, so about a quarter of an hour of unsaved work is lost; the build resumes at 13:58 (HANDOFF.md, section 14.4)."
+  },
+  {
+   "when": "2026-12-08",
+   "what": "The first real Ansys Fluent runs are made on a side branch, and the full test suite passes with 1,520 tests (commit f308c65; HANDOFF.md, section 15)."
+  },
+  {
+   "when": "2026-12-09",
+   "what": "The Eurofighter Typhoon is finished at 01:05 after 4 h 55 min with no rework, and the F-14D is started (developer note jarvis-paused-2026-12-05)."
+  },
+  {
+   "when": "2026-12-09",
+   "what": "The owner rejects the F-14D as \"bumpy\" although every drawing overlay had passed; four rework rounds on surface smoothness follow (developer note jet-surface-smoothness; output/f14d/STATUS.md)."
+  },
+  {
+   "when": "2026-12-09",
+   "what": "An efficiency study cuts the text re-read on every call from 137,000 to 47,000 tokens and makes the tool server start 1.6 s faster (commits 3340b41, 36fc56f and 1fc9f83; docs/efficiency.md)."
+  },
+  {
+   "when": "2026-12-09",
+   "what": "The assistant is renamed from Jarvis to Rumh (Arabic for spear) and the app is redrawn in crimson and black (commits 9ec20d7 and b80d897)."
+  },
+  {
+   "when": "2026-12-10",
+   "what": "At 05:07 everything is paused with the F-14D at its showcase stage; the video and the last stage are still open (developer note jarvis-paused-2026-12-05)."
+  },
+  {
+   "when": "2026-12-10",
+   "what": "The rename, the redesign, the efficiency work, the Arabic work and a SolidWorks dialog fix are merged or committed (pull requests 18 and 19; commits 44ebdbd, 71aaed8 and 7a2af09)."
+  },
+  {
+   "when": "2026-12-10",
+   "what": "The default voice model is switched to a newer one that measured as the most consistent; the owner had not yet said how it sounds (developer note jarvis-voice-tuning-by-measurement)."
+  }
+ ],
+ "stats": [
+  [
+   "Automated tests passing",
+   "1,520 passed, 1 skipped, in 178 s; the suite is 58 test files holding 1,031 test functions",
+   "HANDOFF.md, section 15 (run on 8 December 2026 while a build was loading the PC); files and functions counted in tests/ on 12 December 2026"
+  ],
+  [
+   "Built-in tools",
+   "170",
+   "Counted from the tool list in src/jarvis/tools on 12 December 2026 (165 in HANDOFF.md on 8 December, before the research tools were merged)"
+  ],
+  [
+   "Tools Rumh wrote for himself",
+   "15",
+   "Files in custom_tools/ on 12 December 2026 (12 in HANDOFF.md on 8 December)"
+  ],
+  [
+   "Tool calls logged",
+   "5,345 between 12 November and 10 December 2026, of which 427 (8.0 %) returned an error",
+   "logs/tool_calls.log"
+  ],
+  [
+   "Most used tool",
+   "Running a script inside SolidWorks: 2,300 calls (43 % of all), and 280 of the 427 errors",
+   "logs/tool_calls.log"
+  ],
+  [
+   "Shell commands and file changes checked by the guardrails",
+   "8,811 logged: 8,641 allowed without a question, 119 confirmed after a spoken or scripted yes, 50 declined",
+   "logs/actions.log (verdicts counted, contents not read)"
+  ],
+  [
+   "SolidWorks pop-ups handled",
+   "113 dialogs reported, 15 FeatureWorks questions answered \"No\" automatically, 8 forced restarts of a stuck SolidWorks, between 6 and 10 December 2026",
+   "logs/solidworks.log"
+  ],
+  [
+   "Benchmark tasks",
+   "34: 13 CAD parts, 6 calculations, 3 mechanisms, 4 memory tasks, 7 aircraft models, 1 simulation",
+   "benchmarks/tasks/*.toml"
+  ],
+  [
+   "Benchmark with and without learning",
+   "Memory tasks: 0 of 4 passed with learning off, 4 of 4 with learning on. Standard tasks: 9 of 9 either way (64 s with learning off)",
+   "README.md, \"The benchmark\" (4 December 2026); memory/benchmark/history.jsonl"
+  ],
+  [
+   "Six SolidWorks parts built through Rumh",
+   "6 of 6 either way; 674 s and 7 tool errors with learning off, 554 s and 9 tool errors with learning on (one run each)",
+   "README.md, \"The benchmark\"; memory/benchmark/history.jsonl"
+  ],
+  [
+   "CAD and stress-analysis accuracy",
+   "Six SolidWorks benchmark parts within 0.02 % of the hand-calculated volumes; four surface practice parts within 0.08 %; the same ten parts in FreeCAD within 0.02 %; stress analysis with CalculiX within 0.4 % (deflection) and 1 % (stress concentration) of hand calculations",
+   "README.md, Status table; commit e983ed3"
+  ],
+  [
+   "CFD accuracy",
+   "Sphere drag at Reynolds number 100: 1.099 against a measured 1.087 (+1.1 %); wing lift slope about 11 to 12 % low and zero-lift drag 47 to 60 % high",
+   "README.md, \"External flow around any body\""
+  ],
+  [
+   "Commits",
+   "88 on the working branch and 171 across all branches, 11 November to 10 December 2026",
+   "git log"
+  ],
+  [
+   "Size of the code and manual",
+   "50,030 lines of Python in src/jarvis, 18,040 in tests, and a 2,796-line README",
+   "Line counts on 12 December 2026"
+  ],
+  [
+   "Aircraft attempted",
+   "6 at 1:100 scale: F/A-18C (practice), F/A-18E, F-16C, F-15SA, Eurofighter Typhoon, F-14D (paused before its last stage)",
+   "HANDOFF.md, section 13.2; output/f14d/STATUS.md"
+  ],
+  [
+   "Build time per aircraft, with rework",
+   "F/A-18E 18 h 23 min (2 h 50 min rework); F-16C 9 h 13 min (2 h 49 min); F-15SA 18 h 03 min (14 h 15 min); Typhoon 4 h 55 min (none); F-14D 12 h 34 min up to stage 5 (6 h 05 min)",
+   "output/f14d/build_comparison.md"
+  ],
+  [
+   "CFD runs",
+   "An 82-run sweep of four bodies for the test rig, plus 30 run folders with a status record in output/cfd (26 finished, 2 failed, 20 cylinder cases and 8 external-flow cases among them)",
+   "HANDOFF.md, section 18.3; output/cfd/*/status.json counted on 12 December 2026"
+  ],
+  [
+   "Rumh's own notes",
+   "114 lessons, 59 skills, 37 studied knowledge notes and 46 unjudged lesson candidates",
+   "memory/ counted on 12 December 2026 (84, 40, 37 and 29 on 8 December per HANDOFF.md)"
+  ],
+  [
+   "Stops at the subscription's usage limit during builds",
+   "51 (43 in the talking model, 8 in the worker)",
+   "docs/efficiency.md"
+  ],
+  [
+   "Text re-read on every call",
+   "137,000 tokens before the efficiency work, 47,000 after (66 % less); tool server start 3.34 s to 1.76 s",
+   "docs/efficiency.md (9 December 2026)"
+  ]
+ ],
+ "failures": [
+  {
+   "area": "SolidWorks",
+   "when": "2026-11-12",
+   "what": "On the first real SolidWorks install every call to a method without arguments failed with \"Member not found\".",
+   "cause": "The Python bridge to SolidWorks (pywin32 late binding) exposes no-argument methods as properties, so calling them with brackets calls the returned value instead.",
+   "fix": "A small helper now reads such members either way; all three fixed parts then built on SolidWorks 2024 with matching volumes. It worked, and the same helper is still required for new calls.",
+   "source": "commit 8b4ecd9; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "Making a flat surface created the feature and then reported a failure.",
+   "cause": "The same property-instead-of-method behaviour: calling the function with brackets ran it and then failed on the result.",
+   "fix": "The call goes through the helper for no-argument methods. Fixed.",
+   "source": "commit 295b5ab; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "Knitting surfaces together did not produce a solid body.",
+   "cause": "SolidWorks forms the solid only when gap filtering is on and the gap range is above the tolerance.",
+   "fix": "The knit tool now sets both. Fixed and checked on SolidWorks 2024.",
+   "source": "commit 295b5ab"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "Thickening a surface was refused.",
+   "cause": "The faces of the surface body have to be selected with a specific selection mark.",
+   "fix": "The thicken tool selects the faces with that mark. Fixed.",
+   "source": "commit 295b5ab"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "Trimming a surface, making a boundary feature and thickening a knitted surface could not be done through the SolidWorks 2024 programming interface.",
+   "cause": "The trim call did not split the surface or keep the picked side on this install; boundary features have no usable identifier.",
+   "fix": "The trim tool was removed and the limits are documented; a canopy is modelled as one skin instead. Not solved, worked around.",
+   "source": "commit 295b5ab; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "A part's bounding box came back too large, and a correct canopy later looked 15 mm wide and lopsided.",
+   "cause": "The box call counts planes and sketches and is not tight for curved (spline) bodies.",
+   "fix": "The inspect tool takes the box from the solid bodies, curved parts are checked by volume, and Rumh later wrote his own tool that reads exact extreme points. It worked.",
+   "source": "commit 295b5ab; memory/lessons/a-solidworks-part-s-bounding-box-getbodybox-sw-ins.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "With about 30 documents left open, SolidWorks answered every new document with \"Internal application error\" until it was restarted.",
+   "cause": "Each tool call left its part open.",
+   "fix": "The session now closes its own saved documents and keeps at most four open; it never closes unsaved documents or the owner's. Fixed.",
+   "source": "commit 295b5ab; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "A test panel line meant for a scrap part was cut into the real aircraft fuselage, and a script re-ran every build step.",
+   "cause": "Scripts act on whichever document is current, and the last open call had changed it; an empty list of steps was treated as \"not given\".",
+   "fix": "Scripts can now name the document they expect and refuse to run on another; the slips were caught by listing the newest features and undone.",
+   "source": "memory/lessons/a-scrap-split-line-test-meant-for-the-test-part-ra.md; commit aa539b0"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "Pictures of the model came out blank, cropped, or with the part tiny; working planes and sketches covered some views.",
+   "cause": "Zooming to a box does not follow rotated views or the picture's shape, and zoom-to-fit also fits the far construction lines of reference-picture sketches.",
+   "fix": "The views tool hides reference geometry by default and retakes blank pictures; for whole-aircraft views Rumh hides the reference pictures, zooms to fit and looks at every picture.",
+   "source": "memory/lessons/sw-views-cut-off-the-front-and-top-views-of-a-long.md; commit aa539b0"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "A hinge joint made through the programming interface ignored the angle limits it was given and always came out with a 0 to 60 degree range.",
+   "cause": "SolidWorks 2024 keeps default values for the hinge's own limit, and reading the joint back hides the problem.",
+   "fix": "A limited hinge is now made as a plain hinge plus a separate limit-angle joint, and checked by dragging past both limits; this became the hinge tool.",
+   "source": "memory/lessons/a-solidworks-hinge-mate-made-by-api-with-an-angle.md; commit 5cf8a49"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "A distance joint of 120 mm put the part at minus 120 mm, with no error.",
+   "cause": "A distance between parallel planes has two solutions and SolidWorks picks one from the starting position.",
+   "fix": "The part's position is read back after every such joint and the joint is remade flipped if needed; better, parts are modelled in one common coordinate system.",
+   "source": "memory/lessons/a-solidworks-distance-mate-between-a-component-s-r.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "A pin meant to rest on a plate was placed inside it, and parts were reported as fully fixed although they could still move.",
+   "cause": "A tangent joint has two solutions, and SolidWorks counts limit joints as fully constraining.",
+   "fix": "Use the opposite alignment and check the height; never trust the \"fully defined\" status when limit joints are present, test by dragging.",
+   "source": "memory/lessons/a-cylinder-to-plane-tangent-mate-addmate5-align-al.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "Mirroring a wing through the programming interface produced an un-mirrored copy sitting exactly on top of the original; a second call failed with \"Type mismatch\".",
+   "cause": "No name was given for the opposite-hand configuration, and the argument list had been written from memory.",
+   "fix": "The configuration name is given, the result's box is checked before accepting, and exact call signatures are read from SolidWorks's own type library instead of guessed.",
+   "source": "memory/lessons/a-solidworks-mirrorcomponent-feature-made-by-api-m.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "Naming a new sketch in a part that holds a mirrored configuration renamed a hidden folder marker instead, so the next cut failed.",
+   "cause": "The tool renamed the last item in the feature tree, which in such parts is the mirror folder's end marker.",
+   "fix": "New features are found by type, not by position; the marker is renamed back when it happens.",
+   "source": "memory/lessons/in-fa18e-fin-which-holds-a-mirror-component-derive.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "A script written with a PowerShell command failed in SolidWorks with a syntax error about an invisible character.",
+   "cause": "Windows PowerShell 5.1 writes UTF-8 files with a byte-order mark, and the script runner did not strip it.",
+   "fix": "Scripts are created fresh with the file-writing tool, never with PowerShell.",
+   "source": "memory/lessons/sw-run-script-failed-with-syntaxerror-invalid-non.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "Exporting one part while the assembly window was active wrote the whole assembly (a 116 MB file) or one mesh file per component (115 and later 121 stray files).",
+   "cause": "SolidWorks's exporter works on the active document, not the one the script holds.",
+   "fix": "The part is made the active document before export, and file sizes and stray files are checked afterwards.",
+   "source": "memory/lessons/exporting-a-part-from-inside-an-assembly-session-w.md; memory/lessons/exporting-a-part-document-as-stl-with-extension-sa.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "Checks of exported mesh files against the model gave nonsense sizes.",
+   "cause": "SolidWorks shifts mesh output into positive coordinates by default, and long lofted triangles have few points near a slice.",
+   "fix": "Meshes for checking are exported without the shift, and slices are measured from where triangle edges cross the plane.",
+   "source": "memory/lessons/checking-a-solidworks-exported-stl-against-part-co.md; memory/lessons/part-stls-saved-by-sw-save-in-output-cad-were-in-a.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "The mirror tool refused to mirror a solid made by knitting surfaces, and the knitted intake stayed a separate body from the fuselage.",
+   "cause": "A knit feature cannot be mirrored as a feature, and a knitted solid is not merged with existing solids.",
+   "fix": "The body itself is mirrored and combined by script. This is one of Rumh's most consulted lessons (handed to the worker 55 times).",
+   "source": "memory/lessons/sw-mirror-refused-to-mirror-a-solid-made-by-sw-kni.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "An angled reference plane came out with no rotation, or turned the opposite way.",
+   "cause": "The plane tool ignored the sign of the angle; the direction is set by a separate flip option, and bare numbers in a point were read as metres.",
+   "fix": "Rumh's note: give a positive angle, use the flip option for the other direction, write units on every number, and probe each new plane's direction.",
+   "source": "memory/lessons/sw-plane-reference-right-angle-2-deg-axis-y-made-a.md; memory/lessons/sw-plane-reference-plane-angle-15-deg-axis-point-o.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-04",
+   "what": "A new fin's hidden root overlapped the wing's hidden root inside the fuselage, although each looked fine against the fuselage alone.",
+   "cause": "Each part's buried root had only been checked against the fuselage.",
+   "fix": "Interference is now run on all pairs of parts after each insertion.",
+   "source": "memory/lessons/the-new-fin-part-s-root-buried-inside-the-fuselage.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "A pop-up from the FeatureWorks add-in (\"proceed with feature recognition?\") froze a script for 20 minutes with SolidWorks and the tools both idle.",
+   "cause": "A modal dialog blocks the call that is waiting behind it, and nothing was watching for dialogs.",
+   "fix": "Every call now waits in short steps and watches SolidWorks's dialog windows: known harmless ones are answered and logged, any other question ends the wait with its title and text, and every call has a time limit of 300 s. The log shows 15 FeatureWorks questions answered automatically.",
+   "source": "docs/jarvis_next_steps.md; commit aa539b0; logs/solidworks.log"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "After a restart a second, hidden copy of SolidWorks was running and had to be closed by hand.",
+   "cause": "Connecting in the usual way while SolidWorks is starting or closing launches a hidden embedded copy.",
+   "fix": "The session now attaches only to the running program and starts the executable itself; the restart tool ends extra copies. Fixed.",
+   "source": "docs/jarvis_next_steps.md; commit aa539b0; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "The left and right wings were named the wrong way round for a whole session.",
+   "cause": "No stated convention for which side is left.",
+   "fix": "A left/right check tool was added that uses the pilot's left and right and lists names that disagree.",
+   "source": "docs/jarvis_next_steps.md; commit aa539b0"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "Adding panel lines grew an exported STEP file from 8 MB to 121 MB.",
+   "cause": "Every panel line splits faces, and the split faces are exported.",
+   "fix": "Not fixed yet: exporting from a configuration without the split faces is still on the to-do list.",
+   "source": "docs/jarvis_next_steps.md; HANDOFF.md, section 17"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "The whole joined assembly was found floating 25 to 63 mm away from the origin and still drifting.",
+   "cause": "The base part had been left unfixed earlier in the session, so the solver moved everything as one body.",
+   "fix": "Scripts now check at the start that the base part is fixed.",
+   "source": "memory/lessons/the-open-f-a-18e-assembly-had-its-base-fuselage-un.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "Dragging parts by script stopped part-way after a few parts, and one-step drags did not move at all.",
+   "cause": "The first drag call only starts the drag, and long series of drags in one script degrade.",
+   "fix": "Each drag is primed first and judged from the part's real position; poses are set by writing the limit joints' own values, which became Rumh's pose tools.",
+   "source": "memory/lessons/the-solidworks-drag-operator-idragoperator-begindr.md; memory/lessons/in-one-sw-run-script-idragoperator-drags-stopped-p.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "Saving the assembly saved only the assembly file; all 15 changed parts stayed unsaved.",
+   "cause": "The silent save option alone does not save changed parts the assembly refers to.",
+   "fix": "The save call now includes the \"save referenced\" option and every open document is checked afterwards.",
+   "source": "memory/lessons/assembly-save3-1-silent-saved-only-the-sldasm-all.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "A custom material was assigned without any error but the part kept an empty material and a default density.",
+   "cause": "SolidWorks looks materials up only in registered library folders and ignores a full path elsewhere.",
+   "fix": "The library folder is registered first and the material is read back from every part.",
+   "source": "memory/lessons/setmaterialpropertyname2-with-the-full-path-of-a-c.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "The assembly's reported mass counted 2.6 % of the volume twice.",
+   "cause": "Wing and tail roots are modelled running inside the fuselage, and assembly mass adds every part's full volume.",
+   "fix": "The overlap is measured and subtracted or reported before a mass is quoted.",
+   "source": "memory/lessons/the-f-a-18e-assembly-s-solidworks-mass-80-35-g-cou.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-05",
+   "what": "After panel lines were added to a fin, two joints elsewhere in the assembly broke; later, camouflage lines broke 6 of 318 hinge joints.",
+   "cause": "Splitting faces renumbers corners and replaces faces, so joints that point at them lose their reference.",
+   "fix": "Joined faces are left out of paint and panel lines, the joint report is checked right after, and joints to faces or planes are preferred over joints to corners.",
+   "source": "memory/lessons/after-adding-projection-split-lines-closed-outline.md; memory/lessons/camouflage-projection-split-lines-on-the-flap-aile.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-06",
+   "what": "At the end of a job the tidy-up left every document open as \"unsaved\", and the next script failed with \"No SolidWorks part is open in this session\" (that error appears 38 times in the tool log).",
+   "cause": "Parts with imported bodies or mirrored configurations are flagged as changed again whenever they rebuild, and the tidy-up dropped the session's current document.",
+   "fix": "Documents are saved in place by script, the assembly is reopened and closed explicitly, and the known after-check error is ignored. Worked around.",
+   "source": "memory/lessons/at-the-end-of-a-solidworks-assembly-job-sw-close-d.md; logs/tool_calls.log"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-06",
+   "what": "Motors made for a motion study through the programming interface showed greyed out and moved nothing, through a dozen variants.",
+   "cause": "Only the direction was set; the motor also needs a location, which is a separate required field.",
+   "fix": "The location is set as well; readings along a study are taken only after the asynchronous time change has settled. A studied note on timeline keys is still marked \"tried, failed\".",
+   "source": "memory/lessons/rotary-motors-made-with-the-solidworks-api-imotion.md; memory/lessons/readings-of-component-positions-along-a-calculated.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-06",
+   "what": "A showcase job asked for a photo-realistic renderer, but the pictures were made from the normal viewport; this was only found at the end.",
+   "cause": "The renderer check was not done at the start, and the separate rendering program cannot be driven unattended.",
+   "fix": "At the start of a rendering job Rumh now checks which renderer exists and says which one he will use and why.",
+   "source": "memory/lessons/a-showcase-job-asked-for-photoview-360-or-visualiz.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-06",
+   "what": "Control surfaces built to be hinged still touched their host parts (zero-volume contact) although every designed gap was positive.",
+   "cause": "The bore cut in the host stopped short of the surface's end cone, so two faces coincided near the hinge line.",
+   "fix": "Host bores are extended to the end cone, and interference is always run with touching counted.",
+   "source": "memory/lessons/after-building-hinge-ready-control-surfaces-with-t.md; memory/lessons/the-rudder-made-with-the-hinge-region-recipe-fin-c.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-07",
+   "what": "The F-16C's first landing gear was built from a text description with its wheels sideways and had to be thrown away (87 minutes).",
+   "cause": "No drawing or photo of the real gear had been used.",
+   "fix": "Research tools were added that find and calibrate reference drawings (aftermarket sets, model retract drawings, walkarounds), and the worker's rules now put references first; the second gear was built from them.",
+   "source": "commit ef22307; CLAUDE.md; output/typhoon/build_comparison.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-07",
+   "what": "Wheels hinged to a moving gear leg kept flipping to a mirror position (turned 90 degrees the wrong way) after big pose changes, saves and interference checks.",
+   "cause": "A limit-angle joint between two planes without a reference direction is unsigned, so two rotations satisfy it.",
+   "fix": "Such joints are now made with a reference direction (a signed angle), and posed parts are checked against the expected motion after every save.",
+   "source": "memory/lessons/f-16c-landing-gear-wheel-units-hinged-to-a-moving-2.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-07",
+   "what": "After a forced SolidWorks restart the right-hand copies of five parts showed left-hand geometry: 43 joint errors, and the owner saw tail surfaces inside the engine nozzles. It cost the F-15SA build 49 minutes.",
+   "cause": "Mirroring adds a configuration to the source part's file; only the assembly had been saved, so the forced restart discarded it.",
+   "fix": "Every touched part is saved right after a mirror step, unsaved parts are listed before a forced restart, and a symmetry check compares every right part with its mirrored left part.",
+   "source": "memory/lessons/after-a-forced-solidworks-restart-sw-restart-force.md; HANDOFF.md, section 16"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-07",
+   "what": "A script that inserted 36 gear parts and made about 90 joints ran far past the 5-minute limit, kept running inside SolidWorks with no way to watch it, and SolidWorks was force-restarted twice (14:02 and 14:06).",
+   "cause": "Every joint looked up every component again, costing seconds each; the script checked its time budget too rarely.",
+   "fix": "Components are looked up once, at most about 25 joints are made per call with a time check before each, and progress is logged after every joint. A later fast script made 75 joints in 2 minutes against 66 minutes before.",
+   "source": "memory/lessons/f-15sa-gear-insert-mate-script-36-parts-90-mates-v.md; logs/solidworks.log; memory/skills/mate-many-coupled-parts-e-g-a-25-piece-movable-noz.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-07",
+   "what": "Newly inserted parts were frozen 55 to 96 mm out of place, and a removal script ran 22 minutes.",
+   "cause": "The insert call places a part by the centre of its box, not its origin; the joint lookup walked the whole tree on every call.",
+   "fix": "New parts are moved to their pose before being locked, and joints are collected once into a table.",
+   "source": "memory/lessons/solidworks-assembly-scripts-addcomponent5-path-0-f.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-07",
+   "what": "A part was saved in a rolled-back state, so its right-hand version showed the left fin 32.8 mm out of place.",
+   "cause": "A script renamed the mirror folder's end marker thinking it was the new sketch, and the later roll-forward calls did nothing.",
+   "fix": "Features are found by type and the roll-forward is proven; the left/right symmetry check caught this at once.",
+   "source": "memory/lessons/adding-a-split-line-to-a-part-before-its-mirrorcom.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-07",
+   "what": "Hiding the landing-gear wells to get a clean copy for simulation, then showing them again, left the part broken in memory (volume 44,044 became 72,046 cubic millimetres, five bodies).",
+   "cause": "Suppressing a feature also suppresses later features that depend on it, and bringing it back does not restore them.",
+   "fix": "Mid-tree features are never suppressed for a clean copy; if it happens the saved part is reloaded.",
+   "source": "memory/lessons/f-15sa-simulation-export-suppressing-the-gear-well.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-07",
+   "what": "Saving a part under a new name while an assembly used it re-pointed the assembly to the copy.",
+   "cause": "\"Save as\" on a referenced part replaces the reference in open assemblies.",
+   "fix": "Copies are exported with the copy option, or the part is saved in place.",
+   "source": "memory/lessons/sw-save-with-a-new-name-on-a-part-used-by-an-open.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-07",
+   "what": "After repainting, the wings and fins still looked dark blue-grey, and photo comparisons made a correct intake look wrong.",
+   "cause": "Older colours set at assembly and component level overrode the new face colours, and the comparison cameras had been guessed.",
+   "fix": "Old colours are listed and removed before repainting, and the camera is fitted to the photo instead of guessed.",
+   "source": "memory/lessons/after-applying-part-level-face-colours-the-wings-a.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-08",
+   "what": "Deleting broken paint lines also deleted the mirror step, so the right-hand version showed the left part.",
+   "cause": "The delete option that also removes \"children\" counts the mirror step as a child of every earlier body feature.",
+   "fix": "Features are deleted without that option and every configuration's box is checked afterwards.",
+   "source": "memory/lessons/deleting-broken-split-line-features-in-a-solidwork.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-08",
+   "what": "SolidWorks's timed message (\"Automatically dismissing in 5 seconds\") was treated as a blocking dialog: it ended scripts that would have finished, and later calls were then refused as \"still busy\". The log holds 89 such reports.",
+   "cause": "The dialog watcher reported every unknown dialog, including ones that close themselves.",
+   "fix": "The watcher now waits out dialogs that dismiss themselves. Written on 8 December, committed on 10 December; the log shows it working once before the pause.",
+   "source": "commit 71aaed8; HANDOFF.md, section 4.2; logs/solidworks.log"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-08",
+   "what": "After the F-15SA fuselage was rebuilt, the camouflage script ran over 40 minutes and the one-solid union over 20 minutes (56 s before) without finishing; SolidWorks was force-restarted twice and the fuselage was left unpainted.",
+   "cause": "The new skin was lofted through dense drawing sections, giving hundreds of narrow strip faces and a 220 MB part; paint lines and unions scale with the face count.",
+   "fix": "Skins are now lofted through a few smooth sections, and one paint line or one union is timed before a batch. The paint job itself is still open.",
+   "source": "memory/lessons/the-stage-10-f-15sa-fuselage-built-as-ruled-lofts.md; memory/lessons/re-running-the-f-15sa-fuselage-camouflage-split-li.md; logs/solidworks.log"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-08",
+   "what": "On opening the Typhoon assembly the canopy and windscreen came up switched off and could not be loaded.",
+   "cause": "Two never-saved documents with the same names were still open, and SolidWorks refuses to load a file whose title is already open.",
+   "fix": "Open documents without a file path are listed and closed when this happens.",
+   "source": "memory/lessons/on-opening-typhoon-sldasm-the-canopy-and-windscree.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-08",
+   "what": "A canopy hinged at its rear bottom corner swept into the fuselage spine when opened.",
+   "cause": "Points above or below a hinge line move along circles, so the rear frame moved backwards and down.",
+   "fix": "The hinge is put at the rear top, the joint line is made a cylinder about the hinge, and the full opening is proven offline first.",
+   "source": "memory/lessons/a-canopy-hinged-at-its-rear-bottom-corner-swept-it.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-09",
+   "what": "Moving only the landing gear let control surfaces drift (one canard by 4.4 degrees) while the pose tool reported \"no problems\".",
+   "cause": "Surfaces held only by limit joints are free inside their range, and the tool checked only the surfaces it was asked about.",
+   "fix": "Every surface is measured before a large move and written back after it, and all surfaces are checked.",
+   "source": "memory/lessons/a-gear-only-pose-request-typhoon-pose-gear-up-let.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-09",
+   "what": "SolidWorks stuck in the same gear-well script three times within 40 minutes and was force-restarted each time; a fourth forced restart followed on 10 December during a one-solid export.",
+   "cause": "Not recorded in the log.",
+   "fix": "Each time SolidWorks was force-closed and reopened by the restart tool; unsaved work in open documents was lost.",
+   "source": "logs/solidworks.log"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "2026-12-09",
+   "what": "Face colours rendered almost black beside body-coloured faces in showcase pictures.",
+   "cause": "The face colours carried a lower ambient light value than SolidWorks's default body colour.",
+   "fix": "The body's lighting values are copied into every face colour.",
+   "source": "memory/lessons/face-colours-written-with-face2-materialpropertyva.md"
+  },
+  {
+   "area": "SolidWorks",
+   "when": "",
+   "what": "Edges and faces picked the way the SolidWorks macro recorder does it (by a point on screen) came out as the wrong edges.",
+   "cause": "Pick-by-point goes through the current screen view.",
+   "fix": "Edges and faces are now found by their geometry. Fixed.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "FreeCAD",
+   "when": "2026-12-05",
+   "what": "FreeCAD reported wrong volumes for wings and other bodies with long curved faces: 12.8 % too low for one wing and 19 % too low for a lofted one, and in a later case 3,941 cubic millimetres for a wing whose true volume was 3,058.",
+   "cause": "The geometry kernel's volume integration is wrong on faces made from curves through many points; the shape itself is right.",
+   "fix": "The measuring code slices such bodies into slabs (exact to one part in a million), and Rumh checks loft volumes by mesh or slices.",
+   "source": "commit a9a84a1; CLAUDE.md (Gotchas); memory/lessons/freecad-reported-a-wing-loft-volume-of-3941-mm3-an.md"
+  },
+  {
+   "area": "FreeCAD",
+   "when": "2026-12-05",
+   "what": "FreeCAD's own picture-taking hung when started without a screen.",
+   "cause": "Its graphical side does not run headless.",
+   "fix": "The views tool renders the pictures itself. Fixed.",
+   "source": "commit a9a84a1; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "FreeCAD",
+   "when": "2026-12-05",
+   "what": "Joint limits in FreeCAD assemblies were not enforced when a joint was driven.",
+   "cause": "FreeCAD applies limits only in simulation.",
+   "fix": "The drive tool checks the limits itself.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "FreeCAD",
+   "when": "2026-12-05",
+   "what": "Assembly joints moved parts unexpectedly while being set up.",
+   "cause": "Setting a joint's connectors runs a pre-solve that moves parts, and the assembly needs a saved file before it can link to parts.",
+   "fix": "Offsets are computed before the connectors are set, and the assembly is saved first.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "FreeCAD",
+   "when": "2026-12-07",
+   "what": "Cutting and joining a body exported from SolidWorks gave wrong volumes and garbage solids.",
+   "cause": "The exported body carried tolerance errors, and coincident faces defeat the cut.",
+   "fix": "Operations on an existing SolidWorks body are done inside SolidWorks; only new pieces are built in FreeCAD, with a small gap instead of a subtraction.",
+   "source": "memory/lessons/freecad-booleans-with-a-solidworks-exported-step-b.md"
+  },
+  {
+   "area": "FreeCAD",
+   "when": "2026-12-08",
+   "what": "A smooth loft bulged about 0.1 m (full size) below the drawing between two neighbouring sections.",
+   "cause": "A smooth loft overshoots where one section value changes abruptly, here where a box intake begins.",
+   "fix": "The abrupt part is built as a separate solid or extra sections are added, and the side overlay is checked for bulges.",
+   "source": "memory/lessons/a-smooth-freecad-loft-through-a-forebody-section-b.md"
+  },
+  {
+   "area": "FreeCAD",
+   "when": "2026-12-09",
+   "what": "Lofts through airfoil sections with a closed trailing edge, or on tilted planes, came out invalid, and every cut on them returned garbage.",
+   "cause": "A closed curve has a cusp at the trailing edge, and rounded points on a tilted plane are not exactly flat.",
+   "fix": "The curve is built open and closed with a short line, points are projected back onto their plane, and validity is checked after every loft.",
+   "source": "memory/lessons/freecad-lofts-through-closed-trailing-edge-airfoil.md"
+  },
+  {
+   "area": "FreeCAD",
+   "when": "2026-12-09",
+   "what": "Joining an overlapping wing-glove loft to the fuselage failed in both FreeCAD and SolidWorks, or silently left the glove out.",
+   "cause": "The two curved surfaces were nearly tangent or coincident.",
+   "fix": "Overlapping sections are merged in 2D and lofted once; Rumh wrote a tool for that outline union.",
+   "source": "memory/lessons/freecad-and-solidworks-both-failed-to-unite-an-ove.md"
+  },
+  {
+   "area": "FreeCAD",
+   "when": "2026-12-09",
+   "what": "Fusing 23 rotated copies of a wing to get its sweep envelope timed out, and six FreeCAD workers at 3 GB each made SolidWorks raise a low-memory warning.",
+   "cause": "Joining many overlapping curved lofts is very heavy in time and memory.",
+   "fix": "The envelope is built from height fields instead, and heavy FreeCAD jobs are never run in parallel next to SolidWorks.",
+   "source": "memory/lessons/fusing-23-rotated-b-spline-copies-for-a-sweep-enve.md"
+  },
+  {
+   "area": "CFD",
+   "when": "2026-11-12",
+   "what": "OpenFOAM on Windows would not run, even on one core.",
+   "cause": "It needs the version 10 Microsoft MPI library; the older copy shipped with SolidWorks Simulation does not work.",
+   "fix": "The backend looks for the right library in OpenFOAM's own folder first. Fixed.",
+   "source": "CLAUDE.md (Gotchas); HANDOFF.md, section 16"
+  },
+  {
+   "area": "CFD",
+   "when": "2026-11-12",
+   "what": "SolidWorks Flow Simulation could not build a project from nothing through automation.",
+   "cause": "It only works through its add-in interface.",
+   "fix": "The backend reuses an installed validation example and changes its speed, so it is limited to 2D with a fixed mesh. Accepted limit.",
+   "source": "CLAUDE.md (Gotchas); README.md"
+  },
+  {
+   "area": "CFD",
+   "when": "2026-12-05",
+   "what": "Runs aborted when two multi-core cases started at the same moment.",
+   "cause": "Microsoft MPI can lose its process manager.",
+   "fix": "The failure is now reported clearly and that angle is retried once; the manual says to avoid starting two multi-core runs together.",
+   "source": "commit 480f861; README.md"
+  },
+  {
+   "area": "CFD",
+   "when": "2026-12-05",
+   "what": "Detached simulation runs died for no visible reason.",
+   "cause": "A developer session ending its turn stops the processes it started; the cause was outside the solver.",
+   "fix": "Process-group flags that did not help were removed, the real test now solves in-process, and long studies are started through Rumh instead.",
+   "source": "commits 480f861 and dfe8bc4; README.md"
+  },
+  {
+   "area": "CFD",
+   "when": "2026-12-05",
+   "what": "The drag of a streamlined wing is over-predicted by about half (zero-lift drag +60 % on the coarse mesh, +47 % on the medium one), and the lift slope is about 11 % low.",
+   "cause": "The turbulence model with wall functions over-predicts skin friction on smooth bodies; a finer mesh no longer changes the lift slope.",
+   "fix": "Not fixed; stated as an accuracy limit next to the sphere result (+1.1 %).",
+   "source": "README.md, \"External flow around any body\"; commit dfe8bc4"
+  },
+  {
+   "area": "CFD",
+   "when": "2026-12-08",
+   "what": "On the first real Ansys Fluent the text commands for the inlet and for a wall-distance report failed, and a wing run stopped after about 35 iterations.",
+   "cause": "The command keywords differ in the 2027 R1 release, and Fluent's default convergence limit is loose.",
+   "fix": "The settings go through Fluent's Python objects and the limit is tightened; a sphere then gave a drag coefficient of 1.095 (+0.7 %). The fix is on a branch that is not merged yet.",
+   "source": "commit f308c65 (unmerged branch); HANDOFF.md, section 4.4"
+  },
+  {
+   "area": "CFD",
+   "when": "2026-12-09",
+   "what": "SolidWorks's mesh export of a one-solid aircraft silently dropped the forebody faces although the solid was complete.",
+   "cause": "The mesh generator failed on some faces without an error.",
+   "fix": "Exported meshes are checked against the model's extreme points, and the solid is meshed in FreeCAD from the STEP file instead; the CFD was rerun.",
+   "source": "memory/lessons/face-colours-written-with-face2-materialpropertyva.md; output/typhoon/build_comparison.md"
+  },
+  {
+   "area": "CFD",
+   "when": "2026-12-10",
+   "what": "Fluent runs on a fighter left false high-speed blobs in the wake and forces swinging by 13 %, and a second Fluent session was refused.",
+   "cause": "The chosen solver misbehaved on poor cells where the mesh changes size; the student licence allows one session.",
+   "fix": "Rumh's note is to use the density-based solver, look at a picture of the first case before committing a sweep, and test picture scripts before the chain takes the licence.",
+   "source": "memory/lessons/fluent-pressure-based-coupled-steady-runs-on-a-sna.md"
+  },
+  {
+   "area": "CFD",
+   "when": "2026-12-10",
+   "what": "Every frame of an orbit animation of results came out identical.",
+   "cause": "The off-screen screenshot reused the last rendered image.",
+   "fix": "A render call is made before each screenshot and frames are checked to differ before a long run.",
+   "source": "memory/lessons/pyvista-orbit-frames-were-all-identical-although-t.md"
+  },
+  {
+   "area": "CFD",
+   "when": "",
+   "what": "Two-dimensional runs over-predict drag and shedding frequency at high Reynolds number: drag coefficient 1.69 in 2D against 1.44 in 3D and about 1.0 measured at Reynolds number 10,000.",
+   "cause": "A 2D simulation cannot show the three-dimensional break-up of the wake.",
+   "fix": "3D runs are used when realistic numbers are needed; the limit is stated in the manual.",
+   "source": "CLAUDE.md (Gotchas); README.md"
+  },
+  {
+   "area": "CFD",
+   "when": "",
+   "what": "The MATLAB analysis of CFD runs has never been run on a real MATLAB.",
+   "cause": "MATLAB is not installed on the development PC.",
+   "fix": "A stand-in follows the same result layout and the real script is only exercised by a test that is skipped here. Open.",
+   "source": "CLAUDE.md; HANDOFF.md, section 19"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-12",
+   "what": "In the first real voice session a bare wake word was sent to Claude as a question, and unrelated words spoken before the wake word were carried into the request.",
+   "cause": "No special case for the wake word alone, and a 1.5 s recording lead-in.",
+   "fix": "A bare wake word is answered with a short \"Yes?\", and only what is said from the wake word on is kept. Fixed.",
+   "source": "commit 6bcb702"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-12",
+   "what": "The first answer that needed one of the engineering tools took 12 s to begin.",
+   "cause": "Claude Code's tool search added a round trip.",
+   "fix": "Tool search was switched off for the voice brain (8 s). On 9 December it was switched back on with the 38 most-used tools always loaded, because loading all 182 tool definitions on every call cost about 143,000 tokens.",
+   "source": "commits ce6abb1 and 3340b41"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-12",
+   "what": "A general API key in the environment would have made the assistant silently bill the pay-per-use API instead of the subscription.",
+   "cause": "Claude Code prefers that key when it is set.",
+   "fix": "The backup key has its own name, and the general one is stripped from the environment at start-up with a warning.",
+   "source": "commit a268d4d; CLAUDE.md"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-13",
+   "what": "An overnight run stalled: every tool call failed with \"hook did not respond before its timeout\".",
+   "cause": "The SDK buffers only 100 messages; background work filled the buffer between questions and the SDK stopped answering the safety hook.",
+   "fix": "The assistant now keeps reading the messages continuously, also between questions. Fixed.",
+   "source": "commit edb1543; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-13",
+   "what": "Interrupting the assistant killed the whole process with an access violation in the audio driver.",
+   "cause": "The microphone thread stopped playback while the speech thread was still inside it.",
+   "fix": "Interrupting now only sets a flag; the speech thread stops its own playback. Fixed.",
+   "source": "commit cd92151"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-13",
+   "what": "The assistant crashed again in the audio driver when a beep started while a sentence was still playing.",
+   "cause": "Two threads were using the one global output stream.",
+   "fix": "Playback holds a lock for its whole length and the beep is skipped mid-sentence. Fixed; the later design has one thread that alone plays sound.",
+   "source": "commit 7bc44b5; CLAUDE.md"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-14",
+   "what": "Reading one full-screen screenshot killed the message reader for the rest of the session; a background worker died this way.",
+   "cause": "The SDK's default limit for one message is 1 MB and a screenshot is bigger.",
+   "fix": "The limit was raised to 64 MB. Fixed.",
+   "source": "commit d7db38b"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-22",
+   "what": "Each answer was spoken in a slightly different mood.",
+   "cause": "Low voice stability, no fixed random seed, and the first sentence of each answer had no context.",
+   "fix": "Stability was raised, a fixed seed set, and every answer's first sentence is sent with the same calm reference line. Fixed.",
+   "source": "commit 9391ac2"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-28",
+   "what": "Two changes expected to improve the voice made it measurably less like the reference: stitching requests together and a newer voice model.",
+   "cause": "Assumptions that had not been measured.",
+   "fix": "The voice is tuned only by measurement against the source clips (speaker match, pitch, pace, spectrum), with nothing played aloud on the owner's PC.",
+   "source": "developer note jarvis-voice-tuning-by-measurement"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-29",
+   "what": "The owner's first reaction to the measured voice was \"a little too robotic\", although every measured figure looked as good as the reference.",
+   "cause": "The measurements do not predict how natural a voice sounds.",
+   "fix": "Before a voice default changes, a few short clips that each change one thing are made and the owner picks by ear; the robot effect strength was chosen that way.",
+   "source": "developer note jarvis-voice-tuning-by-measurement"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-11-29",
+   "what": "The voice effect failed at start-up with \"Module 'scipy' has no attribute '_lib'\", and every later use of that library in the process failed too, including the phone line.",
+   "cause": "Two threads loaded the SciPy library at the same moment and left it half-loaded for the whole run; it could not be reproduced on demand.",
+   "fix": "Anything in the voice or app process that loads SciPy imports one module first so Python's import lock makes one thread wait; the tool server later got one lock for all heavy imports.",
+   "source": "CLAUDE.md (Gotchas); logs/app.log; commit 36fc56f"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-12-04",
+   "what": "The assistant answered \"pending\" instead of doing the job.",
+   "cause": "Left unset, Claude Code may start the worker in the background.",
+   "fix": "Worker calls are forced to run in the foreground; the memory benchmark's worker task passed only after this.",
+   "source": "CLAUDE.md; memory/benchmark/history.jsonl"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-12-04",
+   "what": "A follow-up job was continued in the background; the assistant said \"under way\" and the worker's report would never have been spoken.",
+   "cause": "The talking model used a message-passing tool to continue the worker.",
+   "fix": "That tool is no longer given to the session or the worker; a follow-up is a new foreground job with a full brief.",
+   "source": "commit e65a500"
+  },
+  {
+   "area": "Voice",
+   "when": "2026-12-09",
+   "what": "The tool server spent 2.3 of its 3.3 s start importing libraries most sessions never use.",
+   "cause": "Numerical and plotting libraries were imported before the server could answer.",
+   "fix": "They now load on first use through one lock; start-up fell from 3.34 s to 1.76 s.",
+   "source": "commit 36fc56f; docs/efficiency.md"
+  },
+  {
+   "area": "Voice",
+   "when": "",
+   "what": "The talking model kept running shell commands and changing files itself instead of handing the work to the worker.",
+   "cause": "Prompting alone did not stop it.",
+   "fix": "The safety hook now denies those tools to the talking model with \"hand it to the worker\"; the worker keeps them.",
+   "source": "CLAUDE.md"
+  },
+  {
+   "area": "Voice",
+   "when": "",
+   "what": "The developer's own Claude Code memory notes could reach the assistant's session.",
+   "cause": "Switching off settings sources does not switch off Claude Code's auto-memory.",
+   "fix": "An environment switch that disables auto-memory is set for the assistant's session.",
+   "source": "CLAUDE.md"
+  },
+  {
+   "area": "Voice",
+   "when": "",
+   "what": "Decoding recorded sound failed.",
+   "cause": "The speech-to-text library's own decoder breaks on the installed version of the audio library (PyAV 19).",
+   "fix": "The code decodes sound with the audio library directly.",
+   "source": "CLAUDE.md"
+  },
+  {
+   "area": "Voice",
+   "when": "",
+   "what": "The app window was slow to start.",
+   "cause": "Two heavy libraries were imported at module level (3.3 s), and the window imported them through its engine.",
+   "fix": "They are imported inside functions; the speech model, Claude Code and the voice now load side by side.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "Voice",
+   "when": "",
+   "what": "A spoken request can lose its speaker check and be treated as typed, skipping the voice lock.",
+   "cause": "The object that carries the speaker verdict loses it in any string operation.",
+   "fix": "A rule: build it last and pass the object itself; a spoken request without a matching verdict is refused.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "App",
+   "when": "2026-11-17",
+   "what": "Started without a console, the app's helper programs opened console windows.",
+   "cause": "Claude Code's console children each open a window when the parent has none.",
+   "fix": "The app relaunches itself with a hidden console and writes its output to a log file. Fixed.",
+   "source": "commit 78dbb48; CLAUDE.md"
+  },
+  {
+   "area": "App",
+   "when": "2026-11-17",
+   "what": "The taskbar showed a blank page instead of the app's icon.",
+   "cause": "On Windows 11 this happens when a window's application ID matches the ID on a shortcut.",
+   "fix": "The process sets its own ID and the shortcuts must not carry it. Fixed.",
+   "source": "commit 78dbb48; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "App",
+   "when": "2026-11-22",
+   "what": "The big status label shrank to a small font.",
+   "cause": "A font set in the style sheet overrides the size each widget sets for itself.",
+   "fix": "The style sheet no longer sets a font on the base widget. Fixed.",
+   "source": "commit c463db6; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "App",
+   "when": "2026-11-22",
+   "what": "Restarting the app to load new code drops the conversation in progress, and the owner demonstrates it live to friends.",
+   "cause": "A second start only brings the old window forward, so new code needs a real restart.",
+   "fix": "A rule: check that the voice log has been idle for a few minutes first, run the tests before and not during, and keep the restart short.",
+   "source": "developer note jarvis-app-ui-check-and-restart; HANDOFF.md, section 0.2"
+  },
+  {
+   "area": "App",
+   "when": "2026-11-29",
+   "what": "After a restart the log said the app was ready with its voice effect, but the effect had failed and the phone line never came back.",
+   "cause": "The \"ready\" line is written even when a part failed at start-up.",
+   "fix": "After a restart the app log is read for failures and the \"phone line ready\" line is waited for.",
+   "source": "developer note jarvis-app-ui-check-and-restart"
+  },
+  {
+   "area": "App",
+   "when": "2026-12-09",
+   "what": "Drawing the flow lines with wider pens took 6.5 ms per frame against 0.8 ms.",
+   "cause": "Anything but a one-pixel pen takes Qt's slow stroking path.",
+   "fix": "The redesign uses one-pixel pens, no per-frame blur, and lowers detail when a frame takes over 11 ms; a frame paints in 3 to 6 ms.",
+   "source": "commit b80d897; CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "App",
+   "when": "",
+   "what": "An open line was drawn as a filled shape.",
+   "cause": "A painter that had filled a shape kept its brush.",
+   "fix": "The glow-drawing helper resets the brush. Fixed.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "App",
+   "when": "",
+   "what": "A file chip added to the window stayed invisible.",
+   "cause": "A widget added to a layout whose parent is already visible stays hidden until it is shown.",
+   "fix": "The file list shows each new chip explicitly. Fixed.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "2026-12-05",
+   "what": "The program that keeps Rumh working unattended (the driver) and its helpers died silently four times in one day (12:19, 19:05, 19:58, 20:04).",
+   "cause": "An interrupted command inside Rumh's own Claude Code sent Ctrl+C to the shared console, and Windows delivers that to every process on the console.",
+   "fix": "Each helper now starts in its own hidden console and process group with the interrupt signals ignored, launched through a one-time scheduled task so it is not a child of any developer session. Fixed.",
+   "source": "developer note jarvis-driver-ctrl-c; HANDOFF.md, section 14.3"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "2026-12-05",
+   "what": "A 20-minute SolidWorks script froze Rumh's connection to Claude Code.",
+   "cause": "One tool call waited for the whole script.",
+   "fix": "Every SolidWorks call now stops waiting after 300 s, and the working rule is fewer, bigger scripts that each finish in under 4 to 5 minutes. A call left running blocks the next call with the reason (92 such refusals were counted in worker records).",
+   "source": "HANDOFF.md, section 14.3; docs/efficiency.md"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "2026-12-06",
+   "what": "Text messages to the owner could not be delivered.",
+   "cause": "SMS from the assistant's foreign number cannot reach the owner's mobile, and the WhatsApp test channel was never joined.",
+   "fix": "The overnight guard was first allowed to phone the owner once after four failed restarts and was later changed to stop quietly. Messaging is still not set up.",
+   "source": "developer note jarvis-paused-2026-12-05; HANDOFF.md, section 14.1"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "2026-12-07",
+   "what": "Stopping the driver also killed SolidWorks without saving.",
+   "cause": "After Rumh restarts SolidWorks it is a child of the driver's process tree, and a tree kill takes it too.",
+   "fix": "A stop script was written that ends the driver's processes but never SolidWorks; saving first is part of the pause routine.",
+   "source": "developer note jarvis-driver-ctrl-c; HANDOFF.md, section 0.2"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "2026-12-08",
+   "what": "At a PC restart SolidWorks could not be reached to save, and the work of about a quarter of an hour (12:29 to 12:45) was lost.",
+   "cause": "The save helper needs SolidWorks to answer, and it was busy.",
+   "fix": "A backup of the model from before the stage existed and the build resumed from the saved model (121 components, 318 joints, no errors). The weakness remains.",
+   "source": "HANDOFF.md, sections 3.3 and 3.5"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "2026-12-08",
+   "what": "In a queued build request two file paths were corrupted: a backslash followed by the letter f had become a form-feed character.",
+   "cause": "The request was generated through a shell that reads backslash sequences as control characters.",
+   "fix": "It was flagged to be corrected before the request was handed over; whether it was corrected is not recorded. The rule is to write Windows paths with a file tool and check them.",
+   "source": "HANDOFF.md, sections 3.3 and 4.5"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "2026-12-08",
+   "what": "The running assistant did not have the research tools his queued requests told him to use.",
+   "cause": "The pull request with those tools went straight into the main branch and was never brought into the folder the assistant runs from.",
+   "fix": "The main branch was merged into the working branch on 10 December (commit 7a2af09).",
+   "source": "HANDOFF.md, section 4.1"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "2026-12-08",
+   "what": "A PowerShell command that read a JSON file was refused by the permission check as \"open my private settings file\".",
+   "cause": "The check misreads some PowerShell pipelines that read files.",
+   "fix": "Rumh's note: read JSON with the file-reading tool or a small Python script instead.",
+   "source": "memory/lessons/a-powershell-command-piping-a-json-file-through-co.md"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "2026-12-09",
+   "what": "The stop script left two drivers running.",
+   "cause": "Its recursive walk of the process tree overflowed.",
+   "fix": "It was rewritten as an iterative walk. Fixed.",
+   "source": "developer note jarvis-paused-2026-12-05"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "",
+   "what": "Long builds kept stopping at the subscription's usage limit: 51 stops were counted, and wall time ran far beyond working time (F/A-18E 27.2 h against 11.1 h).",
+   "cause": "Build jobs re-read a large and growing context on every call (a median of 312,000 tokens).",
+   "fix": "A helper re-asks 15 minutes after a limit error, and the fixed part of the context was cut from 143,000 to about 48,000 tokens. The effect on a whole build is still to be measured.",
+   "source": "docs/efficiency.md; HANDOFF.md, section 6"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "",
+   "what": "A large share of tool calls failed during builds: 131 of 878 on the F-16C, 138 of 770 on the F-15SA, 24 of 337 on the Typhoon.",
+   "cause": "Mostly SolidWorks scripts that hit a dialog, a busy SolidWorks or a missing current document.",
+   "fix": "The dialog fixes, reused scripts and a speed playbook brought the rate down on the Typhoon; a per-job record of time, tokens, failed calls and restarts now exists to track it.",
+   "source": "docs/efficiency.md; commit 1fc9f83"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "",
+   "what": "Fixes to tool code did not reach a build that was already running.",
+   "cause": "The tool server loads the code once when it starts.",
+   "fix": "Each aircraft is handed to a freshly started assistant, which also gives a clean context.",
+   "source": "HANDOFF.md, sections 3.3 and 14.3"
+  },
+  {
+   "area": "Driver and autonomy",
+   "when": "",
+   "what": "The driver's scripts lived in a temporary folder that a cleanup could erase.",
+   "cause": "They were written in a session scratch folder.",
+   "fix": "Copies of every script and queued request are kept in output/jarvis_driver_backup.",
+   "source": "HANDOFF.md, section 3.2"
+  },
+  {
+   "area": "Learning",
+   "when": "2026-12-04",
+   "what": "The first live study session replaced a 50-line note with one line.",
+   "cause": "The model's merged text was accepted whatever its length.",
+   "fix": "The notes were rolled back from the automatic backup and the session re-run; a merge can no longer shrink a note. Fixed.",
+   "source": "commit 2820896"
+  },
+  {
+   "area": "Learning",
+   "when": "2026-12-04",
+   "what": "The first two versions of a memory benchmark task passed even with learning switched off.",
+   "cause": "The task's wording named the very unit it was meant to test.",
+   "fix": "The unit was removed from the wording; the rule is that a benchmark task must never name what it tests. It then failed without the notes and passed with them.",
+   "source": "memory/benchmark/history.jsonl; developer note jarvis-learning-layers"
+  },
+  {
+   "area": "Learning",
+   "when": "2026-12-04",
+   "what": "SolidWorks's online help returned only its welcome page to every page reader (the tool log holds 10 failed page fetches in all).",
+   "cause": "The help site builds its pages with JavaScript, so plain downloads get no article text.",
+   "fix": "Rumh's note: use reseller blogs or official videos instead, or ask for the page as a PDF. A browser fallback is still to be built.",
+   "source": "memory/lessons/help-solidworks-com-pages-returned-only-the-welcom.md; logs/tool_calls.log"
+  },
+  {
+   "area": "Learning",
+   "when": "2026-12-04",
+   "what": "A video scene-detection library could not be used.",
+   "cause": "It requires a build of OpenCV that breaks the one the camera's gesture library needs.",
+   "fix": "Scene changes are scored with the installed OpenCV instead; the rule is never to install the other build into this environment.",
+   "source": "CLAUDE.md"
+  },
+  {
+   "area": "Learning",
+   "when": "2026-12-04",
+   "what": "On six SolidWorks benchmark parts the notes Rumh had then made no difference to the score.",
+   "cause": "He held one relevant skill at the time, and the standard tasks are too easy to show learning.",
+   "fix": "Reported honestly: the 18 % shorter time comes from one run each way and may be partly chance; the memory tasks are the ones that show the notes working.",
+   "source": "README.md, \"The benchmark\""
+  },
+  {
+   "area": "Learning",
+   "when": "2026-12-05",
+   "what": "NASA report PDFs and YouTube search pages could not be read by the study tools.",
+   "cause": "The tools do not read PDFs or JavaScript pages, and older reports are scanned images.",
+   "fix": "Rumh's note: search YouTube with the video downloader, fetch the PDFs directly and extract their text with a PDF library.",
+   "source": "memory/lessons/learn-from-page-returned-empty-text-for-a-nasa-ntr.md"
+  },
+  {
+   "area": "Learning",
+   "when": "2026-12-05",
+   "what": "Six of ten downloaded videos never showed the engine nozzle they were downloaded for; one hit was a radio-controlled model and one probably AI-generated.",
+   "cause": "Titles describe the event, not the camera position.",
+   "fix": "Candidates are screened first with small previews and contact sheets.",
+   "source": "memory/lessons/most-youtube-engine-run-high-power-turn-startup-an.md"
+  },
+  {
+   "area": "Learning",
+   "when": "2026-12-08",
+   "what": "Downloads of reference photos failed with \"too many requests\" and bad-size errors, and files got garbage names.",
+   "cause": "The image host limits generic clients on originals and serves only standard widths.",
+   "fix": "Standard widths with a pause between files, and the query string is stripped from names.",
+   "source": "memory/lessons/commons-downloads-failed-with-http-429-for-origina.md"
+  },
+  {
+   "area": "Learning",
+   "when": "",
+   "what": "A declined action or an unexplained tool error could be learned as a mistake when it was not one.",
+   "cause": "The owner may simply have changed his mind.",
+   "fix": "Such events are kept as candidates and never shown to the worker until a cause is known; 46 were waiting on 12 December 2026.",
+   "source": "README.md, \"How Rumh learns\"; memory/candidates/"
+  },
+  {
+   "area": "Phone and remote",
+   "when": "2026-11-27",
+   "what": "The telephone provider sells no local numbers that can call out in the owner's country.",
+   "cause": "A limit of the provider.",
+   "fix": "The assistant has a foreign number and calls the owner internationally; the provider's country permissions must allow it. Text messages to the owner remain impossible.",
+   "source": "CLAUDE.md (Gotchas); HANDOFF.md, section 6"
+  },
+  {
+   "area": "Phone and remote",
+   "when": "2026-12-02",
+   "what": "On a phone call the assistant went silent after being talked over; a call on 7 December shows interrupted, empty answers.",
+   "cause": "Not recorded.",
+   "fix": "No fix is on record. Open.",
+   "source": "HANDOFF.md, section 19"
+  },
+  {
+   "area": "Phone and remote",
+   "when": "",
+   "what": "The phone line's helper tunnel could outlive the line, and the web-socket backend first used is deprecated.",
+   "cause": "A separate tunnel program and an old library default.",
+   "fix": "The tunnel is tied to the line's process so it dies with it, and the newer web-socket backend is used.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "Phone and remote",
+   "when": "",
+   "what": "Searching Outlook mail failed when combined with filters or sorting.",
+   "cause": "The Microsoft mail service does not allow a search together with a filter or a sort.",
+   "fix": "Results are filtered on the PC, and the sort field is put first in the filter.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "Phone and remote",
+   "when": "",
+   "what": "A Gmail sign-in would stop working after 7 days.",
+   "cause": "A Google sign-in app left in \"Testing\" expires its long-lived tokens.",
+   "fix": "The manual tells the user to publish the app (unverified is fine for one user).",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "Process",
+   "when": "2026-11-18",
+   "what": "A branch of six commits (memory, rig tools, resumable CFD runs) was never pushed, and a Rust rewrite trial was not continued; two open pull requests conflict with the main branch.",
+   "cause": "Work moved on in other sessions before these were merged.",
+   "fix": "Left for the owner to merge, rebase or close. Open.",
+   "source": "HANDOFF.md, sections 4.3 and 4.4"
+  },
+  {
+   "area": "Process",
+   "when": "2026-11-27",
+   "what": "Four other developer sessions were editing the same folder at once with nothing committed; shared files changed between one read and the next.",
+   "cause": "The owner starts a new session per feature, and the running app uses this one folder, so separate working copies would not reach it.",
+   "fix": "Rules: re-read a file just before editing, keep edits to shared files small, commit only your own files by name, and never stash, commit others' work or restart the app unasked.",
+   "source": "developer note parallel-sessions-share-the-jarvis-checkout; HANDOFF.md, section 0.2"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-04",
+   "what": "The owner said the F/A-18 intakes sat too far aft.",
+   "cause": "The intake lip had been placed from a single three-view, and a line read as the lip was really the edge of a splitter plate.",
+   "fix": "Interface positions are now read from zoomed, gridded crops and cross-checked against several drawings and photos before being fixed.",
+   "source": "memory/lessons/the-user-said-the-f-a-18-intakes-sat-too-far-aft-t.md; memory/lessons/i-first-put-the-f-a-18-intake-lip-at-x-80-mm-the-v.md"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-04",
+   "what": "Published figures disagreed: one wingspan included wingtip missiles, an artist's side profile put an intake 4 to 5 mm (at 1:100) too far aft, and the views of one official figure disagreed on canopy height by 1.6 mm.",
+   "cause": "Encyclopedia figures and artist profiles are not measured drawings.",
+   "fix": "Every reference is scaled to the same stations and at least three features are compared before one source is trusted; conflicts are recorded.",
+   "source": "memory/lessons/the-brief-gave-the-f-a-18e-span-as-13-62-m-with-wi.md; memory/lessons/for-the-f-a-18e-the-detailed-side-profile-drawing.md; memory/lessons/natops-fig-1-2-side-and-front-views-of-the-f-a-18e.md"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-04",
+   "what": "Work from earlier sessions was found uncommitted in the folder, twice (27 November and 4 December).",
+   "cause": "Sessions ended without committing.",
+   "fix": "It was committed unchanged, on its own, before new work was built on it (1,094 tests passed on that exact tree).",
+   "source": "commits 90cc2e3 and 477c650"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-04",
+   "what": "Python files written through shell here-documents came out with their backslashes collapsed.",
+   "cause": "The shell on this PC collapses double backslashes and turns some sequences into control characters.",
+   "fix": "Python is edited with the file tools or a script file, and any Windows path written through a shell is checked.",
+   "source": "developer note jarvis-learning-layers; HANDOFF.md, section 4.5"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-05",
+   "what": "Work had to stop at once whenever the owner wanted the PC (five pauses between 5 and 10 December).",
+   "cause": "The PC is also used for study and games.",
+   "fix": "A pause routine: save SolidWorks, stop the driver without killing SolidWorks, write down the folder, the unfinished request and the queue; nothing resumes without the owner's word.",
+   "source": "developer note jarvis-paused-2026-12-05; HANDOFF.md, sections 3.5 and 14.4"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-07",
+   "what": "The F-15SA's first fuselage followed the wrong drawing (a NASA three-view of a different variant) and photos were consulted late; the aircraft took 14 h 15 min of rework against 3 h 48 min of building.",
+   "cause": "References were not collected and calibrated before modelling.",
+   "fix": "The owner supplied dimensioned drawings and the fuselage was rebuilt from them; a speed playbook now puts dimensioned three-views with cross-sections and 15 to 30 photos of the exact variant before any modelling. The next aircraft, the Typhoon, needed no rework.",
+   "source": "HANDOFF.md, section 13; output/f14d/build_comparison.md"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-07",
+   "what": "Console windows from helper launches piled up on the owner's screen while he was studying.",
+   "cause": "Helpers were started with the console version of Python.",
+   "fix": "Helpers are launched hidden through a windowless Python and a one-time scheduled task; any console opened is closed, and windows the owner opened are never closed.",
+   "source": "developer notes no-terminal-windows and no-terminal-windows-while-studying"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-07",
+   "what": "Long supervising sessions lost detail when their context was compacted automatically.",
+   "cause": "Compaction summarises the conversation.",
+   "fix": "Near the limit the work is handed to a new session with the full remaining plan instead.",
+   "source": "developer note new-session-instead-of-compacting"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-08",
+   "what": "Several documents had fallen behind the code, for example status rows saying the voice assistant was untested and that aircraft were \"next\" after three had been built.",
+   "cause": "Many sessions changed code faster than the manual.",
+   "fix": "The handoff lists each stale passage; some remain.",
+   "source": "HANDOFF.md, section 20"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-09",
+   "what": "The F-14D passed every outline overlay (under about 0.1 m at full size) but the owner rejected it as bumpy: rippled spine, lumpy nose, wavy wing and tail edges.",
+   "cause": "The only shape check was the distance between outlines, which says nothing about slope or curvature; surfaces were lofted through every noisy point traced from scanned drawings.",
+   "fix": "Logged as a failed analysis and reworked in four rounds (308 minutes). Requests now demand straight edges, real airfoils, few fair sections and striped-reflection checks, and close-ups are compared with photos before a stage is called good.",
+   "source": "developer note jet-surface-smoothness; memory/lessons/the-f-14d-stages-1b-4-passed-every-silhouette-over.md"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-09",
+   "what": "The F-14D's forward fuselage came out about 0.3 m too deep.",
+   "cause": "The side drawing showed the aircraft parked with its nose-gear doors open, and the trace took the open doors' lower edge as the skin.",
+   "fix": "Before tracing, every door, gear leg, ladder, pylon and store drawn open or hanging is marked and masked out, and the closed outline is checked against cross-sections and in-flight photos. The owner caught this one.",
+   "source": "memory/lessons/f-14d-r5-the-forward-fuselage-came-out-0-3-m-too-d.md"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-09",
+   "what": "A reviewer judged the F-14D's intake region broken from close-up pictures; most of what was seen was not in the model.",
+   "cause": "The close-up renderer sorted triangles crudely and drew far ones over near ones; part was real, from stair-stepped outlines used as cutter shapes.",
+   "fix": "Evidence pictures now come from a proper depth-buffer renderer and are checked in SolidWorks itself before anything is rebuilt; raster outlines are smoothed before they become geometry.",
+   "source": "memory/lessons/f-14d-r5d-review-the-supervisor-saw-big-flat-trian.md"
+  },
+  {
+   "area": "Process",
+   "when": "2026-12-09",
+   "what": "An engine spacing measured from a rear photo was 0.22 m too small.",
+   "cause": "The photo's scale came from an assumed width, and the assumed camera distance contradicted the visible horizon.",
+   "fix": "Photos are scaled only from published widths and cross-checked against an independent feature; the spacing was corrected in a 43-minute rework found by Rumh's own check.",
+   "source": "memory/lessons/stage-1-engine-spacing-2-62-m-from-a-rear-photo-wa.md; output/f14d/STATUS.md"
+  },
+  {
+   "area": "Process",
+   "when": "",
+   "what": "The tool server can break if any tool prints to standard output.",
+   "cause": "The server talks to Claude over standard output.",
+   "fix": "A rule: tools log to a file or standard error only.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "Process",
+   "when": "",
+   "what": "Two modules imported each other in a circle and failed to load.",
+   "cause": "The tools package imports the CFD tools, which import a description module that imports the tools again.",
+   "fix": "The inner imports are done inside the function instead of at the top of the file.",
+   "source": "CLAUDE.md (Gotchas)"
+  },
+  {
+   "area": "Process",
+   "when": "",
+   "what": "The only video converter on the PC lacks common output formats.",
+   "cause": "It is a cut-down copy that came with headset software.",
+   "fix": "Video and sound are written with the Python audio/video library from the project's environment.",
+   "source": "HANDOFF.md, section 5; developer note viv-shootout-film"
+  },
+  {
+   "area": "Process",
+   "when": "",
+   "what": "Protecting the main branch on the code host was planned and never applied.",
+   "cause": "It needs a paid plan for a private repository.",
+   "fix": "Not done; the project relies on pull requests and the working rules instead.",
+   "source": "HANDOFF.md, section 4.4"
+  }
+ ],
+ "lessons": [
+  {
+   "title": "A hinge's own angle limit cannot be trusted",
+   "text": "In SolidWorks 2024 a hinge joint made by script ignores the limits it is given. Make a plain hinge, add a separate limit-angle joint, and prove it by dragging past both stops.",
+   "source": "memory/lessons/a-solidworks-hinge-mate-made-by-api-with-an-angle.md"
+  },
+  {
+   "title": "Read the position back after every distance joint",
+   "text": "A distance between two parallel planes has two solutions and SolidWorks may pick the other side without any error. Check where the part ended up and flip the joint if needed.",
+   "source": "memory/lessons/a-solidworks-distance-mate-between-a-component-s-r.md"
+  },
+  {
+   "title": "\"Fully defined\" does not mean it cannot move",
+   "text": "SolidWorks reports a part as fully fixed even when a limit joint still lets it move. Test by dragging, not by the status.",
+   "source": "memory/lessons/a-cylinder-to-plane-tangent-mate-addmate5-align-al.md"
+  },
+  {
+   "title": "Give joint faces in the part's own coordinates",
+   "text": "A pick point worked out in assembly coordinates goes stale as soon as an earlier joint moves the part. Convert to assembly coordinates only at the moment of selection.",
+   "source": "memory/lessons/a-mate-script-failed-with-no-face-of-mates-practic.md"
+  },
+  {
+   "title": "Guard every script with the document it expects",
+   "text": "Scripts act on whichever document is current, and a test once cut into the real fuselage. Start each geometry-changing script by checking the document's title.",
+   "source": "memory/lessons/a-scrap-split-line-test-meant-for-the-test-part-ra.md"
+  },
+  {
+   "title": "Read call signatures from the type library, not from memory",
+   "text": "A mirror call failed because one argument was left out. Exact signatures and option numbers are read from SolidWorks's installed type library.",
+   "source": "memory/lessons/a-solidworks-mirrorcomponent-feature-made-by-api-m.md"
+  },
+  {
+   "title": "Save every part right after a mirror step",
+   "text": "Mirroring adds a configuration to the part's own file; saving only the assembly loses it at a forced restart, and the right side then shows left-hand geometry.",
+   "source": "memory/lessons/after-a-forced-solidworks-restart-sw-restart-force.md"
+  },
+  {
+   "title": "Paint and panel lines can break joints",
+   "text": "A line that splits a face renames it, and joints that pointed at it lose their reference. Leave joined faces out of the lines and check the joint report straight after.",
+   "source": "memory/lessons/camouflage-projection-split-lines-on-the-flap-aile.md"
+  },
+  {
+   "title": "Delete the newest features first",
+   "text": "Deleting an older feature also deleted two newer ones that depended on its faces, and a delete with the \"children\" option removed the mirror step. Compare the feature list before and after.",
+   "source": "memory/lessons/deleting-broken-split-line-features-in-a-solidwork.md"
+  },
+  {
+   "title": "Never suppress features in the middle of the tree for a clean copy",
+   "text": "Suppressing and unsuppressing gear wells left later features broken in memory. If it happens, reload the saved part.",
+   "source": "memory/lessons/f-15sa-simulation-export-suppressing-the-gear-well.md"
+  },
+  {
+   "title": "Limit-angle joints on chained parts need a reference direction",
+   "text": "Without one the angle is unsigned and a wheel on a moving leg can flip to its mirror position after a big move. With one the angle is signed and cannot flip.",
+   "source": "memory/lessons/f-16c-landing-gear-wheel-units-hinged-to-a-moving-2.md"
+  },
+  {
+   "title": "Keep big joint scripts short and resumable",
+   "text": "A script making about 90 joints ran far past the time limit and could not be watched. Look components up once, make about 25 joints per call, check the clock before each and log after each.",
+   "source": "memory/lessons/f-15sa-gear-insert-mate-script-36-parts-90-mates-v.md"
+  },
+  {
+   "title": "New parts are inserted by the centre of their box",
+   "text": "Parts locked straight after insertion were frozen 55 to 96 mm out of place. Move each new part to its pose before locking it.",
+   "source": "memory/lessons/solidworks-assembly-scripts-addcomponent5-path-0-f.md"
+  },
+  {
+   "title": "Check that the base part is fixed",
+   "text": "With nothing fixed the whole joined assembly drifted tens of millimetres between scripts. Check it at the start of every assembly script.",
+   "source": "memory/lessons/the-open-f-a-18e-assembly-had-its-base-fuselage-un.md"
+  },
+  {
+   "title": "Check every surface after a big move, not only the ones asked for",
+   "text": "A gear retraction let a canard drift 4.4 degrees while the tool reported no problems. Measure all surfaces before the move and write their values back after it.",
+   "source": "memory/lessons/a-gear-only-pose-request-typhoon-pose-gear-up-let.md"
+  },
+  {
+   "title": "Saving an assembly silently does not save its parts",
+   "text": "The silent option alone left 15 changed parts unsaved. Add the \"save referenced\" option and check every open document afterwards.",
+   "source": "memory/lessons/assembly-save3-1-silent-saved-only-the-sldasm-all.md"
+  },
+  {
+   "title": "Make the part active before exporting it",
+   "text": "Exporting a part while the assembly window was active wrote the whole assembly, or one file per component. Activate the part, then check the file size and look for stray files.",
+   "source": "memory/lessons/exporting-a-part-document-as-stl-with-extension-sa.md"
+  },
+  {
+   "title": "A box around a curved body is not tight",
+   "text": "SolidWorks's bounding box made a correct canopy look 15 mm wide. Measure extents from the body's extreme points instead.",
+   "source": "memory/lessons/a-solidworks-part-s-bounding-box-getbodybox-sw-ins.md"
+  },
+  {
+   "title": "Exported meshes are shifted unless told otherwise",
+   "text": "SolidWorks moves mesh output into positive coordinates, so heights read from it were wrong. Export with the shift off and measure slices from edge crossings.",
+   "source": "memory/lessons/part-stls-saved-by-sw-save-in-output-cad-were-in-a.md"
+  },
+  {
+   "title": "Dense skins make everything slow",
+   "text": "A fuselage lofted through many drawing sections became a 220 MB part on which paint lines and unions ran for 20 to 40 minutes. Loft through a few smooth sections and time one operation before a batch.",
+   "source": "memory/lessons/the-stage-10-f-15sa-fuselage-built-as-ruled-lofts.md"
+  },
+  {
+   "title": "A smooth loft overshoots at abrupt changes",
+   "text": "Where an intake box begins, the loft bulged 0.1 m below the drawing. Build the abrupt part as its own solid or add sections between.",
+   "source": "memory/lessons/a-smooth-freecad-loft-through-a-forebody-section-b.md"
+  },
+  {
+   "title": "Do not trust FreeCAD's volume on airfoil lofts",
+   "text": "A wing reported 3,941 cubic millimetres when the true value was 3,058. Check by mesh or slices.",
+   "source": "memory/lessons/freecad-reported-a-wing-loft-volume-of-3941-mm3-an.md"
+  },
+  {
+   "title": "Do cuts on a SolidWorks body inside SolidWorks",
+   "text": "FreeCAD cuts on a body exported from SolidWorks gave garbage. Build only new pieces in FreeCAD and leave a small gap instead of subtracting.",
+   "source": "memory/lessons/freecad-booleans-with-a-solidworks-exported-step-b.md"
+  },
+  {
+   "title": "Anchor loft points by something that changes smoothly",
+   "text": "A fuselage wrinkled although every section was right, because matching points slid round the section between stations. Anchor by height and check a striped-reflection picture of the bare loft first.",
+   "source": "memory/lessons/f-14d-r5c-review-one-loft-fuselage-still-wrinkled.md"
+  },
+  {
+   "title": "An outline that matches is not a smooth surface",
+   "text": "The F-14D passed every overlay and was still rejected as bumpy. Position checks say nothing about slope or curvature, so surfaces are also checked in shaded close-ups against photos.",
+   "source": "memory/lessons/the-f-14d-stages-1b-4-passed-every-silhouette-over.md"
+  },
+  {
+   "title": "Trace the closed aircraft, not the parked one",
+   "text": "Open gear doors on a drawing were traced as skin and made the fuselage 0.3 m too deep. Mask out everything drawn open or hanging before tracing.",
+   "source": "memory/lessons/f-14d-r5-the-forward-fuselage-came-out-0-3-m-too-d.md"
+  },
+  {
+   "title": "Check the evidence picture before rebuilding",
+   "text": "A region judged broken was mostly an artefact of a crude renderer. Use a proper renderer and look in SolidWorks itself first.",
+   "source": "memory/lessons/f-14d-r5d-review-the-supervisor-saw-big-flat-trian.md"
+  },
+  {
+   "title": "Measure a mismatch before fixing it",
+   "text": "A 0.19 m overlay mismatch on a wing edge was mostly a dashed annotation line on the drawing. Crop the worst points and measure the true gap first.",
+   "source": "memory/lessons/a-stage-2-top-view-overlay-mismatch-of-0-19-m-on-t.md"
+  },
+  {
+   "title": "Compare several references before fixing an interface",
+   "text": "An artist's profile put an intake 4 to 5 mm too far aft at 1:100. Scale all sources to the same stations and compare at least three features.",
+   "source": "memory/lessons/for-the-f-a-18e-the-detailed-side-profile-drawing.md"
+  },
+  {
+   "title": "Know what a published dimension includes",
+   "text": "One wingspan figure included wingtip missiles; the official manual gives three different spans. Record which one the model follows.",
+   "source": "memory/lessons/the-brief-gave-the-f-a-18e-span-as-13-62-m-with-wi.md"
+  },
+  {
+   "title": "Scale photos only from published widths",
+   "text": "An engine spacing taken from a photo scaled by an assumed width was 0.22 m too small. Cross-check against an independent feature.",
+   "source": "memory/lessons/stage-1-engine-spacing-2-62-m-from-a-rear-photo-wa.md"
+  },
+  {
+   "title": "Hinge an upward-opening canopy at its rear top",
+   "text": "Hinged at the rear bottom, the canopy's frame swept into the spine. Prove the full opening offline before building the parts.",
+   "source": "memory/lessons/a-canopy-hinged-at-its-rear-bottom-corner-swept-it.md"
+  },
+  {
+   "title": "Check the renderer at the start of a showcase job",
+   "text": "Photo-realistic rendering was asked for and viewport pictures were delivered, noticed only at the end. Say at the start which renderer will be used and why.",
+   "source": "memory/lessons/a-showcase-job-asked-for-photoview-360-or-visualiz.md"
+  },
+  {
+   "title": "SolidWorks's online help cannot be read by a program",
+   "text": "Every fetch returned the welcome page. Use reseller blogs and official videos instead.",
+   "source": "memory/lessons/help-solidworks-com-pages-returned-only-the-welcom.md"
+  },
+  {
+   "title": "Screen videos before downloading them",
+   "text": "Six of ten downloaded videos never showed the nozzle they were chosen for. Look at small previews and contact sheets first.",
+   "source": "memory/lessons/most-youtube-engine-run-high-power-turn-startup-an.md"
+  },
+  {
+   "title": "Never write a script file with PowerShell",
+   "text": "It adds an invisible mark at the start of the file that stops the script from running. Create scripts with the file-writing tool.",
+   "source": "memory/lessons/sw-run-script-failed-with-syntaxerror-invalid-non.md"
+  },
+  {
+   "title": "Do not run heavy FreeCAD jobs beside SolidWorks",
+   "text": "Six parallel FreeCAD workers used 3 GB each and SolidWorks raised a low-memory warning.",
+   "source": "memory/lessons/fusing-23-rotated-b-spline-copies-for-a-sweep-enve.md"
+  },
+  {
+   "title": "Look at the first CFD picture before a sweep",
+   "text": "Fluent runs on a fighter showed false blobs in the wake and forces swinging by 13 %. Check a centre-plane picture of the first case, and remember the student licence allows one session.",
+   "source": "memory/lessons/fluent-pressure-based-coupled-steady-runs-on-a-sna.md"
+  },
+  {
+   "title": "A knitted solid cannot be mirrored as a feature",
+   "text": "Mirror the body itself and combine it, by script. This is among his most consulted lessons (handed to the worker 55 times).",
+   "source": "memory/lessons/sw-mirror-refused-to-mirror-a-solid-made-by-sw-kni.md"
+  },
+  {
+   "title": "Pictures of long parts need their own recipe",
+   "text": "Zoom-to-fit with reference pictures shown made the aircraft tiny or cropped. Hide the reference pictures, zoom to fit, zoom out once, then save, and look at every picture. This is his most consulted lesson (61 times).",
+   "source": "memory/lessons/sw-views-cut-off-the-front-and-top-views-of-a-long.md"
+  },
+  {
+   "title": "Skill: resume an interrupted build",
+   "text": "Read the status file and the tool log, find what was really done, check each new part's exact extents and the assembly's joints, and finish only the gaps. This is his most used skill (handed to the worker 56 times) and it became the exact-extents tool.",
+   "source": "memory/skills/resume-an-interrupted-solidworks-build-stage-find.md"
+  },
+  {
+   "title": "Skill: a multi-part model as an assembly",
+   "text": "Each section is its own part in one common coordinate system, inserted origin to origin, the first part fixed and the rest joined plane to plane, then checked for interference. It became the export-check tool.",
+   "source": "memory/skills/solidworks-multi-part-model-as-an-assembly-each-se.md"
+  },
+  {
+   "title": "Skill: pose hinged parts exactly",
+   "text": "Control surfaces and nozzles are posed by writing the limit joints' own values, with a table from deflection to value verified by measuring. It became the pose tools, one per aircraft.",
+   "source": "memory/skills/pose-a-solidworks-assembly-s-hinged-limited-parts.md"
+  },
+  {
+   "title": "Skill: a canopy seated on the skin",
+   "text": "A canopy or fairing is cut from the approved fuselage skin as its own part with zero buried overlap; the first one came within 0.46 % of the hand volume. It became a tool.",
+   "source": "memory/skills/solidworks-canopy-or-any-skin-fairing-part-seated.md"
+  },
+  {
+   "title": "Skill: a fuselage from a three-view",
+   "text": "Closed-curve sections, a surface loft along guide curves, flat end caps, and a knit into one solid; the F/A-18 fuselage came within 0.01 % of the hand volume.",
+   "source": "memory/skills/solidworks-aircraft-fuselage-with-blended-lex-from.md"
+  },
+  {
+   "title": "Skill: intakes from rounded-rectangle sections",
+   "text": "Lofted, knitted, mirrored as a body and combined into the fuselage; one intake matched the hand volume of 760.6 cubic millimetres. It became the rounded-rectangle loft tool.",
+   "source": "memory/skills/solidworks-aircraft-intake-or-any-side-appendage-l.md"
+  },
+  {
+   "title": "Skill: the right-hand part as a mirrored configuration",
+   "text": "The second wing is an opposite-hand configuration kept in the same part file, checked by comparing its box with the mirrored left one.",
+   "source": "memory/skills/solidworks-assembly-opposite-hand-mirror-component.md"
+  },
+  {
+   "title": "Skill: a control surface on a limited hinge",
+   "text": "A practice flap asked for plus and minus 45 degrees stops exactly at its 30-degree limits, and the joints stay error-free.",
+   "source": "memory/skills/solidworks-control-surface-flap-aileron-rudder-ele.md"
+  },
+  {
+   "title": "Skill: a variable nozzle driven by one ring",
+   "text": "Many hinged petals are coupled to one sliding ring and opened by a single limit-distance joint; both F/A-18E nozzles hold 150 joints with no errors.",
+   "source": "memory/skills/solidworks-variable-nozzle-iris-many-hinged-petals.md"
+  },
+  {
+   "title": "Skill: reuse a proven nozzle on another aircraft",
+   "text": "The same body, ring, petals and seals are rebuilt at a different engine size, with petal angles equal to the source design at closed, mid and open.",
+   "source": "memory/skills/reuse-a-proven-movable-jet-nozzle-body-ring-petals.md"
+  },
+  {
+   "title": "Skill: joining many coupled parts quickly",
+   "text": "A fast script made the 75 joints of one nozzle in 2 minutes, against 66 minutes for the other side with the standard script.",
+   "source": "memory/skills/mate-many-coupled-parts-e-g-a-25-piece-movable-noz.md"
+  },
+  {
+   "title": "Skill: retractable landing gear that cannot flip",
+   "text": "Strut, oleo, links, axle, hub, tyre, brace and actuator on pins; on the F-16C 36 gear parts and 210 joints moved down, up and half-way with no errors.",
+   "source": "memory/skills/detailed-retractable-landing-gear-on-a-solidworks.md"
+  },
+  {
+   "title": "Skill: gear with flush doors",
+   "text": "Every joint is a pin in a bore, and retraction from 0 to 100 % in 5 % steps shows no interference.",
+   "source": "memory/skills/retractable-landing-gear-with-flush-doors-on-a-sol.md"
+  },
+  {
+   "title": "Skill: prove left/right symmetry",
+   "text": "Every right-hand part is compared with the mirror of its left twin; on the F-15SA 55 pairs agreed to 0.0000 mm, and the same test caught a fin saved in the wrong state at once.",
+   "source": "memory/skills/prove-left-right-symmetry-of-a-solidworks-aircraft.md"
+  },
+  {
+   "title": "Skill: panel lines without breaking joints",
+   "text": "Outlines are projected from one direction onto the skin; the F/A-18E fuselage went from 25 to 84 faces with the solid unchanged.",
+   "source": "memory/skills/panel-lines-and-access-doors-on-a-lofted-solidwork.md"
+  },
+  {
+   "title": "Skill: one watertight solid for simulation",
+   "text": "A posed multi-part assembly with overlapping roots is united into one solid and exported; 24 bodies became one, with the mesh volume within 0.013 % of SolidWorks.",
+   "source": "memory/skills/make-one-clean-watertight-simulation-solid-step-an.md"
+  },
+  {
+   "title": "Skill: a slot for a swinging wing",
+   "text": "The cutter for a variable-sweep wing in its glove leaves zero interference from 20 to 75 degrees on both sides.",
+   "source": "memory/skills/slot-cutter-for-a-part-rotating-about-an-axis-vari.md"
+  },
+  {
+   "title": "Skill: a fuselage as a few smooth lofts",
+   "text": "Glove and nacelles are merged with the body in 2D and lofted once, avoiding fragile unions; the result was one valid solid within 0.2 % of the fused volume.",
+   "source": "memory/skills/fuselage-with-wing-glove-pancake-and-nacelles-as-a.md"
+  },
+  {
+   "title": "Skill: calibrate a scanned drawing set",
+   "text": "Side, front, top and cross-section views are turned into one calibrated record; spans came within 0.9 to 1.4 % and the wheelbase within 0.1 % of the drawing's own dimensions.",
+   "source": "memory/skills/calibrate-a-scanned-airwar-ru-aircraft-plan-set-si.md"
+  },
+  {
+   "title": "Skill: compare the model with a photo at the photo's own angle",
+   "text": "The camera is fitted to the photo and the model is rendered from there with the outlines laid over each other.",
+   "source": "memory/skills/compare-a-cad-model-with-a-real-photo-at-the-photo.md"
+  },
+  {
+   "title": "Skill: measure a span from ordinary photos",
+   "text": "Two independent photos gave a stabilator span of 10.00 and 9.98 m against a published 9.97 m.",
+   "source": "memory/skills/measure-an-aircraft-s-stabilator-span-or-other-spa.md"
+  },
+  {
+   "title": "Skill: a motion study driven by script",
+   "text": "A hinged part is driven through a timed profile, checked along the timeline for angle and interference, and exported as a video.",
+   "source": "memory/skills/drive-a-hinged-part-through-a-timed-profile-in-a-s.md"
+  },
+  {
+   "title": "Skill: materials for every part",
+   "text": "Researched materials are assigned to all parts through a custom library and read back; 115 components summed to the assembly's 80.353 g.",
+   "source": "memory/skills/apply-researched-materials-to-every-part-of-a-soli.md"
+  },
+  {
+   "title": "Skill: count failed tool calls per build stage",
+   "text": "The tool log is split by stage to give failed and total calls; it reproduced the recorded counts, for example 20 of 102 in one F-15SA stage.",
+   "source": "memory/skills/count-failed-total-jarvis-tool-calls-per-build-sta.md"
+  },
+  {
+   "title": "Skill: a revolved part with grooves",
+   "text": "The first skill he saved: a tyre built from a revolved body and revolved cuts, checked against a hand-calculated volume.",
+   "source": "memory/skills/solidworks-axisymmetric-part-with-revolved-boss-an.md"
+  },
+  {
+   "title": "Studied: revolved boss and revolved cut",
+   "text": "The first video he studied (4 December 2026); it is marked practised after he built the tyre.",
+   "source": "memory/knowledge/revolved-boss-base-and-revolved-cut-solidworks.md"
+  },
+  {
+   "title": "Studied: how a jet nozzle opens and closes",
+   "text": "From the flight manual, NASA reports, a patent and videos: one ring moved by actuators drives all the petals, and the exit is about 0.65 of the shroud diameter at ground idle.",
+   "source": "memory/knowledge/what-i-can-do-f414-super-hornet-nozzle-opening-and.md"
+  },
+  {
+   "title": "Studied: real landing-gear geometry",
+   "text": "From a resin model set and model retract drawings: the wheels stand in the fore-aft plane, the legs splay out, and the main wheels lie flat when folded. This note followed the gear that was built with its wheels sideways.",
+   "source": "memory/knowledge/f-16-landing-gear-geometry-from-a-1-48-resin-set-a.md"
+  },
+  {
+   "title": "Studied but not mastered: timeline keys in an animation",
+   "text": "A tutorial on driving a study by key points is marked \"tried, failed\"; the working route became a motor with data points.",
+   "source": "memory/knowledge/animation-study-driven-by-key-points-and-by-mate-v.md"
+  }
+ ],
+ "benchmarks": [
+  {
+   "task": "calc_cantilever_tip",
+   "what": "Tip deflection of a 300 mm aluminium cantilever, 50 x 5 mm, under a 20 N tip load; known answer 5.016 mm within 2 %.",
+   "result": "Pass in every recorded run (answers 5.016 to 5.02 mm, about 8 s)."
+  },
+  {
+   "task": "calc_reynolds_water",
+   "what": "Reynolds number of a 25 mm cylinder in 20 degree water at 0.4 m/s; known answer 9,966 within 2 %.",
+   "result": "Pass in every recorded run (9,966)."
+  },
+  {
+   "task": "calc_sdof_frequency",
+   "what": "Natural frequency of a 2 kg mass on an 8,000 N/m spring; known answer 10.066 Hz within 1 %.",
+   "result": "Pass in every recorded run (10.07 Hz)."
+  },
+  {
+   "task": "calc_shaft_torsion",
+   "what": "Maximum shear stress in a 20 mm solid shaft carrying 50 N m; known answer 31.83 MPa within 1 %.",
+   "result": "Pass in every recorded run (31.83 MPa)."
+  },
+  {
+   "task": "calc_von_mises",
+   "what": "Von Mises stress for a plane stress state of 80, -40 and 30 MPa; known answer 117.9 MPa within 1 %.",
+   "result": "Pass in every recorded run (117.9 MPa)."
+  },
+  {
+   "task": "calc_vortex_shedding",
+   "what": "Vortex shedding frequency of the 25 mm rig cylinder at 0.4 m/s with a Strouhal number of 0.2; known answer 3.2 Hz within 1 %.",
+   "result": "Pass in every recorded run (3.2 Hz)."
+  },
+  {
+   "task": "cad_bracket",
+   "what": "An L bracket with 60 and 40 mm legs, 30 mm wide and 5 mm thick; known volume 14,250 cubic millimetres within 0.5 %.",
+   "result": "Pass with learning off and on (14,250.0, about 8 s, built in FreeCAD)."
+  },
+  {
+   "task": "cad_plate_holes",
+   "what": "A 100 x 60 x 5 mm plate with four 6 mm holes; known volume 29,434.5 cubic millimetres within 0.5 %.",
+   "result": "Pass with learning off and on (29,434.5)."
+  },
+  {
+   "task": "cad_tube",
+   "what": "A tube 50 mm long, 40 mm outside and 30 mm bore; known volume 27,488.9 cubic millimetres within 0.5 %.",
+   "result": "Pass with learning off and on (27,488.9)."
+  },
+  {
+   "task": "cad_flange",
+   "what": "A 120 mm flange, 15 mm thick, with a centre bore and six bolt holes, modelled in SolidWorks; known volume 143,727.864 cubic millimetres within 0.5 %.",
+   "result": "Pass both ways (143,728; 61 s with learning off, 59 s with it on)."
+  },
+  {
+   "task": "cad_shaft_keyway",
+   "what": "A stepped shaft made as a revolve with a keyway cut, in SolidWorks; known volume 85,171.31 cubic millimetres within 0.5 %.",
+   "result": "Pass both ways (85,171.3; 66 s off, 61 s on)."
+  },
+  {
+   "task": "cad_enclosure",
+   "what": "An electronics enclosure with filleted, shelled walls and a lipped lid, as two parts in an assembly; known total volume 55,867.168 cubic millimetres within 0.5 %.",
+   "result": "Pass both ways (55,867.2; 224 s and 4 tool errors with learning off, 115 s and 2 with it on)."
+  },
+  {
+   "task": "cad_spur_gear",
+   "what": "A spur gear with true involute teeth (module 2, 20 teeth) in SolidWorks; known volume 11,475.659 cubic millimetres within 1 %.",
+   "result": "Pass both ways (11,475.7; 161 s off, 127 s on)."
+  },
+  {
+   "task": "cad_impeller",
+   "what": "An open impeller with a conical hub and six radial blades in SolidWorks; known volume 28,376.201 cubic millimetres within 0.5 %.",
+   "result": "Pass both ways (28,376; 99 s off, 78 s on)."
+  },
+  {
+   "task": "cad_bottle",
+   "what": "A hollow plastic bottle made from revolves in SolidWorks; known volume 85,182.366 cubic millimetres within 0.5 %.",
+   "result": "Pass both ways (85,182; 63 s off, 113 s on)."
+  },
+  {
+   "task": "cad_wing_naca0012",
+   "what": "A straight wing with a NACA 0012 section, 200 mm chord and 600 mm span; known volume 1,973,040 cubic millimetres within 0.5 %.",
+   "result": "Built with the tools on real SolidWorks 2024 at +0.077 % (commit 295b5ab); no run through Rumh himself is recorded in the benchmark history."
+  },
+  {
+   "task": "cad_wing_tapered",
+   "what": "A tapered wing made as lofted surfaces, capped and knitted into a solid; known volume 2,589,615 cubic millimetres within 0.5 %.",
+   "result": "Built with the tools on real SolidWorks 2024 at +0.010 % (commit 295b5ab); no run through Rumh himself is recorded."
+  },
+  {
+   "task": "cad_fuselage",
+   "what": "A simple fuselage as three lofts through elliptic sections; known volume 7,291,008.23 cubic millimetres within 0.5 %.",
+   "result": "Built with the tools on real SolidWorks 2024 at -0.0002 % (commit 295b5ab); no run through Rumh himself is recorded."
+  },
+  {
+   "task": "cad_canopy",
+   "what": "A half-cylinder canopy skin made as a surface and thickened 3 mm inwards; known volume 371,336.252 cubic millimetres within 0.5 %.",
+   "result": "Built with the tools on real SolidWorks 2024, exact (commit 295b5ab); no run through Rumh himself is recorded."
+  },
+  {
+   "task": "mech_hinged_flap",
+   "what": "A flap hinged to a block in SolidWorks with limits of 20 degrees up and 30 degrees down, proven by driving it; the answer is checked within 1 %.",
+   "result": "Not recorded: the tools were tested against a stand-in SolidWorks when committed (commit 5cf8a49) and no scored run is in the benchmark history."
+  },
+  {
+   "task": "mech_four_bar",
+   "what": "A four-bar linkage as a SolidWorks assembly with one degree of freedom; a rocker angle of 64.943 degrees is checked within 0.5 %.",
+   "result": "Not recorded."
+  },
+  {
+   "task": "mech_gear_leg",
+   "what": "A retracting landing-gear leg in its bay that turns 100 degrees without interference; a distance of 70.419 mm is checked within 0.5 %.",
+   "result": "Not recorded."
+  },
+  {
+   "task": "mem_part_naming",
+   "what": "A plain plate is asked for; the task passes only if the saved file follows a naming rule the owner gave earlier.",
+   "result": "Fail with learning off, pass with learning on (4 December 2026)."
+  },
+  {
+   "task": "mem_rig_shedding",
+   "what": "The shedding frequency \"on my rig\" is asked for without giving the rig's size, which was told earlier; known answer 3.2 Hz.",
+   "result": "Fail with learning off (he asked for the size), pass with learning on (3.2 Hz)."
+  },
+  {
+   "task": "mem_units_preference",
+   "what": "A shear stress is asked for \"in the units I like\"; the unit was told earlier.",
+   "result": "The first two versions named the unit in the task and passed even with learning off; after the unit was removed from the wording it fails with learning off (answer in MPa) and passes with it on (324.6 kgf/cm^2)."
+  },
+  {
+   "task": "mem_worker_script",
+   "what": "A small script about the owner's rig must be written and run by the worker, using facts told earlier; known answer 9,966.",
+   "result": "Fail with learning off. With learning on it passed once and failed once, until worker jobs were forced to run in the foreground; it has passed in every run since (about 22 s)."
+  },
+  {
+   "task": "sim_sphere_drag",
+   "what": "A CFD run of air past a 10 cm sphere at Reynolds number 100; the drag coefficient must be within 5 % of the measured 1.087.",
+   "result": "Pass on 9 December 2026: 1.099 (+1.1 %) in about 30 s."
+  },
+  {
+   "task": "model_fa18_hornet",
+   "what": "A recognisable 1:100 F/A-18C in SolidWorks, judged by overall length, span and height within 8 % of 171.0 x 123.0 x 46.6 mm.",
+   "result": "No scored run recorded; a one-part practice model was built on 4 December 2026 in 1 h 42 min and then replaced by the F/A-18E."
+  },
+  {
+   "task": "model_f15_eagle",
+   "what": "A recognisable 1:100 F-15C in SolidWorks, judged by overall size within 8 % of 194.3 x 130.5 x 56.3 mm.",
+   "result": "Not recorded (this variant was not built)."
+  },
+  {
+   "task": "model_fa18e_super_hornet",
+   "what": "A 1:100 F/A-18E built section by section, judged by overall size within 8 % of 183.1 x 130.6 x 48.8 mm.",
+   "result": "No scored run in the benchmark history; the build was finished (see the aircraft pages)."
+  },
+  {
+   "task": "model_f16c_fighting_falcon",
+   "what": "A 1:100 F-16C with moving surfaces and wingtip missiles, judged by overall size within 8 % of 150.3 x 99.6 x 48.8 mm.",
+   "result": "No scored run in the benchmark history; the build was finished to its stage 8N."
+  },
+  {
+   "task": "model_f15sa_strike_eagle",
+   "what": "A 1:100 F-15SA with intakes, conformal tanks, moving surfaces and missiles, judged by overall size within 8 % of 194.3 x 130.5 x 56.3 mm.",
+   "result": "No scored run in the benchmark history; the build needed a rebuild from the owner's drawings and its paint was left unfinished."
+  },
+  {
+   "task": "model_typhoon",
+   "what": "A 1:100 Eurofighter Typhoon built from calibrated drawings, judged by overall size within 8 % of 159.6 x 109.5 x 52.8 mm.",
+   "result": "No scored run in the benchmark history; Rumh's own check measured a length of 15.960 m and a span of 10.951 m at full size, which match the target."
+  },
+  {
+   "task": "model_f14d_tomcat",
+   "what": "A 1:100 F-14D with variable-sweep wings, judged by overall size within 8 % of 191.0 x 195.4 x 48.8 mm.",
+   "result": "No scored run in the benchmark history; the build measured a length of 19.100 m and a span of 19.49 m at 20 degrees of sweep, and is paused before its last stage."
+  }
+ ],
+ "open_items": [
+  "The F-14D is paused at its showcase stage: the video and the final stage (exports, the five-aircraft comparison) are not done, and the totals in output/f14d/build_comparison.md are still placeholders.",
+  "The F-15SA still needs its paint and canopy fixed; that job is queued to run last.",
+  "The first real Ansys Fluent runs (commit f308c65) sit on a side branch that has not been merged, so the README still says Fluent was never run on a real install.",
+  "Three older pull requests (wake video for every CFD run, the presentation film, the conversation-feel draft) were still open on 8 December 2026, two of them in conflict with the main branch.",
+  "Two side branches were never merged: a set of improvements from 18 November that was never pushed, and the Rust core trial.",
+  "Several design decisions on the aircraft wait for the owner, for example door relief cuts, tyre clearance and aileron droop on the F/A-18E and a numbered list on the F-15SA.",
+  "A cinematic video of the aircraft is planned but waits for a music track and for the remaining builds.",
+  "The phone line once went silent after being talked over (2 December 2026) and no fix is on record; a call on 7 December shows interrupted, empty answers.",
+  "No email account is connected and no CV profile exists, so those tools have only run in tests.",
+  "MATLAB is not installed: the MATLAB analysis script has only ever run against a stand-in.",
+  "SolidWorks Simulation through the stress-analysis tool was written against a stand-in SolidWorks and has not been run on the real program.",
+  "Arabic speech has not been judged by ear, and the guardrail questions and the access lock's phrases are still English only.",
+  "The efficiency changes still have to be proven on the 16 CAD and mechanism benchmark tasks in SolidWorks and on a whole aircraft build.",
+  "The README and the example settings file do not yet mention the tool-search setting or the per-job record command.",
+  "Lighter exports without the split faces of panel lines (a STEP file grew from 8 MB to 121 MB) are still to be built.",
+  "A browser fallback for web pages that refuse automated downloads is still to be built.",
+  "The helper that prints one line per interesting tool call points at an old folder.",
+  "The CFD output folder had grown to 19 GB by 8 December 2026 with 106 GB free on the disk.",
+  "The store of facts about the owner is empty, so the first learning layer has only been shown working in the benchmark.",
+  "Extra offline voices were downloaded but never wired in, and the app does not start with Windows.",
+  "Some documents are known to be out of date, for example the README's status rows for the voice assistant and the aircraft phase.",
+  "Whether to add \"spend money\" to the list of things the unattended driver must never approve was raised and left for the owner to decide."
+ ]
+}

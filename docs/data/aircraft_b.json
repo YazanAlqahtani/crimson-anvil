@@ -1,0 +1,1453 @@
+[
+ {
+  "id": "fa18_hornet",
+  "title": "F/A-18C Hornet (first attempt)",
+  "kind": "aircraft",
+  "status": "rejected, redone",
+  "dates": "2026-12-04",
+  "summary": "The first aircraft Rumh tried: a 1:100 model of the F/A-18C Hornet built in SolidWorks as one single part, section by section, traced from a public-domain NASA three-view drawing. It got as far as the fuselage with its leading-edge extensions, the intakes (built twice) and the wings (then lowered by 2.2 mm). The fins, stabilators, canopy and nozzles were measured on the drawing but never built, because the owner then asked for the military F/A-18E Super Hornet instead of the NASA research aircraft the drawing shows. The lessons from this attempt fed the Super Hornet.",
+  "facts": [
+   [
+    "Backend",
+    "SolidWorks 2024, one part file (fa18_hornet.SLDPRT, later saves fa18_hornet_2 to fa18_hornet_5), each with STEP and STL"
+   ],
+   [
+    "Scale and real size used",
+    "1:100. Length 17.07 m gives 170.7 mm; span without missiles 11.43 m gives 114.3 mm; height 4.66 m gives 46.6 mm"
+   ],
+   [
+    "Reference drawing",
+    "NASA F-18 HARV three-view (public domain), 3030 x 2379 pixels, scaled at 0.08565 mm per pixel from nose tip to stabilator tips (1993 px = 170.7 mm)"
+   ],
+   [
+    "What was built",
+    "Fuselage with leading-edge extensions, two intakes with splitter plates, two wings. Not built: fins, stabilators, canopy, nozzles (their stations were read off the drawing only)"
+   ],
+   [
+    "Fuselage method",
+    "20 closed-spline cross-sections of 19 points each, surface loft with 4 guide splines, flat caps at x = 0.5 and 158 mm, knit into one solid"
+   ],
+   [
+    "Fuselage volume check",
+    "Hand calculation 31,538 mm³, SolidWorks 31,534.9 mm³, difference -0.01 %"
+   ],
+   [
+    "Fuselage against the drawing",
+    "Largest deviation 0.08 mm on the top line, 0.25 mm on the bottom line, 0.28 mm on the half-width"
+   ],
+   [
+    "Wing volume check",
+    "One wing panel: hand 1,657.5 mm³, SolidWorks 1,657.0 mm³. Volume added by both wings: hand 2,830.0 mm³, SolidWorks 2,831.6 mm³"
+   ],
+   [
+    "Wing against the drawing",
+    "Leading edge within 0.03 mm and trailing edge within 0.13 mm in plan view; leading-edge sweep 26.18 deg against 26.17 deg on the drawing; anhedral 3.0 deg against 3.39 deg"
+   ],
+   [
+    "Second intakes, volume check",
+    "One intake: hand 825.7 mm³, SolidWorks 825.3 mm³. Whole part: hand 35,052.2 mm³, SolidWorks 35,051.0 mm³"
+   ],
+   [
+    "Working time",
+    "6,134 s (1 h 42 min) of practice and fuselage work, as counted in the Super Hornet's build_times.md"
+   ],
+   [
+    "Benchmark task",
+    "model_fa18_hornet.toml: overall box 171.0 x 123.0 x 46.6 mm, each dimension within 8 %"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-04, 13:22 to 13:42",
+    "what": "Dimensions collected from public sources, the NASA three-view found and placed as true-size reference pictures, the fuselage lofted and checked against the drawing. The job took 1,227 s and 274 tool calls with 3 errors. Rumh then stopped and waited for the owner's go-ahead."
+   },
+   {
+    "when": "13:47 to 13:54",
+    "what": "First intakes: one surface loft per side through three rounded-rectangle sections at x = 88, 93 and 106 mm, mirrored and combined into the fuselage, with a 2 mm recess in each lip face. Part volume after the intakes 32,050.6 mm³."
+   },
+   {
+    "when": "14:06 to 14:18",
+    "what": "Wings: a surface loft between a root and a tip section (5 % and 3.5 % thick), mirrored and combined. In plan view they matched the drawing; seen from behind they sat about 2.3 mm higher than the drawing shows, and Rumh asked the owner to decide before the tails. 843 s."
+   },
+   {
+    "when": "14:19 to 14:56",
+    "what": "The owner said the intakes sat too far aft. Rumh measured the lip on two side photos, a second three-view and a NASA inlet report, rebuilt the intakes with the lip at 86.5 mm and added the splitter plate from 80 mm. 2,201 s and 340 tool calls."
+   },
+   {
+    "when": "14:57 to 15:20",
+    "what": "The wings and the fuselage shoulder they sit on were lowered by 2.2 mm (called option B in the scripts) and saved as version 5."
+   },
+   {
+    "when": "15:27 onwards",
+    "what": "The owner asked for the F/A-18E Super Hornet instead. The Hornet part was left as it was, with fuselage, intakes and wings only."
+   }
+  ],
+  "failures": [
+   {
+    "what": "The owner did not want this aircraft. The three-view that was traced is NASA's F-18 HARV, a research aircraft, and the owner wanted the military F/A-18E Super Hornet.",
+    "cause": "The only large public-domain three-view found was of the NASA research aircraft (a pre-production F/A-18A).",
+    "fix": "A new model was started from military references (the Navy flight manual) and the Hornet part was abandoned after the wings.",
+    "source": "memory/journal/2026-12.jsonl (entry of 2026-12-04T15:50:47)"
+   },
+   {
+    "what": "The intake lip was first placed at x = 80 mm, the vertical line in the side view. A close look showed the lip at 88 mm; the line at 80 mm is the edge of the boundary-layer splitter plate.",
+    "cause": "A feature was read from a coarse overview of the drawing instead of a zoomed crop with a grid.",
+    "fix": "The area was cropped at twice the size with a 1 to 2 mm grid and every line identified. The lip went to 88 mm before the intakes were built.",
+    "source": "memory/lessons/i-first-put-the-f-a-18-intake-lip-at-x-80-mm-the-v.md"
+   },
+   {
+    "what": "The owner said the intakes sat too far aft. The lip was at 88 mm with nothing modelled ahead of it, while on the real aircraft the splitter plate under the leading-edge extension starts at 80 mm, so the visible intake begins 8 mm further forward.",
+    "cause": "The station came from a single drawing, the splitter plate was treated as a line to ignore, and no photo was used to check how the part looks.",
+    "fix": "Two side photos, a second three-view and a NASA inlet report put the lip between 86.1 and 89.8 mm and the splitter edge between 79.5 and 80.3 mm. The lip was moved to 86.5 mm and a 0.6 mm splitter plate added from 80 mm to the lip. The old intake features were deleted and rebuilt; the wings were unchanged. Whether the lip is raked was not resolved, so it was modelled vertical.",
+    "source": "memory/lessons/the-user-said-the-f-a-18-intakes-sat-too-far-aft-t.md"
+   },
+   {
+    "what": "The mirror tool refused to mirror the knitted intake solid, and the knitted intake stayed a separate body from the fuselage.",
+    "cause": "A knit feature cannot be mirrored as a feature in SolidWorks, and knitting into a solid makes a new body that is not merged with the existing one.",
+    "fix": "A script mirrored the body about the centre plane and combined all solid bodies into one. It worked and was reused for the wings.",
+    "source": "memory/lessons/sw-mirror-refused-to-mirror-a-solid-made-by-sw-kni.md"
+   },
+   {
+    "what": "The brief for the wings gave the trailing-edge root at x = 116 mm. The zoomed plan view shows the wing trailing edge meeting the body at 128.2 mm; 116 mm is only the aft end of the shoulder modelled on the fuselage.",
+    "cause": "A station was carried over from the fuselage model, where it described the shoulder, instead of being read again for the new part.",
+    "fix": "The station was corrected to 128.2 mm before the wings were built, and the rule to re-read every new section on gridded zooms of all three views was saved.",
+    "source": "memory/lessons/the-f-a-18-brief-gave-the-wing-trailing-edge-root.md"
+   },
+   {
+    "what": "Seen from behind, the wings sat too high: the model's wing top was 1.72 to 2.29 mm above the drawing's line across the span, and at the root in side view 0.66 to 3.41 mm above it (nine stations from x = 92 to 124 mm).",
+    "cause": "The fuselage shoulder height came from a side-view line that is probably the shoulder line and not the wing root (recorded as 'probably').",
+    "fix": "The wing and the fuselage shoulder between x = 88 and 116 mm were lowered by 2.2 mm. In side view the difference at the same nine stations fell to between -1.54 and 1.23 mm. The fuselage loft lost 208.5 mm³ by hand calculation.",
+    "source": "output/fa18_hornet/work/tmp_flange_v4.json and tmp_flange_v5.json"
+   },
+   {
+    "what": "While lowering the shoulder, moving single points of an existing section spline left it lopsided: one half bulged by 0.14 mm.",
+    "cause": "Not recorded beyond the observation that moving single points of an existing spline changes its shape.",
+    "fix": "The splines of the four sections and the two guide curves were deleted and redrawn through the new points, as when they were first made.",
+    "source": "output/fa18_hornet/scripts/sw_redraw_flange_splines.py"
+   },
+   {
+    "what": "SolidWorks refused to move single points of the wing section splines near the thin trailing edge, and refuses any move that would make a spline cross itself.",
+    "cause": "The thin trailing edge leaves no room: a point moved on its own crosses the other side of the section.",
+    "fix": "First the points were moved lowest first in several passes; then the whole section sketches were moved down as rigid wholes, which worked.",
+    "source": "output/fa18_hornet/scripts/sw_move_wing_sketches.py"
+   },
+   {
+    "what": "The standard four-view pictures cut off the front and top views of the long thin part, and with the three-view reference pictures shown the zoom-to-fit made the part tiny.",
+    "cause": "A fixed-size picture after zoom-to-fit crops a long part, and zoom-to-fit also fits the reference-picture sketches with their far construction lines.",
+    "fix": "A script hides planes and reference sketches, fits the view, zooms out once, shows the pictures again if wanted and saves at 1600 x 900.",
+    "source": "memory/lessons/sw-views-cut-off-the-front-and-top-views-of-a-long.md"
+   },
+   {
+    "what": "A modelling script failed with 'SyntaxError: invalid non-printable character U+FEFF'. Rewriting the file with the file-writing tool kept the fault.",
+    "cause": "Windows PowerShell 5.1 writes UTF-8 with a byte-order mark, the write tool keeps an existing file's encoding, and the script runner did not strip the mark.",
+    "fix": "Scripts are created as new files with the write tool, never with PowerShell's Set-Content.",
+    "source": "memory/lessons/sw-run-script-failed-with-syntaxerror-invalid-non.md"
+   },
+   {
+    "what": "The reference drawing does not agree with itself: its span is 121.2 mm against 123.0 mm published (-1.5 %), and its side and rear views give heights of 49.3 mm and 44.8 mm against 46.6 mm (+5.8 % and -3.9 %).",
+    "cause": "Inconsistency between the views of the drawing itself.",
+    "fix": "The fuselage was taken from the side and plan views at the length scale; the wing used the published span of 11.43 m with the drawing's edge lines extended to it. Rear-view heights were treated as uncertain.",
+    "source": "output/fa18_hornet/dimensions.json"
+   },
+   {
+    "what": "The US Navy fact sheet could not be opened: the site answered HTTP 403 to the fetcher.",
+    "cause": "The site refused the automated request.",
+    "fix": "The Navy figures quoted in search results were used and they agreed with the other sources.",
+    "source": "output/fa18_hornet/dimensions.json"
+   },
+   {
+    "what": "A second public-domain three-view (US Army) was kept but not used.",
+    "cause": "It is too small: 574 x 385 pixels.",
+    "fix": "Only the NASA drawing was traced.",
+    "source": "output/fa18_hornet/dimensions.json"
+   },
+   {
+    "what": "The last Hornet file, fa18_hornet_5.SLDPRT, shows a modified time of 15:41, during the Super Hornet job, although that job did not open or edit it. Its STL and STEP still read 15:18.",
+    "cause": "Recorded as probable only: the SolidWorks session re-saved it when it closed open documents.",
+    "fix": "None needed; noted in the job report.",
+    "source": "memory/journal/2026-12.jsonl (entry of 2026-12-04T15:50:47)"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/fa18_hornet/01_fuselage_check.jpg",
+    "caption": "Check of the first fuselage: the model's outline (red, sliced from the exported STL) laid over the NASA three-view in plan and side view.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18_hornet/02_fuselage_views.jpg",
+    "caption": "The fuselage alone in SolidWorks: isometric, side, top and nose-on views, with the leading-edge extensions blended into the body.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18_hornet/03_intake_v1_too_far_aft.jpg",
+    "caption": "The first intake under the leading-edge extension, with its lip at 88 mm and nothing ahead of it. The owner said it sat too far aft.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/fa18_hornet/04_nasa_side_zoom.jpg",
+    "caption": "Gridded zoom of the NASA side view used for the rework: the vertical line at 80 mm is the splitter plate edge, the intake lip is at about 88 mm.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18_hornet/05_intakes_v2_check.jpg",
+    "caption": "Check of the second intakes against the NASA side and rear views: lip moved to 86.5 mm (green line), splitter plate from 80 mm.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18_hornet/06_intakes_v2_splitter.jpg",
+    "caption": "The rebuilt intake from below and in front: the thin splitter plate ahead of the recessed intake lip.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18_hornet/07_wings_check.jpg",
+    "caption": "Wing check: the model's leading and trailing edges (red) over the NASA plan view, and the model sections over the rear view.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18_hornet/08_wing_too_high_rear.jpg",
+    "caption": "Rear view at the wing root before the correction: the model's sections (coloured dots) sit above the drawing's wing lines.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/fa18_hornet/09_wing_lowered_rear.jpg",
+    "caption": "The same view after the wing and the fuselage shoulder were lowered by 2.2 mm.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18_hornet/10_final_with_reference.jpg",
+    "caption": "The last state of the Hornet part, with the three NASA reference views shown on their planes: fuselage, intakes and wings, no tails, canopy or nozzles.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/fa18_hornet/dimensions.json",
+   "output/fa18_hornet/fuselage_check.json",
+   "output/fa18_hornet/intakes_check.json",
+   "output/fa18_hornet/intakes_v2_check.json",
+   "output/fa18_hornet/wings_check.json",
+   "output/fa18_hornet/work/flange_design.json",
+   "output/fa18_hornet/scripts/",
+   "output/cad/fa18_hornet_5.SLDPRT",
+   "benchmarks/tasks/model_fa18_hornet.toml",
+   "memory/journal/2026-12.jsonl",
+   "memory/lessons/"
+  ]
+ },
+ {
+  "id": "fa18e",
+  "title": "F/A-18E Super Hornet",
+  "kind": "aircraft",
+  "status": "finished",
+  "dates": "2026-12-04 to 2026-12-07",
+  "summary": "A 1:100 model of the F/A-18E Super Hornet, built by Rumh in SolidWorks as an assembly of separate parts from the US Navy flight manual drawings and published dimensions. It has control surfaces on hinges with their real travel limits, nozzles that open and close, retractable landing gear with flush doors, researched materials, three motion studies, a painted showcase with photos and video, and one-solid exports that were run through a coarse CFD test. On 7 December every part was given real physical contact with the part that carries it. A few small clashes and decisions are still open and are listed below.",
+  "facts": [
+   [
+    "Backend",
+    "SolidWorks 2024 through its API; assembly fa18e_super_hornet.SLDASM, built unattended by Rumh"
+   ],
+   [
+    "Parts and mates",
+    "121 components (75 at the top level, including 3 landing-gear sub-assemblies; 52 different part files); 203 mates, 0 with errors"
+   ],
+   [
+    "Size against published figures",
+    "Length 182.9 mm (18.29 m) against 18.31 m, -0.1 %. Span over the wingtip missiles 136.9 mm against 13.62 m, +0.5 %. Height on the wheels 48.75 mm against 48.77 mm (16 ft 0 in). Wing area 4,628.6 mm² against 46.45 m², -0.4 %"
+   ],
+   [
+    "First volume check",
+    "Fuselage with leading-edge extensions and intakes: 37,080 mm³ against a hand calculation of 37,038 mm³ (+0.1 %)"
+   ],
+   [
+    "Moving parts",
+    "Leading-edge flaps 0 to 34 deg, trailing-edge flaps 0 to 45 deg, ailerons 25 deg up to 25 deg down, rudders 30 deg each way, stabilators 24 deg up to 10 deg down; two nozzles (a ring, 12 petals and 12 seals each) with exit 4.62 mm closed to 6.91 mm open; three gear legs (nose swings 93.0 deg, mains 62.8 deg) and 7 doors"
+   ],
+   [
+    "Functional check",
+    "Every surface, stabilator, nozzle and gear leg reaches both stops, holds when pushed beyond them, returns to neutral and moves nothing else; run on 6 December and again on 7 December"
+   ],
+   [
+    "Mass properties (solid model)",
+    "80.35 g (78.52 g with overlapping roots counted once), volume 43,598 mm³, centre of gravity at 38.9 % of the mean chord (real limits 16.8 to 31.8 %)"
+   ],
+   [
+    "Build time",
+    "Airframe 2 h 18 min; learning mates and re-mating 39 min; Sidewinders and panel lines 49 min; control surfaces, nozzle study, opening nozzles and poses 3 h 53 min; physical attachment 2 h 50 min. Whole job about 15 h 20 min (an estimate from logs)"
+   ],
+   [
+    "Motion studies",
+    "Three SolidWorks animation studies on a copy of the assembly: take-off and gear up 18 s, flight controls 18 s, landing 13 s; 14 motors each, checked every 0.25 s, worst error 0.18 deg"
+   ],
+   [
+    "Showcase",
+    "15 photos at 3840 x 2160, a contact sheet, an 84 s video at 1920 x 1080 and 30 fps, a fact sheet"
+   ],
+   [
+    "Simulation exports",
+    "One watertight solid for the neutral pose: 45,326.4 mm³, 293,570 triangles. Coarse OpenFOAM test at 30 m/s and 4 deg: 107,328 cells, CL 0.287, CD 0.066, Cm +0.045 (a first look only)"
+   ],
+   [
+    "File formats",
+    "SLDPRT and SLDASM, STEP, STL, Parasolid (x_t), MP4 video, a custom SolidWorks material library"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-04, 15:27 to 15:50",
+    "what": "New model started from two photos the owner supplied and military references. Fuselage with leading-edge extensions and both intakes built as one part and checked (1,468 s)."
+   },
+   {
+    "when": "2026-12-04, 15:59",
+    "what": "The owner asked for an assembly of separate parts. Rumh studied assemblies, practised on three small parts, then made the fuselage the first, fixed component (482 s)."
+   },
+   {
+    "when": "2026-12-04, 16:25",
+    "what": "Wings: one wing part used on both sides, mirrored. The span was matched to the flight manual's figure without missiles (130.5 mm against 130.56 mm) and not to the 136.2 mm in the brief."
+   },
+   {
+    "when": "2026-12-04, 16:50",
+    "what": "Tails: one fin part and one stabilator part, each used twice, fins canted 20 deg outboard as the flight manual states."
+   },
+   {
+    "when": "2026-12-04, 17:22 to 20:55",
+    "what": "Canopy (a 0.30 mm shell sitting on the fuselage hump) and nozzles. The nozzle step was cut off by a usage limit and finished after the limit reset."
+   },
+   {
+    "when": "2026-12-04, 21:14 to 21:34",
+    "what": "The owner asked for real mates. Rumh studied and practised mates, then re-mated the assembly with 27 new mates, all without error, and replaced the four mirror features by second instances of the same part files."
+   },
+   {
+    "when": "2026-12-04, 23:15 to 23:47",
+    "what": "Two AIM-9M Sidewinders on the wingtip rails, then panel lines and access doors on the fuselage, made as projected split lines that remove no material."
+   },
+   {
+    "when": "2026-12-05, 04:48",
+    "what": "Left and right names put right (+Z is the pilot's left). At the start the fuselage was found unfixed and the whole assembly drifting; it was put back and fixed."
+   },
+   {
+    "when": "2026-12-05, 04:56 to 10:20",
+    "what": "Control surfaces as five new parts (ten surfaces) on hinges with limit mates; a study of nozzle videos; movable nozzles driven by one ring per side; a posing script and the fa18e_pose tool. A usage limit stopped the work at 07:50; it resumed after 09:30."
+   },
+   {
+    "when": "2026-12-05, 10:22 to 19:57",
+    "what": "Landing gear from the flight manual and video frames: a first version (parts saved around 12:20), then a second version with three doors per main bay (from 18:40), built as three sub-assemblies between 19:23 and 19:40. The driver process died four times that day."
+   },
+   {
+    "when": "2026-12-05, 20:04 to 22:14",
+    "what": "Flush gear doors: every door rebuilt from the fuselage skin itself so that it lies in the surface when closed."
+   },
+   {
+    "when": "2026-12-05, 22:20 to 22:53",
+    "what": "SolidWorks crashed at 22:20:28. The assembly was reopened from disk in a good state, and the researched materials were applied to every part. All work was then paused at about 23:40 at the owner's request, with 59 documents saved first."
+   },
+   {
+    "when": "2026-12-06, 10:54 to 16:52",
+    "what": "Motion practice on a small flap and a plan for the jet; three motion studies on a copy of the assembly; Navy paint scheme, 15 photos and the video; functional check of every moving part (16:24 to 16:29); one-solid simulation exports and a coarse CFD test."
+   },
+   {
+    "when": "2026-12-07, 08:26 to 11:16",
+    "what": "Physical attachment: stabilators put on spindles with a 0.05 mm running gap, wing and fin roots trimmed to the skin, nose-gear mount fittings extended, hinge knuckles on the doors, links on the leg doors; functional check run again and passed."
+   }
+  ],
+  "failures": [
+   {
+    "what": "A detailed side-profile drawing (a squadron artwork from Wikimedia Commons) put the intake lip 4 to 5 mm further aft than a real side photo and a second three-view. Its canopy glass is transparent in the PNG, so tracing the top outline from the picture's transparency gave the cockpit interior, with errors of 3 to 5 mm.",
+    "cause": "Artist profiles are not measured drawings, and transparent parts of a PNG are missed by a transparency mask.",
+    "fix": "All references were scaled to the same stations (nose tip and nozzle exit) and three or more features compared before any one was trusted; the canopy outline was read by eye on a gridded zoom.",
+    "source": "memory/lessons/for-the-f-a-18e-the-detailed-side-profile-drawing.md"
+   },
+   {
+    "what": "The brief gave the span as 13.62 m 'with wingtip launchers'. The Navy flight manual gives 13.69 m with missiles and 13.06 m without. A low-resolution top view also put the wing about 1.7 mm further aft than the flight manual drawing.",
+    "cause": "Encyclopedia spans often include wingtip missiles without saying so, and a silhouette drawing at 0.64 mm per pixel is too coarse for a wing station.",
+    "fix": "The wing was matched to the flight manual: 130.5 mm against 130.56 mm without missiles (-0.05 %). The mismatch with the brief (-4.19 %) was reported to the owner.",
+    "source": "memory/lessons/the-brief-gave-the-f-a-18e-span-as-13-62-m-with-wi.md"
+   },
+   {
+    "what": "A mirror-component feature made through the API produced an un-mirrored copy sitting exactly on top of the original wing, and a second API call failed with 'Type mismatch'.",
+    "cause": "No name was given for the opposite-hand configuration, and the call's argument list had been written from memory with one parameter missing.",
+    "fix": "The configuration name was supplied, the result checked by its configuration list and its box on the mirrored side, and exact call signatures read from the installed type library.",
+    "source": "memory/lessons/a-solidworks-mirrorcomponent-feature-made-by-api-m.md"
+   },
+   {
+    "what": "Slice checks of the wing STL returned empty slices at some stations and a uniform 0.036 mm offset.",
+    "cause": "The coarse wing STL has all its points on a few planes, so a slice exactly on such a plane finds no crossing edges; and the STL was shifted although it was already in part coordinates.",
+    "fix": "Slice planes are offset by about 0.00001 mm and the STL's own minimum is checked before any shift.",
+    "source": "memory/lessons/stl-slice-checks-of-the-wing-returned-empty-slices.md"
+   },
+   {
+    "what": "In the fin part, naming a new sketch renamed the hidden end tag of the mirror folder instead, and the following cut failed.",
+    "cause": "The sketch tool renames the last feature in the tree, which in a part holding a mirror configuration is the mirror folder's end tag.",
+    "fix": "The folder tag was renamed back by a script and the sketch used under its real name.",
+    "source": "memory/lessons/in-fa18e-fin-which-holds-a-mirror-component-derive.md"
+   },
+   {
+    "what": "The buried root of the new fin interfered with the buried root of the wing inside the fuselage, 7.8 mm³ per side, although each looked fine on its own.",
+    "cause": "Each root had only been checked against the fuselage, not against neighbouring parts.",
+    "fix": "Interference was run on all pairs and the fin's hidden root trimmed with a cut between the wing's top surface and the fuselage skin.",
+    "source": "memory/lessons/the-new-fin-part-s-root-buried-inside-the-fuselage.md"
+   },
+   {
+    "what": "Pictures of the whole aircraft were cropped (stabilator and wing tips cut off), and close-ups in rotated views came out blank or showed the wrong region.",
+    "cause": "Framing a view by a box does not fit the saved picture's shape and does not follow a rotated view direction.",
+    "fix": "Whole-aircraft views use fit plus one zoom out with reference pictures hidden; close-ups select the component and zoom to the selection. Every picture is looked at.",
+    "source": "memory/lessons/viewzoomto2-boxes-cropped-whole-aircraft-top-and-s.md"
+   },
+   {
+    "what": "Defining the canopy edge from the flight manual's plan half-width alone gave a rail only about 1.6 to 2 mm below the top, half the depth seen in the photo and front view, noisy on the steep sides, with a sliver at the tips that a shell could not close.",
+    "cause": "Height as a function of plan width is ill-conditioned on steep sides, and the approved fuselage hump does not have the real canopy's cross-section, so depth and plan width cannot both be matched.",
+    "fix": "The edge was made with a side-view sheet where the hump is steep and a plan-view window only at the tips. The plan-width mismatch was reported as a limit of the fuselage shape.",
+    "source": "memory/lessons/defining-the-canopy-edge-on-the-fuselage-hump-from.md"
+   },
+   {
+    "what": "The flight manual's side and front views disagree on the canopy height by 1.6 mm (15.1 against 16.6) and on its half-width (4.1 in plan against about 5.0 in the front view).",
+    "cause": "The 'approximate dimensions' figure is not consistent between its views in detail areas.",
+    "fix": "Every view and a photo were compared feature by feature and the report states which view the model follows.",
+    "source": "memory/lessons/natops-fig-1-2-side-and-front-views-of-the-f-a-18e.md"
+   },
+   {
+    "what": "A usage limit cut the nozzle step off part-way on 4 December, and a 5-hour limit ended the nozzle practice at 07:50 on 5 December (reset at 09:30).",
+    "cause": "Subscription usage limits.",
+    "fix": "Each resumed job first checked what was saved. On 4 December nothing needed undoing; on 5 December the backup, the study and the practice were complete and two practice assemblies that had never been saved were saved.",
+    "source": "memory/journal/2026-12.jsonl (entries of 2026-12-04T20:55:28, 2026-12-05T07:50:03 and 2026-12-05T10:05:22)"
+   },
+   {
+    "what": "A reference plane asked for at -2 deg came out with no rotation, and +2 deg turned it the opposite way to what was needed.",
+    "cause": "The plane tool ignores the sign of the angle; the direction is set by a flip option.",
+    "fix": "A positive angle with the flip option is used and every angled plane's direction is probed before sketching on it.",
+    "source": "memory/lessons/sw-plane-reference-right-angle-2-deg-axis-y-made-a.md"
+   },
+   {
+    "what": "Fillets of 0.5 mm and 0.3 mm on the outer edges of a nozzle fairing were refused twice.",
+    "cause": "A constant-radius fillet cannot run out where its edge meets a lofted face almost tangentially.",
+    "fix": "The saved rule is to fillet such a feature before it is merged, or accept sharp edges when the round is only cosmetic. Which of the two was done on the model is not recorded.",
+    "source": "memory/lessons/sw-fillet-0-5-and-0-3-mm-on-the-outer-edges-of-an.md"
+   },
+   {
+    "what": "Reusing the wing's mirror script for the tails would have deleted every mirror feature in the assembly.",
+    "cause": "The first script was written for an assembly with a single mirror and started by deleting all mirror features.",
+    "fix": "Caught before it ran. The tails script deletes only the features it created.",
+    "source": "memory/lessons/reusing-sw-asm-mirror-wing-py-for-a-new-seed-would.md"
+   },
+   {
+    "what": "During re-mating several mates were refused or over-defined: concentric between two reference axes was refused, a symmetric mate of two planes lying across the symmetry plane was refused, and a flat-face mate plus a cone mate over-defined a toed-in nozzle.",
+    "cause": "SolidWorks offers only coincident, parallel, angle and distance between two axes; a symmetric mate needs entities that mirror into each other; two mates setting the same tilt disagree by about one millionth and SolidWorks calls that a conflict.",
+    "fix": "Coincident axes for pivots, symmetric mates on entities off the plane, and point-to-plane mates for the remaining freedoms. All 27 new mates ended with error code 0 and no component moved by more than 0.0001 mm.",
+    "source": "memory/lessons/several-mates-were-refused-or-over-defined-addmate.md"
+   },
+   {
+    "what": "The brief assumed that a reference axis in the wing part would be valid on the mirrored side. It would have stayed on the wrong side.",
+    "cause": "The mirror configuration mirrors only the solid, not reference geometry.",
+    "fix": "The axis is driven from a sketch dimension with a separate value in each configuration, and its position is checked in both.",
+    "source": "memory/lessons/the-brief-assumed-an-axis-along-x-in-the-wing-part.md"
+   },
+   {
+    "what": "A scrap split-line test meant for a test part ran on the real fuselage, and a build script given an empty list of steps rebuilt every group again.",
+    "cause": "Scripts act on whatever document is current, and opening the fuselage had changed it; the script treated an empty list as 'not given'.",
+    "fix": "Both slips were caught by listing the last features and undone. Scripts that change geometry now start with a check of the document's name.",
+    "source": "memory/lessons/a-scrap-split-line-test-meant-for-the-test-part-ra.md"
+   },
+   {
+    "what": "Exporting one part from inside the assembly session wrote the whole assembly instead: a 116 MB STEP and one STL per component under the part's name. A temporary setting also left the STL quality on Coarse.",
+    "cause": "The save call on a document that is not the active one exported the active document; the STL quality setting is global.",
+    "fix": "The part is made the current document before export, and any changed setting is restored in every case.",
+    "source": "memory/lessons/exporting-a-part-from-inside-an-assembly-session-w.md"
+   },
+   {
+    "what": "At the start of the 5 December work the fuselage was not fixed and the whole mated assembly had drifted away from the origin by roughly (-24, -63, -10) mm, moving again between two read-only checks.",
+    "cause": "Not recorded: 'I don't know what unfixed it.' With nothing fixed, the solver moves the mated group as one rigid body.",
+    "fix": "The fuselage was set back to the origin and fixed. Every component then matched the earlier snapshot to 0.000 mm.",
+    "source": "memory/lessons/the-open-f-a-18e-assembly-had-its-base-fuselage-un.md"
+   },
+   {
+    "what": "Posing by simulated mouse drags stopped part-way (surfaces left at 1 to 22 deg instead of their targets), and after an interference check the drag call threw an error. Suppressing the limit mate to set a pose also failed: on release the mate pulled the part back.",
+    "cause": "Long series of drags in one script degrade; interference detection in the same script breaks later drags; a limit mate stores its angle and re-imposes it.",
+    "fix": "Drags are used only to prove the limits. Poses are set by writing the limit mate's own value, a hair inside its stops.",
+    "source": "memory/lessons/in-one-sw-run-script-idragoperator-drags-stopped-p.md"
+   },
+   {
+    "what": "After split lines were added to the fin's outer skin, two assembly mates that used a corner point of the fin went into error. Saving the assembly also rewrote the nozzle, fuselage, stabilator, canopy and missile files although none was edited.",
+    "cause": "Split lines can renumber a body's corner points; an assembly save rewrites referenced parts that a rebuild has flagged.",
+    "fix": "The broken mates were made again with the same definition. The untouched originals were kept in a backup folder and the volumes were confirmed unchanged.",
+    "source": "memory/lessons/after-adding-projection-split-lines-closed-outline.md"
+   },
+   {
+    "what": "The leading-edge flap touched the wing (0.009 mm³) at 34 deg droop.",
+    "cause": "Near the hinge axis the flap's material reached past the flat end of the bore in the wing.",
+    "fix": "The bore in the wing was made to reach the furthest point of the flap's end cone, and interference is checked at the extremes before the other side is mated.",
+    "source": "memory/lessons/with-a-cylindrical-hinge-nose-ended-by-planar-disk.md"
+   },
+   {
+    "what": "At full trailing-edge-down (10 deg) each stabilator hit the fin's root by 1.85 mm³, inside the fuselage where it cannot be seen. The stabilator roots were also buried in the fuselage (37.0 mm³ each side) and the nozzle fairings (10.3 mm³).",
+    "cause": "Roots had been modelled running inside the body for a clean junction.",
+    "fix": "Left as an open decision for the owner on 5 December. Fixed on 7 December: the root was cut back over the whole travel with a 0.05 mm running gap, and the clearance to the fin became 2.80 mm at neutral and 1.14 mm at 10 deg.",
+    "source": "output/fa18e_super_hornet/attach/attachment_report.md"
+   },
+   {
+    "what": "The travel limits used for the control surfaces are those of the brief and differ from the flight manual's figure 2-19: aileron 25 up and 25 down against 25 up and 42 down, rudder 30 against 40 deg, trailing-edge flap 0 to 45 down against 8 up to 40 down, leading-edge flap 0 to 34 against 5 up to 34 down, stabilator 24 up and 10 down against 24 up and 20 down.",
+    "cause": "The brief's ranges were followed.",
+    "fix": "Not changed; reported to the owner. Changing a range means editing only the limit mate's two stop values.",
+    "source": "memory/journal/2026-12.jsonl (entry of 2026-12-05T07:02:03)"
+   },
+   {
+    "what": "For the nozzle study, 6 of 10 downloaded videos never showed the nozzle usefully; the page tools returned nothing for a NASA report PDF and for YouTube search pages; and an automatic circle fit on a rear-view frame gave an exit-to-shroud ratio of 0.80 instead of 0.65.",
+    "cause": "Video titles describe the event, not the camera position; the page tools do not read PDFs or script-rendered pages; a free circle fit picks the strongest edges, here the fuselage and stabilator outlines.",
+    "fix": "Videos are screened with small previews and contact sheets first; reports are downloaded and read as PDF text; the dark exit opening is fitted first and the circles are drawn on the frame and looked at. No straight rear view at full power was found, so the closed and fully open sizes come from a test-stand video checked against NASA data and are less certain than the idle size.",
+    "source": "memory/lessons/most-youtube-engine-run-high-power-turn-startup-an.md"
+   },
+   {
+    "what": "A plane at 15 deg about the nozzle axis failed twice in the nozzle part.",
+    "cause": "Bare numbers in the point were read as metres, and SolidWorks refuses a cylindrical face as the turning axis of an angled plane.",
+    "fix": "Points are given with units, and a reference axis is made from the cylindrical face first.",
+    "source": "memory/lessons/sw-plane-reference-plane-angle-15-deg-axis-point-o.md"
+   },
+   {
+    "what": "Setting the nozzle's opening mate left the nozzle where it was, and setting it exactly to its maximum (1.6560112 mm) was refused.",
+    "cause": "The helper chose millimetres or degrees from the mate's name with a case-sensitive test and so sent radians; SolidWorks refuses a limit value exactly on a stop.",
+    "fix": "The helper takes the unit as an argument, and the stops were made 0.001 mm wider than the named states.",
+    "source": "memory/lessons/sw-mates-lib-set-mate-value-on-a-limit-distance-ma.md"
+   },
+   {
+    "what": "A silent save of the assembly saved only the assembly file: all 15 referenced part documents stayed flagged as unsaved.",
+    "cause": "The silent option alone does not save changed referenced documents.",
+    "fix": "The assembly is saved with the 'save referenced' option as well, and every open document's save flag is checked afterwards.",
+    "source": "memory/lessons/assembly-save3-1-silent-saved-only-the-sldasm-all.md"
+   },
+   {
+    "what": "The process that drove Rumh died silently four times on 5 December, during the landing-gear work. The gear build was cut off part-way: an audit script later closed the unsaved scratch part 'left by the cut-off build'.",
+    "cause": "An interrupted command inside Rumh's own session sent Ctrl+C to the shared console and took every process on it down.",
+    "fix": "The driver and its helpers were given their own hidden consoles with the interrupt signals ignored, and are started through a scheduled task. The gear build was resumed from the saved files.",
+    "source": "HANDOFF.md (section 14.3) and output/fa18e_super_hornet/gear_work/a00_audit.py"
+   },
+   {
+    "what": "The first landing-gear design had to be redone the same day. One full-width door per main bay would have hung about 10 mm and reached the ground (the fuselage bottom is only about 10.8 mm up); the main wheel's planing link ended 0.8 mm below the skin with the gear up; and the leg's limit-angle range was on the wrong side of 90 deg.",
+    "cause": "Design choices of the first version; the flight manual's side view and a walk-round video show smaller doors than first drawn.",
+    "fix": "Version 2 (18:40): three doors per main bay (inboard, outboard-aft and a door fixed to the leg), a searched link geometry that stows 0.9 mm inside the skin, and limit angles computed from the geometry. Version 1 and version 2 part files are kept in two backup folders.",
+    "source": "output/fa18e_super_hornet/gear_work/gear_spec.py"
+   },
+   {
+    "what": "With the gear up the first doors did not lie in the fuselage surface: the main outboard doors were up to 0.65 mm off the skin, the leg doors up to 0.41 mm sunk, the main inboard doors 0.24 mm proud and the nose doors 0.13 to 0.17 mm off.",
+    "cause": "The first doors were separate flat-strip parts, not pieces of the lofted skin; the triangle model of the fuselage used by the gear job was also off by up to 0.4 mm on the chines.",
+    "fix": "Every door was rebuilt from the fuselage skin itself, 0.15 mm thick, with 0.015 mm seal gaps and hinge axes on the skin, using a fine export of the clean fuselage. Afterwards seven doors measure within 0.000002 mm of the skin; the measurement file gives 0.15 mm sunk at the worst point for the two main outboard doors, while the next job's brief states every door within 0.000002 mm.",
+    "source": "output/fa18e_super_hornet/gear/flush_doors/measure_before_gear_up_deviation.json and measure_after_gear_up_deviation.json"
+   },
+   {
+    "what": "While the skin lips round the wheel wells were being added, a stray piece of upper-fuselage skin was imported together with the left main lip.",
+    "cause": "Not recorded.",
+    "fix": "The stray piece was removed and the left lip joined to the fuselage again by two small scripts.",
+    "source": "output/fa18e_super_hornet/gear/flush_doors/scripts/f14_drop_far_lip.py"
+   },
+   {
+    "what": "Closed doors drifted off their closed position while their mate still read the closed value.",
+    "cause": "A limit mate only bounds a part between its stops; when the gear sub-assemblies re-solve, a door can settle anywhere in between.",
+    "fix": "A re-seat script writes each drifted door's mate one degree off and back so SolidWorks drives it home; in the motion studies every door gets a motor that holds it.",
+    "source": "output/fa18e_super_hornet/gear/flush_doors/scripts/g05_reseat_door.py"
+   },
+   {
+    "what": "With the gear down or in transit the main leg doors overlap the fuselage by up to 0.33 mm³, and the main outboard door by 0.0002 mm³.",
+    "cause": "The leg door swings with the leg through structure left beside the well.",
+    "fix": "Still open: it is listed as the 'leg-door relief' decision for the owner. A backup taken 'before leg-door notch' exists, and the overlap was still 0.32 and 0.17 mm³ on 7 December.",
+    "source": "output/fa18e_super_hornet/functional_check/functional_check.md"
+   },
+   {
+    "what": "SolidWorks crashed at 22:20:28 on 5 December with a heap error, during a scan of the left leg door through the retraction. There was no auto-recover file.",
+    "cause": "Not recorded beyond 'a heap error'.",
+    "fix": "Anything unsaved at that moment was lost. The assembly was reopened from disk (last saved between 20:12 and 22:09) and was in a good state: neutral surfaces, gear up, 0 of 203 mates with errors.",
+    "source": "output/fa18e_super_hornet/functional_check/source_previous_job_reports.txt"
+   },
+   {
+    "what": "Assigning a custom material by the full path of its library file silently assigned nothing: the part showed an empty material and a density of 1000 kg/m³.",
+    "cause": "SolidWorks looks materials up only in the folders registered as material databases.",
+    "fix": "The library folder was registered first, and every material is read back and checked against its density.",
+    "source": "memory/lessons/setmaterialpropertyname2-with-the-full-path-of-a-c.md"
+   },
+   {
+    "what": "The assembly's mass of 80.35 g counted 1,152.6 mm³ twice (2.6 % of the volume, 1.83 g).",
+    "cause": "The wing, fin and stabilator roots ran inside the fuselage and nozzle fairings, and assembly mass properties add every component's full volume.",
+    "fix": "The double-counted volume was measured and a corrected mass of 78.52 g reported. On 7 December the roots were trimmed back to the skin.",
+    "source": "memory/lessons/the-f-a-18e-assembly-s-solidworks-mass-80-35-g-cou.md"
+   },
+   {
+    "what": "The model's centre of gravity sits at 38.9 % of the mean chord, about 7 % behind the real aircraft's aft limit of 31.8 %.",
+    "cause": "The model is solid, and the two solid Inconel nozzles are 14.7 % of its mass at the very tail. With every part at one density the centre of gravity would be at 21.1 %.",
+    "fix": "Not changed; explained in the materials report as a property of a solid model, which cannot give the real aircraft's mass or balance.",
+    "source": "output/fa18e_super_hornet/materials/materials_report.md"
+   },
+   {
+    "what": "The motion studies do not drive the landing gear.",
+    "cause": "The motors did not move parts inside the gear sub-assemblies.",
+    "fix": "The three studies drive the surfaces, stabilators and nozzles with 14 motors each. How the gear is shown in the final video is not recorded in the files read.",
+    "source": "memory/journal/2026-12.jsonl (entry of 2026-12-06T16:18:09)"
+   },
+   {
+    "what": "The showcase job asked for a renderer (PhotoView 360 or Visualize), but the photos and video were made in SolidWorks' normal graphics view. This was only found at the end.",
+    "cause": "The renderer was not checked at the start, and Visualize is a separate program that cannot be driven unattended through the SolidWorks API.",
+    "fix": "The viewport pictures were kept and the rendered version left as a decision for the owner.",
+    "source": "memory/lessons/a-showcase-job-asked-for-photoview-360-or-visualiz.md"
+   },
+   {
+    "what": "The export scripts for the simulation solids kept being cut off by a SolidWorks dialog that dismisses itself after 5 s, or failed after the work was done. Once a lookup handed back the assembly instead of the part, and the STL save wrote 115 per-component files. Scripts run from the shell could not reach SolidWorks at all ('Operation unavailable').",
+    "cause": "Opening or closing a part made only of imported bodies raises a question; the tool checks the current document after the script, which the script had closed; the lookup is unreliable for a document that was just closed.",
+    "fix": "The main assembly is kept current, generated parts are closed in one last step, the script's own log is read when the after-check fails, the path is checked before any save, and SolidWorks scripts are run only through the script tool.",
+    "source": "memory/lessons/a-solidworks-script-that-opened-exported-and-close.md"
+   },
+   {
+    "what": "The one-solid export for the landing pose is not one closed shell: 6 bodies, 5 small enclosed voids and 2 edges shared by more than two faces. The neutral STL has 6 triangles (about 0.8 mm² in all) that cross each other. The multi-body STEP file is 170 MB.",
+    "cause": "The real model has 0.02 mm hinge and seal gaps at the nose gear and doors; the STEP is large because the lofted fuselage and flush doors have many faces.",
+    "fix": "Left as they are and documented: bridging the gaps changes the model and is a decision for the owner; the crossing triangles are harmless at the mesh sizes used; the Parasolid file holds the same geometry in 26 MB.",
+    "source": "output/fa18e_super_hornet/simulation/README.md"
+   },
+   {
+    "what": "The coarse CFD test is only a first look: the mesh check flagged skewed cells (largest 5.2) and the wall distance value y+ ranged from 6 to 204.",
+    "cause": "A coarse mesh of 107,328 cells without proper wall layers.",
+    "fix": "Not improved for this model; the README lists what a proper run needs (finer mesh with layers, a mesh study, an angle sweep).",
+    "source": "output/fa18e_super_hornet/simulation/README.md"
+   },
+   {
+    "what": "On 7 December a check found that several parts floated on mates without real contact: wing roots buried in the fuselage (458.2 and 458.3 mm³), fin roots buried (70.7 mm³ each), the nose-gear mount 0.66 mm under the well roof, seven hinged doors touching nothing, and the main leg doors 0.24 mm off their legs.",
+    "cause": "Parts had been positioned by mates only; the owner had pointed out the same fault on the F-16 and asked for the Super Hornet to be checked too.",
+    "fix": "Roots trimmed to the skin, stabilators put on 0.40 mm spindles in bores, the mount's four fittings extended, two hinge knuckles per door seated in grooves, and a link from each leg door to its leg. All measured gaps are now 0.000 mm or the intended 0.05 mm, and the functional check passed again.",
+    "source": "output/fa18e_super_hornet/attach/attachment_report.md"
+   },
+   {
+    "what": "During the attachment work a first plane mate for the right stabilator, on a plane on the right-hand side, moved it 19 mm.",
+    "cause": "The right stabilator is a mirrored configuration whose reference planes stay on the left-hand side.",
+    "fix": "The mate was deleted at once and the same fuselage plane used as for the left side.",
+    "source": "output/fa18e_super_hornet/attach/attachment_report.md"
+   },
+   {
+    "what": "During the attachment work scripts were repeatedly cut off by a Yes/No box that dismisses itself and their results were lost; a resumed root trim also failed when two almost identical bodies were subtracted.",
+    "cause": "Activating a document whose referenced models had changed asks 'rebuild?'; a combine-subtract refuses two nearly coincident tool bodies.",
+    "fix": "Documents are activated with the 'rebuild without asking' option, one fuselage copy is subtracted and the other deleted, and all documents are saved straight after each major change.",
+    "source": "memory/lessons/sw-run-script-runs-were-repeatedly-cut-off-by-an-a.md"
+   },
+   {
+    "what": "Still open after the attachment stage: the free edges of the left and right main inboard doors overlap 0.013 mm³ at the centreline when open with the gear down; light shows through the 0.05 to 0.13 mm gap along the stabilator root when looking straight along it; the door knuckles stand half proud of the skin as small beads; and activating the assembly sometimes shows a 'rebuild?' box that closes itself after 5 s.",
+    "cause": "The door overlap was only found now because earlier checks compared parts inside one gear only; the others follow from the chosen fixes.",
+    "fix": "Not fixed; listed as open points, some needing the owner's decision.",
+    "source": "output/fa18e_super_hornet/attach/attachment_report.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/fa18e/01_front_three_quarter.jpg",
+    "caption": "The finished model in the Navy grey paint scheme, seen from the front and above: canopy, leading-edge extensions, panel lines and wingtip Sidewinders.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18e/02_rear_nozzles.jpg",
+    "caption": "Rear three-quarter view showing the two nozzles with their petals, the canted fins and the stabilators.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18e/03_on_gear.jpg",
+    "caption": "The model standing on its landing gear in the landing configuration, seen from a low angle.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18e/04_wings_check.jpg",
+    "caption": "Wing check: the model's outline (red) over the Navy flight manual's plan and front views and over a second top view, with the differences at each station. The second top view sits about 1.7 mm further aft.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18e/05_nozzle_states.jpg",
+    "caption": "The four nozzle states set by one ring per side: closed, cruise, ground idle and fully open, each with its ring travel, petal tilt and exit size.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18e/06_gear_sequence.jpg",
+    "caption": "The landing gear sequence on the whole model: down, half-way and up, in side and low front views.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18e/07_doors_before_not_flush.jpg",
+    "caption": "The first main-gear doors with the gear up, seen from behind and below: flat strips that stand out from the curved underside.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/fa18e/08_doors_after_flush.jpg",
+    "caption": "The same view after the doors were rebuilt from the fuselage skin itself: only the door outlines show.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18e/09_tail_after_attach.jpg",
+    "caption": "The tail from above after the attachment stage: the stabilator root follows the body side with a 0.05 mm running gap.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/fa18e/10_landing_config.jpg",
+    "caption": "Landing configuration from above and behind: flaps and ailerons down, gear down, nozzles at idle.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/fa18e_super_hornet/build_times.md",
+   "output/fa18e_super_hornet/HOW_TO_MOVE.txt",
+   "output/fa18e_super_hornet/showcase/fa18e_facts.txt",
+   "output/fa18e_super_hornet/functional_check/functional_check.md",
+   "output/fa18e_super_hornet/attach/attachment_report.md",
+   "output/fa18e_super_hornet/materials/materials_report.md",
+   "output/fa18e_super_hornet/motion/study_plan.md",
+   "output/fa18e_super_hornet/simulation/README.md",
+   "output/fa18e_super_hornet/mates/mates_plain_words.txt",
+   "output/fa18e_super_hornet/wings_check.json",
+   "output/fa18e_super_hornet/gear_work/gear_spec.py",
+   "output/fa18e_super_hornet/gear/flush_doors/",
+   "output/cad/fa18e_super_hornet.SLDASM",
+   "benchmarks/tasks/model_fa18e_super_hornet.toml",
+   "HANDOFF.md",
+   "memory/journal/2026-12.jsonl",
+   "memory/lessons/"
+  ]
+ },
+ {
+  "id": "bench_parts",
+  "title": "Benchmark parts and volume checks",
+  "kind": "practice",
+  "status": "finished",
+  "dates": "2026-11-12 to 2026-12-04",
+  "summary": "Before any aircraft, Rumh's modelling was tested on small parts whose volume can be worked out by hand: a plate, a tube and a bracket, then six harder SolidWorks parts (flange, stepped shaft with keyway, enclosure with lid, spur gear, impeller, bottle) and a practice tyre. Each part's volume from the CAD program is compared with the hand calculation written in its task file. The same parts were later built in FreeCAD through the same build code. The six parts pass, but the timed benchmark run of 4 December was disturbed when SolidWorks stopped accepting new documents.",
+  "facts": [
+   [
+    "Backends",
+    "SolidWorks 2024 (visible, native files) and FreeCAD (headless; version 1.1.4 for the later parity run)"
+   ],
+   [
+    "Fixed-shape tools",
+    "Bracket 14,250.0 mm³, plate with holes 29,434.5 mm³, tube 27,488.9 mm³: all equal to the expected values"
+   ],
+   [
+    "Six SolidWorks parts against hand volumes",
+    "Flange 143,727.864 mm³ (0.0000 %); stepped shaft 85,171.310 mm³ (0.0000 %); enclosure with lid 55,867.168 mm³ (0.0000 %); spur gear 11,473.659 against 11,475.659 mm³ (-0.017 %); impeller 28,376.202 against 28,376.201 mm³ (0.0000 %); bottle 85,182.366 mm³ (0.0000 %)"
+   ],
+   [
+    "Why the gear is 0.017 % low",
+    "Its outline is drawn as 760 straight chords of the true involute: the polygon area is 1,225.906 mm² against 1,226.106 mm² by integration"
+   ],
+   [
+    "FreeCAD, same parts",
+    "Ten benchmark parts and a hinged-bracket assembly (78,593.627 mm³) within 0.02 % of the hand volumes; all but the gear exact"
+   ],
+   [
+    "Practice tyre",
+    "100 mm tyre with three tread grooves: hand calculation 135,037.311 mm³ (boss 141,687.401 minus grooves 6,650.090), SolidWorks the same to the cubic millimetre"
+   ],
+   [
+    "Timed run through Rumh, 4 December",
+    "6 of 6 in 674 s with 7 tool errors (learning off); 6 of 6 in 554 s with 9 tool errors (learning on). See the failures below for what the second run really built"
+   ],
+   [
+    "Enclosure assembly",
+    "Box 100 x 60 x 40 mm with 5 mm corner fillets and 2 mm walls, lid with a lip; assembly box 100 x 43 x 60 mm shows the lid seated"
+   ],
+   [
+    "Benchmark set",
+    "32 tasks counted on 8 December: 13 CAD parts, 6 calculations, 3 mechanisms, 4 memory tasks, 5 aircraft models, 1 simulation"
+   ],
+   [
+    "Earlier script-built parts",
+    "Check plate, tube and bracket (12 November); a pipe with a teardrop fairing (pipe 50 mm diameter, 450 mm long, 3 mm wall, fairing chord twice the diameter; 15 November); a pipe with a splitter plate (17 November); a 25 mm pipe with three helical strakes (24 November); flanged and elbow pipelines, NPS 2 class 150 (24 and 25 November)"
+   ],
+   [
+    "File formats",
+    "SLDPRT and SLDASM, STEP, STL; FCStd for the FreeCAD builds"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-11-12",
+    "what": "First SolidWorks check: a plate, a tube and a bracket built and compared with hand formulas (the sw_check files)."
+   },
+   {
+    "when": "2026-11-12 to 2026-11-25",
+    "what": "Parts built by one-off scripts for the owner's pipe-flow work: pipelines, a strake pipe, a splitter-plate pipe and the pipe with a teardrop fairing."
+   },
+   {
+    "when": "2026-12-04, 11:52 to 12:03",
+    "what": "Baseline benchmark runs with learning off and on: the nine standard tasks pass either way (64 s with learning off); the four memory tasks pass only with learning on."
+   },
+   {
+    "when": "2026-12-04, 12:20",
+    "what": "Practice tyre built with a revolved boss and a revolved cut after studying a tutorial video; both features worked first time."
+   },
+   {
+    "when": "2026-12-04, 12:25 to 12:36",
+    "what": "First timed run of the six SolidWorks parts. Bottle, enclosure, flange, impeller and shaft were built in SolidWorks; at 12:35 SolidWorks began refusing new sketches and documents, and the gear was finished in FreeCAD."
+   },
+   {
+    "when": "2026-12-04, 12:37 to 12:46",
+    "what": "Second timed run (learning on). Every attempt to start a SolidWorks part failed, so the parts were built by FreeCAD scripts or answered from the hand calculation."
+   },
+   {
+    "when": "2026-12-04, 13:12",
+    "what": "The SolidWorks tools were committed as 'checked on real SolidWorks 2024, fixes, tidy documents'; the session now closes its own saved documents."
+   },
+   {
+    "when": "Later (date not recorded in these files)",
+    "what": "The same ten parts and a hinged bracket were built in FreeCAD 1.1.4 through the same build code and compared side by side."
+   }
+  ],
+  "failures": [
+   {
+    "what": "In the enclosure assembly a coincident mate between the lid's underside and the box rim was refused, two more mate attempts found no face at the given point (the nearest was 3 mm away), and a 43 mm distance mate put the lid below the box. The delete tool could not find the mate to remove it.",
+    "cause": "The rim and the lid underside lie in the same plane and overlap, so a point picks the same face for both; a distance mate has two solutions and the wrong one was chosen; mates are sub-features of a mate group, which the delete tool did not search.",
+    "fix": "A short script walked the mate group and flipped the distance mate. The lid then sat on the box and the assembly box read 100 x 43 x 60 mm.",
+    "source": "output/cad/enclosure_fix_mate.py and logs/tool_calls.log (2026-12-04, 12:28 to 12:29)"
+   },
+   {
+    "what": "At 12:35 on 4 December SolidWorks answered 'Internal application error' to sketches and refused to create a new part. Closing documents failed as well. Between 12:35 and 12:44 the 'new part' call failed nine times.",
+    "cause": "The session had 46 documents open from earlier runs and had reached the Windows limit for graphics handles (9,990 of 10,000).",
+    "fix": "A restart needed approval, which the benchmark declines, so SolidWorks was left running and the parts were built another way. Afterwards the tools were changed to close their own saved documents and keep at most four open; a restart tool was added later.",
+    "source": "logs/tool_calls.log (lesson saved 2026-12-04T12:36:26) and README.md (section 'Modelling anything in SolidWorks')"
+   },
+   {
+    "what": "The second timed run, recorded as 'six SolidWorks parts, learning on, 554 s', did not build any part in SolidWorks. The bottle, enclosure, flange, shaft and gear were built by FreeCAD scripts; the impeller was not built at all (the reply ends 'close SolidWorks or allow a restart, then ask again'), yet its answer of 28,376 mm³ counted as a pass.",
+    "cause": "SolidWorks was refusing new documents during the whole run, and the benchmark scores the answer value, not which program produced it.",
+    "fix": "None recorded. The README notes only that the time difference between the two runs 'is from one run each way and may be partly chance'.",
+    "source": "memory/benchmark/history.jsonl (runs of 2026-12-04T12:36:42 and 12:46:09)"
+   },
+   {
+    "what": "In that second run the FreeCAD script for the shaft wrote STEP and STL files that replaced the ones of the same name saved from SolidWorks at 12:33.",
+    "cause": "The fallback script wrote to the same file names; the never-overwrite rule belongs to the save tool, not to scripts.",
+    "fix": "None recorded. The native SolidWorks file was not touched and the geometry was judged the same from its pictures.",
+    "source": "memory/benchmark/history.jsonl (run of 2026-12-04T12:46:09, task cad_shaft_keyway)"
+   },
+   {
+    "what": "A fillet was put on the wrong edge: the one in front of the edge that was meant.",
+    "cause": "The macro-recorder way of picking by screen coordinates selects through the current view.",
+    "fix": "Faces and edges are now found by geometry: every face or edge is asked for its closest point to the given point. Screen picking is only a fallback.",
+    "source": "README.md (section 'Modelling anything in SolidWorks')"
+   },
+   {
+    "what": "Several SolidWorks behaviours gave wrong results until they were known: an extruded cut from a plane goes against the plane's normal by default; a component is inserted by the centre of its box, not its origin; an assembly's STL comes out as one file per component; and mirroring a feature that made a separate body is refused.",
+    "cause": "Defaults of the SolidWorks API.",
+    "fix": "The insert tool shifts the component, the save tool switches on 'all components into one file' for the export and back afterwards, and the notes are kept in the code comments.",
+    "source": "README.md (section 'Modelling anything in SolidWorks')"
+   },
+   {
+    "what": "A memory task for the worker failed even with learning on: the reply was 'pending' and no value came back.",
+    "cause": "The worker had been started in the background, so the answer arrived before its result.",
+    "fix": "Worker calls are forced to run in the foreground. The task passed in the next run (22.3 s).",
+    "source": "memory/benchmark/history.jsonl (runs of 2026-12-04T12:02:00 and 12:03:45) and CLAUDE.md"
+   },
+   {
+    "what": "The first two versions of the memory tasks could not show the effect of learning cleanly: one of them passed with learning switched off.",
+    "cause": "The task text named the unit it was testing.",
+    "fix": "The tasks were rewritten so the unit is no longer named; with learning off the score then fell to 0 of 4.",
+    "source": "memory/benchmark/history.jsonl (run notes of 2026-12-04, 11:55 to 12:02)"
+   },
+   {
+    "what": "In FreeCAD the program's own volume figure was too low for solids with long spline faces: a wing extruded from a 121-point spline measured 12.8 % small and a lofted wing 19 % small.",
+    "cause": "The volume routine of FreeCAD's geometry kernel is inaccurate on long spline faces.",
+    "fix": "Such bodies are cut into slabs and measured slab by slab, which agrees with the hand value within 0.0001 %.",
+    "source": "README.md (section 'Modelling in FreeCAD')"
+   },
+   {
+    "what": "FreeCAD's own window could not be used for pictures: started without a screen it hung.",
+    "cause": "FreeCAD's graphical interface does not run headless here.",
+    "fix": "The picture tool draws the views itself from the triangles.",
+    "source": "README.md (section 'Modelling in FreeCAD')"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/bench_parts/01_tyre.jpg",
+    "caption": "The practice tyre: a revolved body with a rounded crown and three tread grooves cut by a revolved cut.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/bench_parts/02_bottle.jpg",
+    "caption": "Benchmark bottle: revolved body, revolved cut for the inside, fillet on a circular edge.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/bench_parts/03_enclosure_lid_below.jpg",
+    "caption": "The enclosure assembly after the first distance mate: the lid sits below the box instead of on it.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/bench_parts/04_enclosure_fixed.jpg",
+    "caption": "The same assembly after the mate was flipped: the lid seated on the box.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/bench_parts/05_flange.jpg",
+    "caption": "Benchmark flange with six holes on a bolt circle (extrude, cut, circular pattern).",
+    "failed": false
+   },
+   {
+    "src": "docs/img/bench_parts/06_impeller.jpg",
+    "caption": "Benchmark impeller: a disc, a conical hub and six blades patterned round the axis.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/bench_parts/07_shaft_keyway.jpg",
+    "caption": "Benchmark stepped shaft with a keyway cut from an offset plane.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/bench_parts/08_spur_gear_freecad.jpg",
+    "caption": "The spur gear (module 2, 20 teeth) as built in FreeCAD when SolidWorks refused new documents, with a close-up of the involute teeth against the tip, pitch, base and root circles.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/bench_parts/09_enclosure_freecad.jpg",
+    "caption": "The enclosure built by a FreeCAD script in the second run: exploded view and a section showing the lid seated on the rim.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "README.md",
+   "benchmarks/tasks/",
+   "memory/benchmark/history.jsonl",
+   "logs/tool_calls.log",
+   "output/cad/tyre_practice_handcalc.py",
+   "output/cad/enclosure_fix_mate.py",
+   "output/cad/enclosure_freecad/report.json",
+   "output/cad/spur_gear_m2_z20_calc.py",
+   "output/make_viv_fairing.py",
+   "output/viv_pipe_fairing.SLDPRT",
+   "HANDOFF.md"
+  ]
+ },
+ {
+  "id": "practice",
+  "title": "Assembly, mates, nozzle and motion practice",
+  "kind": "practice",
+  "status": "finished",
+  "dates": "2026-12-04 to 2026-12-06",
+  "summary": "Each time the Super Hornet needed a SolidWorks technique Rumh did not yet have, he first studied it and then tried it on a few small blocks before touching the jet: putting parts together in an assembly, mates and hinges with travel limits, a ring that opens a set of nozzle petals, and motors in a motion study. The practice scripts and the small test assemblies are kept, and what went wrong in practice was written down as lessons that the later jobs were given. A folder for gear practice exists but is empty.",
+  "facts": [
+   [
+    "Backend",
+    "SolidWorks 2024, driven through its API by small scripts"
+   ],
+   [
+    "Assembly practice (4 December)",
+    "Three parts: a 100 x 20 x 20 mm body, a 30 x 4 x 50 mm wing and a 10 mm cube. Total volume 47,000 mm³, equal to the hand calculation; no interference at 120 mm, 500.0 mm³ at 95 mm as calculated by hand (5 x 10 x 10)"
+   ],
+   [
+    "Mates practice (4 December)",
+    "A plate with blocks and pins, and a base with a hinged flap. A block held by three mates sat at (-20, 10, 20) mm as calculated; a plain hinge with a separate limit-angle mate stopped at exactly 30 deg each way"
+   ],
+   [
+    "Mates study",
+    "1,105 s, 384 tool calls, 8 errors. Sources: two tutorials, a course chapter and the installed SolidWorks type library, dumped to text"
+   ],
+   [
+    "Nozzle practice (5 December)",
+    "A hub with two petals and one seal, first coupled with gear mates, then by a sliding ring. With the ring, all three pieces tilt together: 14.79 deg at cruise, 12.83 deg at idle, 6.91 deg open, 18.23 deg closed, and drags stop at the limits"
+   ],
+   [
+    "Motion practice (5 to 6 December)",
+    "A motor drove a practice flap 0 to 30 to 0 deg exactly: measured 0, 15.000, 30.000, 30.000, 15.000 and 0 deg at 0, 1, 2 to 3, 4 and 5 s. A motor asked for -20 deg stopped at the limit mate's -10 deg stop"
+   ],
+   [
+    "Motion export",
+    "MP4 of the practice flap, 1280 x 720, 25 frames per second, 5.04 s. The Motion Analysis solver also ran the practice study, in 1.7 s"
+   ],
+   [
+    "Scratch tests on the way",
+    "A panel-line test part for split lines, and scratch wing and flap parts for the hinge-ready control surfaces (4 and 5 December)"
+   ],
+   [
+    "Reused later",
+    "The mates library written during practice (sw_mates_lib.py) is loaded by the Super Hornet's gear and door scripts"
+   ],
+   [
+    "Gear practice",
+    "The folder output/learning/gear_practice was created on 5 December at 10:22 and holds no files"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-04, 15:53 to 15:59",
+    "what": "Assembly practice on three small parts: first part fixed at the origin, plane-to-plane mates, a distance mate, interference detection and a check of the exported STL and STEP."
+   },
+   {
+    "when": "2026-12-04, 20:56 to 21:14",
+    "what": "Mates practice in five steps: block on plate, pin in hole, hinge variants with limits, advanced mates (width, symmetric, limit distance, lock, slot), and the remaining standard mates."
+   },
+   {
+    "when": "2026-12-04, 23:21",
+    "what": "Panel-line test part made before the fuselage's panel lines."
+   },
+   {
+    "when": "2026-12-05, 05:11",
+    "what": "Scratch wing and trailing-edge flap parts for the control-surface hinge recipe."
+   },
+   {
+    "when": "2026-12-05, 07:41 to 07:50",
+    "what": "Nozzle practice: petals and a seal hinged on a practice hub, coupled first by gear mates and then by a ring with rollers. The usage limit ended the session at 07:50 just after the ring test worked; the two practice assemblies were saved at 10:03."
+   },
+   {
+    "when": "2026-12-05, 23:28 to 2026-12-06, 10:54",
+    "what": "Motion practice on a base and a flap: after many failed variants a motor finally drove the flap, the study was calculated, checked and exported as video, and the plan for the jet's motion studies was written."
+   }
+  ],
+  "failures": [
+   {
+    "what": "A 120 mm distance mate between two parallel planes put the cube at -120 mm instead of +120 mm, with no error.",
+    "cause": "A distance mate between planes has two solutions; SolidWorks picks one from the starting position and a flip flag, not from the sign that is meant.",
+    "fix": "The mate was deleted and made again flipped. The component's position is read after every distance mate; better still, every part is modelled in one common coordinate system and only coincident plane mates are used.",
+    "source": "memory/lessons/a-solidworks-distance-mate-between-a-component-s-r.md"
+   },
+   {
+    "what": "In scripts, calls such as 'get the component's document' failed with 'Member not found'.",
+    "cause": "Through Python's late binding, SolidWorks getters without arguments appear as properties, so adding brackets calls the returned object instead.",
+    "fix": "A small helper calls a member only if it is a method. It is used in every later script.",
+    "source": "memory/lessons/in-a-solidworks-api-script-comp-getmodeldoc2-on-an.md"
+   },
+   {
+    "what": "A hinge mate made through the API with an angle limit always came out with a start of 30 deg and a range of 0 to 60 deg, whatever values were given, by three different API routes.",
+    "cause": "On SolidWorks 2024 the hinge mate's own limit values are not taken from the API data; reading the definition back hides the problem.",
+    "fix": "The hinge is made without a limit and a separate limit-angle mate is added on a pair of faces that are about 90 deg apart at neutral. This is the recipe all the jet's control surfaces use.",
+    "source": "memory/lessons/a-solidworks-hinge-mate-made-by-api-with-an-angle.md"
+   },
+   {
+    "what": "Several API calls for points, transforms and dragging failed with 'Member not found' or ''bool' object is not callable'.",
+    "cause": "Python has no type information for these objects and first tries the name as a property.",
+    "fix": "These methods are called by their dispatch number through a helper in the mates library.",
+    "source": "memory/lessons/in-sw-run-script-mathutility-createpoint-createtra.md"
+   },
+   {
+    "what": "The simulated mouse drag did not move a component in a one-step drag, every multi-step drag moved one step less than asked, and a limited component reported every step as successful even when it did not move.",
+    "cause": "The first drag call only starts the drag, and its return value does not mean 'it moved'.",
+    "fix": "Every drag is primed with a zero move first, and movement is judged from the component's position.",
+    "source": "memory/lessons/the-solidworks-drag-operator-idragoperator-begindr.md"
+   },
+   {
+    "what": "A mate script failed with 'no face of the flap through [27, 5, -4] mm'.",
+    "cause": "The point for the second mate had been worked out in assembly coordinates before the first mate moved the flap.",
+    "fix": "Mate faces are given as points in the component's own coordinates and converted only when selecting.",
+    "source": "memory/lessons/a-mate-script-failed-with-no-face-of-mates-practic.md"
+   },
+   {
+    "what": "A tangent mate put a pin's shaft inside the plate (axis 5 mm below the top face) with no error; a concentric mate with 'lock rotation' still let the pin turn; and parts held by limit mates were reported as fully defined although they can move.",
+    "cause": "Tangent has two solutions chosen by the alignment; lock rotation stores no angle; SolidWorks counts limit mates as constraining.",
+    "fix": "The other alignment is used for a cylinder resting on a face and the axis height checked; an orientation is held with a parallel or angle mate; whether a part can move is tested by dragging, not from the status.",
+    "source": "memory/lessons/a-cylinder-to-plane-tangent-mate-addmate5-align-al.md"
+   },
+   {
+    "what": "At the end of the mates practice four selection types were still unchecked, besides the hinge's own angle limit.",
+    "cause": "Not recorded which four.",
+    "fix": "Reported as open in the job's summary; the re-mating of the jet went ahead with the checked mate types.",
+    "source": "memory/journal/2026-12.jsonl (entry of 2026-12-04T21:14:18)"
+   },
+   {
+    "what": "SolidWorks' own help pages returned only a welcome page to every fetching tool, and one online course copy refused automated fetching.",
+    "cause": "The help site builds its pages with scripts in the browser, so plain fetchers get no article text.",
+    "fix": "Reseller tutorials, course pages and videos were used, and for exact API signatures the type library installed with SolidWorks.",
+    "source": "memory/lessons/help-solidworks-com-pages-returned-only-the-welcom.md"
+   },
+   {
+    "what": "In the nozzle practice, dragging a petal itself did not move the ring or the other pieces: four drag steps were all refused and the tilts stayed at 17.97 deg.",
+    "cause": "Not recorded.",
+    "fix": "The ring is the part that is driven; the owner's instructions for the finished jet say to drag the ring, not a petal. The first coupling by gear mates was replaced by the ring with tangent rollers; why is not recorded.",
+    "source": "output/learning/nozzle_practice/p_ring_log.json"
+   },
+   {
+    "what": "The usage limit cut the nozzle practice off at 07:50 on 5 December, and the two practice assemblies had never been saved.",
+    "cause": "A 5-hour subscription limit.",
+    "fix": "The resumed job found the ring part and the test log complete and saved both practice assemblies.",
+    "source": "memory/journal/2026-12.jsonl (entries of 2026-12-05T07:50:03 and 2026-12-05T10:05:22)"
+   },
+   {
+    "what": "Rotary motors made through the API showed greyed out in SolidWorks and moved nothing, through a dozen variants, in both the Animation and Basic Motion study types.",
+    "cause": "Only the motor's direction had been set. The motor also needs a location (the moving part's hinge axis), which is a separate, required box. The API also takes radians and metres, and one interpolation setting means 'invalid'.",
+    "fix": "The location and direction are both set and data are given in radians and metres. The saved advice is to open the feature's dialog once and look for the empty box instead of trying variants blind. Basic Motion still did not move the flap and is not used.",
+    "source": "memory/lessons/rotary-motors-made-with-the-solidworks-api-imotion.md"
+   },
+   {
+    "what": "Positions read along a calculated motion study looked like garbage: values from other times, identical across different studies.",
+    "cause": "Setting the study's time is asynchronous, so a position read straight after it is the previous frame.",
+    "fix": "After setting the time the script waits and reads until two readings 0.2 s apart agree (about 0.4 s).",
+    "source": "memory/lessons/readings-of-component-positions-along-a-calculated.md"
+   },
+   {
+    "what": "Editing a mate's value inside a study did not create a key on the timeline; it changed the model itself and raised an 'Update Initial Animation State' dialog.",
+    "cause": "The API cannot add key points; a mate edit through the API is a model edit.",
+    "fix": "All motion is driven by motors with data-point profiles, and the model's pose is never changed after a study is built.",
+    "source": "output/fa18e_super_hornet/motion/study_plan.md"
+   },
+   {
+    "what": "With sparse data points the motor overshot: 35.37 deg for a 35 deg plateau.",
+    "cause": "The interpolation between few points swings past the plateau.",
+    "fix": "Profiles are given every 0.1 s with eased ramps; these reproduced 0 to 30.000 to 0 deg exactly.",
+    "source": "output/fa18e_super_hornet/motion/study_plan.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/practice/01_asm_practice.jpg",
+    "caption": "The first assembly practice: a body, a wing plate and a small cube placed with mates.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/practice/02_mates_block_plate.jpg",
+    "caption": "Mates practice on a plate: several blocks and a pin, each held by a different kind of mate.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/practice/03_mates_hinge.jpg",
+    "caption": "The hinge practice: a flap turning on a pin between two lugs of a base plate.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/practice/04_nozzle_practice_hub.jpg",
+    "caption": "The practice hub for the nozzle: a ring with slots round its rim where the petals and seals hinge.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/practice/05_panel_line_test.jpg",
+    "caption": "The panel-line test part: closed outlines projected onto a curved body as split lines.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/practice/06_motion_flap_start.jpg",
+    "caption": "Motion practice, first frame: the practice flap in line with its base.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/practice/07_motion_flap_deflected.jpg",
+    "caption": "Motion practice, a later frame: the flap deflected on its hinge during the 0 to 30 to 0 deg run.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/learning/assembly_practice/",
+   "output/learning/mates_practice/sw_mates_lib.py",
+   "output/learning/mates_practice/",
+   "output/learning/nozzle_practice/p_ring_log.json",
+   "output/learning/nozzle_practice/",
+   "output/cad/asm_practice.SLDASM",
+   "output/cad/mates_practice_asm_hinge.SLDASM",
+   "output/cad/mo_practice_asm.SLDASM",
+   "output/fa18e_super_hornet/motion/study_plan.md",
+   "memory/journal/2026-12.jsonl",
+   "memory/lessons/",
+   "README.md"
+  ]
+ },
+ {
+  "id": "surfacing",
+  "title": "Surfacing practice: wing, fuselage, canopy data and reference drawings",
+  "kind": "practice",
+  "status": "finished",
+  "dates": "2026-12-04 to 2026-12-08",
+  "summary": "Before the first aircraft, Rumh studied how aircraft shapes are modelled with surfaces in SolidWorks and then practised on two parts of his own: a straight wing panel with a NACA 0012 section and a small fuselage lofted through four elliptic sections with guide curves. Both were checked against volumes worked out by hand first. The surface tools were also checked on four standard practice parts. Three small folders hold data from the same line of work: the airfoil points, canopy designs for two later jets, and calibrated crops of reference drawings.",
+  "facts": [
+   [
+    "Backend",
+    "SolidWorks 2024 (surface loft, planar caps, knit into a solid, thicken)"
+   ],
+   [
+    "Practice wing panel",
+    "NACA 0012, chord 100 mm, span 300 mm: hand 246,630 mm³, SolidWorks 246,623 mm³ (-0.003 %)"
+   ],
+   [
+    "Wing section",
+    "One spline of 79 points from the trailing edge round the leading edge and back, with the standard blunt trailing edge 0.252 mm thick closed by a short straight line"
+   ],
+   [
+    "Practice fuselage",
+    "250 mm long, four elliptic sections at 0, 70, 170 and 250 mm (half-widths 8, 30, 24, 6 mm; half-heights 8, 35, 28, 8 mm), four guide curves: hand 525,504 mm³ (given as plus or minus 3 %), SolidWorks 523,353 mm³ (-0.41 %)"
+   ],
+   [
+    "Time for the two practice parts",
+    "292 s, 114 tool calls, 1 error"
+   ],
+   [
+    "Standard practice parts, SolidWorks against hand",
+    "Straight wing 1,974,564.356 against 1,973,040.000 mm³ (+0.077 %); tapered wing 2,589,867.584 against 2,589,615.000 (+0.010 %); fuselage through four ellipses 7,290,993.854 against 7,291,008.230 (-0.0002 %); canopy skin 371,336.252 (0.0000 %)"
+   ],
+   [
+    "The same four parts in FreeCAD",
+    "Within +0.00003 % or exact"
+   ],
+   [
+    "Airfoil file",
+    "airfoils/naca0012_c100mm_openTE.json: the section's points for a 100 mm chord with an open trailing edge"
+   ],
+   [
+    "Canopy folder",
+    "Design data for the canopy skins of two later jets (F-16C and F-15SA): 0.3 mm thick, frame standing 0.1 mm proud, top line and depth below the top at nine stations"
+   ],
+   [
+    "Reference folder",
+    "Gridded crops of side, plan and front drawings and a calibration file for nine drawings, for example 150.3 mm over 2,746 pixels (0.0547 mm per pixel)"
+   ],
+   [
+    "Not possible through the SolidWorks 2024 API",
+    "Trim surface, boundary surface, and thickening a knitted surface"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-04, 12:47 to 12:51",
+    "what": "Study of surface modelling from one official video and three written tutorials; four notes saved. Nothing was tried in SolidWorks because it was in use (281 s, 9 errors, mostly pages that could not be fetched)."
+   },
+   {
+    "when": "2026-12-04, 13:12",
+    "what": "The surface tools committed after a check on the real SolidWorks: four practice parts within 0.08 % of their hand volumes."
+   },
+   {
+    "when": "2026-12-04, 13:16 to 13:21",
+    "what": "Hand calculations written first, then the wing panel (surface loft, two flat caps, knit) and the practice fuselage (four sections, four guide curves, loft, caps, knit) built, checked and saved; two skills and one lesson recorded."
+   },
+   {
+    "when": "2026-12-06 to 2026-12-08",
+    "what": "Canopy design files written for the F-16C and F-15SA, and reference drawings cropped and calibrated for the later jets."
+   }
+  ],
+  "failures": [
+   {
+    "what": "The first check of the saved fuselage STL gave nonsense: half-heights of 63 to 75 mm for a fuselage 35 mm high.",
+    "cause": "SolidWorks moves STL output into positive space by default (the part's -39 mm became 0), and a long lofted surface has few triangle corners near any one station.",
+    "fix": "The check now cuts the triangle edges with the plane and measures sizes as (maximum minus minimum) divided by 2 in each slice, never from absolute coordinates.",
+    "source": "memory/lessons/checking-a-solidworks-exported-stl-against-part-co.md"
+   },
+   {
+    "what": "During the study five page fetches failed with 'That page could not be fetched', and SolidWorks' help site returned only its welcome page.",
+    "cause": "Some sites block programs or need a sign-in; the help site builds its content with scripts in the browser.",
+    "fix": "Reseller tutorials and the official video were used instead.",
+    "source": "logs/tool_calls.log (2026-12-04, 12:47 to 12:51)"
+   },
+   {
+    "what": "The straight and tapered practice wings come out slightly too big (+0.077 % and +0.010 %).",
+    "cause": "The spline through the 121 section points bulges slightly between them near the nose.",
+    "fix": "Accepted and explained; the section formula itself is integrated exactly by hand.",
+    "source": "README.md (section 'Surfaces (toward an aircraft)')"
+   },
+   {
+    "what": "The practice fuselage's hand volume can only be given to about 3 %.",
+    "cause": "The guide splines are not exactly the cubic curves of the hand model, and the loft's sections between stations are only approximately elliptic.",
+    "fix": "The tolerance was stated with the result; the model came out 0.41 % below the hand value.",
+    "source": "output/surfacing_practice/handcalc_results.json"
+   },
+   {
+    "what": "Three surface operations could not be made to work through the API: trimming a surface (it is not split into pieces to choose from, and the kept side did not follow the picked point), boundary surfaces (no entry for them in this install's type list) and thickening a knitted surface (refused on both sides).",
+    "cause": "Limits of the SolidWorks 2024 API on this install.",
+    "fix": "No trim or boundary tool was made. A closed shape is made solid by knitting with the 'form solid' option instead of thickening.",
+    "source": "README.md (section 'Surfaces (toward an aircraft)')"
+   },
+   {
+    "what": "Three API calls misbehaved until their quirks were found: the planar-surface call created the surface and then failed; the knit call knitted but did not form a solid; the thicken call returned nothing.",
+    "cause": "The planar-surface call takes no arguments and so appears as a property; knitting forms a solid only with gap filtering on and a gap range above the tolerance; thickening needs the faces selected with a particular mark.",
+    "fix": "Each is now called the way that works, with the reason kept in the code comments.",
+    "source": "README.md (section 'Surfaces (toward an aircraft)')"
+   },
+   {
+    "what": "The bounding box reported for curved bodies is loose: the elliptic fuselage showed 240 mm across for a 120 mm width, and later a canopy showed 15 mm wide and lopsided although it was right.",
+    "cause": "SolidWorks' box is not tight for spline bodies, and the part box also counts planes and sketches.",
+    "fix": "Curved parts are checked by volume, or by asking the body for its extreme point in each direction.",
+    "source": "memory/lessons/a-solidworks-part-s-bounding-box-getbodybox-sw-ins.md"
+   },
+   {
+    "what": "After a long run with about 30 parts left open, SolidWorks answered 'Internal application error' to every new document.",
+    "cause": "Too many open documents in one session.",
+    "fix": "Quitting and restarting SolidWorks cured it, and the session now closes its own saved documents.",
+    "source": "README.md (section 'Surfaces (toward an aircraft)')"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/surfacing/01_naca0012_wing_panel.jpg",
+    "caption": "The practice wing panel: a NACA 0012 section lofted over a 300 mm span and closed into a solid.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/surfacing/02_naca0012_section.jpg",
+    "caption": "The wing panel end-on, showing the NACA 0012 section on the tip plane.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/surfacing/03_practice_fuselage.jpg",
+    "caption": "The practice fuselage with its station planes: a loft through four elliptic sections with guide curves.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/surfacing/04_practice_fuselage_end.jpg",
+    "caption": "The practice fuselage seen along its axis: the elliptic outline and the small flat end cap.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/surfacing_practice/handcalc.py",
+   "output/surfacing_practice/handcalc_results.json",
+   "output/surfacing_practice/check_fuselage_stl.py",
+   "output/airfoils/naca0012_c100mm_openTE.json",
+   "output/canopy/f16c_canopy_check.json",
+   "output/canopy/f15sa_canopy.json",
+   "output/reference/calibrations.json",
+   "output/cad/naca0012_wing_panel.SLDPRT",
+   "output/cad/practice_fuselage.SLDPRT",
+   "README.md",
+   "memory/journal/2026-12.jsonl"
+  ]
+ },
+ {
+  "id": "recovered",
+  "title": "Recovered and backed-up work",
+  "kind": "practice",
+  "status": "finished",
+  "dates": "2026-12-04 to 2026-12-07",
+  "summary": "A record of what was lost or put at risk while the first models were built, and of the copies that were kept. Before each risky stage of the Super Hornet, Rumh copied the assembly and its part files into a dated or named backup folder; those folders are still there and one carries a note on how to undo the stage. One folder named '_recovered_20261204' holds a single empty file from the hour when SolidWorks stopped accepting new documents. Nothing in the files shows that a backup ever had to be restored; the losses that did happen were unsaved work at a crash and at cut-offs.",
+  "facts": [
+   [
+    "_recovered_20261204",
+    "One file, Part1.SLDPRT, 0 bytes, written at 12:57 on 4 December. What wrote it is not recorded"
+   ],
+   [
+    "Backups on 4 December",
+    "backup_premate (7 files, before the assembly was re-mated); backup_aim9 (2 files, before the missiles); backup_panels (4 files, before the panel lines)"
+   ],
+   [
+    "Backups on 5 December, airframe",
+    "backup_lr_rename (9 files, 04:41); backup_ctrl_surfaces (9 files, 04:56); backup_nozzles_movable (14 files, 07:02); backup_poses (16 files, 10:07); backup_gear (19 files including the posing scripts, 10:22)"
+   ],
+   [
+    "Backups on 5 December, landing gear",
+    "fa18e_gear_v1_backup (31 part files of the first gear design); fa18e_gear_v2_backup (58 files, 19:16); two folders inside the flush-doors work (115 and 60 files) and a 2-file backup taken before a leg-door notch"
+   ],
+   [
+    "Backups on 6 December",
+    "4 files before the paint scheme and 5 files before the motion studies"
+   ],
+   [
+    "Backup on 7 December",
+    "fa18e_backup_attach: 78 files (parts, assembly, motion copy and the gear folder) taken at 08:36 before the attachment stage, with a README: close SolidWorks and copy the files back"
+   ],
+   [
+    "Kept through every backup",
+    "The first one-part fuselage, fa18e_super_hornet.SLDPRT of 4 December 15:48 (3,009,365 bytes)"
+   ],
+   [
+    "Known losses",
+    "Unsaved changes at the SolidWorks crash of 5 December 22:20:28 (no auto-recover file); partial work at two usage-limit cut-offs, which was resumed from what was saved"
+   ],
+   [
+    "Orderly stop",
+    "At the pause of 5 December about 23:40, 59 documents were saved before SolidWorks was closed"
+   ],
+   [
+    "Restores",
+    "No file records that any backup folder was copied back"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-04, 12:35 to 12:57",
+    "what": "SolidWorks stopped accepting new documents with 46 open. Unsaved documents at that moment included Part1 to Part5, Part74, three assemblies and some enclosure files. At 12:57 the folder _recovered_20261204 appeared with one empty Part1.SLDPRT."
+   },
+   {
+    "when": "2026-12-04, 21:15 to 23:18",
+    "what": "First three backups of the Super Hornet, before re-mating, before the missiles and before the panel lines."
+   },
+   {
+    "when": "2026-12-05, 04:41 to 10:22",
+    "what": "Five more backups, one before each stage: left/right renaming, control surfaces, movable nozzles, poses and landing gear."
+   },
+   {
+    "when": "2026-12-05, 18:46 to 22:08",
+    "what": "Gear versions 1 and 2 set aside, and three backups inside the flush-doors work."
+   },
+   {
+    "when": "2026-12-05, 22:20",
+    "what": "SolidWorks crashed; the assembly was reopened from disk in a good state."
+   },
+   {
+    "when": "2026-12-07, 08:36",
+    "what": "Full backup with a README before the physical-attachment stage."
+   }
+  ],
+  "failures": [
+   {
+    "what": "On 4 December at 12:35 SolidWorks would neither create nor close documents, with unsaved documents open (Part1 to Part5, Part74, Assem1 to Assem3 and some enclosure files). The benchmark report warned that a restart 'will lose any unsaved parts, including Part74'.",
+    "cause": "46 documents were open and the session had reached the Windows limit for graphics handles (9,990 of 10,000).",
+    "fix": "A restart was declined during the benchmark. By 13:17 SolidWorks was accepting new parts again; how it was restarted and what happened to the unsaved documents is not recorded. The folder _recovered_20261204 holds only a 0-byte Part1.SLDPRT, so nothing usable was recovered into it.",
+    "source": "memory/benchmark/history.jsonl (run of 2026-12-04T12:36:42) and logs/tool_calls.log"
+   },
+   {
+    "what": "SolidWorks crashed at 22:20:28 on 5 December with a heap error while a script scanned the left leg door.",
+    "cause": "Not recorded beyond 'a heap error'.",
+    "fix": "There was no auto-recover file, so anything unsaved was lost. The assembly on disk (last saved between 20:12 and 22:09) opened in a good state with 0 of 203 mates in error, and work continued from it.",
+    "source": "output/fa18e_super_hornet/functional_check/source_previous_job_reports.txt"
+   },
+   {
+    "what": "Two jobs were cut off by usage limits (the nozzle step on 4 December, the nozzle practice on 5 December at 07:50), leaving documents open and flagged as unsaved, and two practice assemblies never saved.",
+    "cause": "Subscription usage limits.",
+    "fix": "Each resumed job began by checking what was on disk. Nothing needed undoing, the backup of 14 files was complete, and the two practice assemblies were saved at 10:03.",
+    "source": "memory/journal/2026-12.jsonl (entries of 2026-12-04T20:55:28 and 2026-12-05T10:05:22)"
+   },
+   {
+    "what": "The process driving Rumh died four times on 5 December, cutting the landing-gear build off and leaving an unsaved scratch part open.",
+    "cause": "A Ctrl+C from an interrupted command reached every process on the shared console.",
+    "fix": "Separate hidden consoles with the interrupt signals ignored. An audit script closed the leftover scratch part and the build resumed from saved files.",
+    "source": "HANDOFF.md (section 14.3)"
+   },
+   {
+    "what": "Saving the assembly on 5 December at 05:38 rewrote the nozzle, fuselage, stabilator, canopy and missile files although nothing in them had been changed.",
+    "cause": "An assembly save rewrites referenced parts that a rebuild has flagged.",
+    "fix": "The untouched originals were in backup_ctrl_surfaces and the volumes were confirmed the same as before.",
+    "source": "memory/journal/2026-12.jsonl (entry of 2026-12-05T07:02:03)"
+   },
+   {
+    "what": "A silent save after a posing job saved only the assembly file and left all 15 part documents unsaved.",
+    "cause": "The silent save option alone does not save changed referenced documents.",
+    "fix": "The save call was changed to include referenced documents and every open document's save flag is checked.",
+    "source": "memory/lessons/assembly-save3-1-silent-saved-only-the-sldasm-all.md"
+   },
+   {
+    "what": "A scrap split line meant for a test part was added to the real fuselage.",
+    "cause": "The script acted on the current document, which had changed.",
+    "fix": "Caught by listing the last features and deleted; scripts that change geometry now check the document's name first.",
+    "source": "memory/lessons/a-scrap-split-line-test-meant-for-the-test-part-ra.md"
+   },
+   {
+    "what": "The open assembly was found with its fuselage unfixed and every part drifted by roughly (-24, -63, -10) mm.",
+    "cause": "Not recorded.",
+    "fix": "The fuselage was put back and fixed; a saved snapshot of positions was used to confirm every component was back to 0.000 mm.",
+    "source": "memory/journal/2026-12.jsonl (entry of 2026-12-05T04:48:27)"
+   },
+   {
+    "what": "A FreeCAD fallback script replaced the stepped shaft's STEP and STL files that had been saved from SolidWorks minutes earlier.",
+    "cause": "The script wrote to the same file names.",
+    "fix": "None recorded; the native SolidWorks file was untouched.",
+    "source": "memory/benchmark/history.jsonl (run of 2026-12-04T12:46:09)"
+   },
+   {
+    "what": "After Rumh restarts SolidWorks himself, SolidWorks runs as a child of his own driver process, so stopping the driver with its whole process tree would also close SolidWorks without saving.",
+    "cause": "The restart starts SolidWorks from inside the driver's process tree.",
+    "fix": "A script that stops the driver but never SolidWorks, and a script that saves all changed documents first.",
+    "source": "HANDOFF.md (section 14.3)"
+   },
+   {
+    "what": "During the attachment stage on 7 December script runs were cut off by a self-dismissing dialog and their results were lost.",
+    "cause": "Activating a document whose referenced models had changed raises a 'rebuild?' question.",
+    "fix": "Documents are activated without the question and everything is saved straight after each major change. The full backup of 08:36 was not needed.",
+    "source": "memory/lessons/sw-run-script-runs-were-repeatedly-cut-off-by-an-a.md"
+   }
+  ],
+  "images": [],
+  "files": [
+   "output/cad/_recovered_20261204/Part1.SLDPRT",
+   "output/cad/backup_premate/",
+   "output/cad/backup_aim9/",
+   "output/cad/backup_panels/",
+   "output/cad/backup_lr_rename/",
+   "output/cad/backup_ctrl_surfaces/",
+   "output/cad/backup_nozzles_movable/",
+   "output/cad/backup_poses/20261205_before_poses/",
+   "output/cad/backup_gear/",
+   "output/cad/fa18e_gear_v1_backup/",
+   "output/cad/fa18e_gear_v2_backup/",
+   "output/cad/fa18e_backup_attach/README.txt",
+   "output/fa18e_super_hornet/gear/flush_doors/backup_20261205_before/",
+   "output/fa18e_super_hornet/showcase/backup_before_paint/",
+   "output/fa18e_super_hornet/motion/backup_before_studies/",
+   "HANDOFF.md",
+   "memory/benchmark/history.jsonl",
+   "logs/tool_calls.log"
+  ]
+ }
+]

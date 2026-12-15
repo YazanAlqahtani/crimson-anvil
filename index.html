@@ -167,6 +167,7 @@ h3{font-size:18px;line-height:1.3;letter-spacing:-.01em}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.copy > *,.bars i{animation:none}.bars i{transform:scaleY(.6)}.rv{opacity:1;transform:none;transition:none}.btn,.card{transition:none}}
 </style>
+<link rel="stylesheet" href="docs/docs.css">
 </head>
 <body>
 
@@ -183,6 +184,7 @@ h3{font-size:18px;line-height:1.3;letter-spacing:-.01em}
       <a href="#how">How he works</a>
       <a href="#safety">Safety</a>
       <a href="#forge">The forge</a>
+      <a class="keep" href="#docs">Docs</a>
     </div>
     <span class="pill">Coming soon</span>
   </div>
@@ -199,7 +201,7 @@ h3{font-size:18px;line-height:1.3;letter-spacing:-.01em}
     <p class="lead">Crimson Anvil builds agents on Claude that carry a job through to the end. The first is Rumh, an engineering assistant you talk to. He models the part, runs the simulation and tells you the result out loud.</p>
     <div class="cta">
       <a class="btn btn-main" href="#rumh">Meet Rumh</a>
-      <a class="btn btn-glass" href="#forge">See what's on the anvil</a>
+      <a class="btn btn-glass" href="#docs">See his work</a>
     </div>
   </div>
   <p class="wrap drives"><b>Rumh drives</b><span>SolidWorks</span><span>FreeCAD</span><span>OpenFOAM</span><span>CalculiX</span><span>Whisper</span><span>Claude</span></p>
@@ -305,9 +307,23 @@ h3{font-size:18px;line-height:1.3;letter-spacing:-.01em}
 
 </div>
 
+<main class="band docs" id="docs" hidden>
+  <div class="wrap">
+    <div class="d-top">
+      <span class="pill">Documentation</span>
+      <h1 style="margin-top:20px">What Rumh has built, run and <span class="grad">broken</span></h1>
+      <p class="lead">The aircraft models, the simulations and the practice parts saved on the PC he works on, with every recorded failure and what was done to fix it.</p>
+    </div>
+    <div id="docs-body"><p class="d-wait">Loading the documentation.</p></div>
+    <p class="d-note">Collected from Rumh's own status notes, run records and logs on 12 December 2026.</p>
+  </div>
+</main>
+<dialog class="lb" id="lb" aria-label="Picture"><img alt=""><div class="lb-bar"><button type="button" data-act="prev">Previous</button><p></p><button type="button" data-act="next">Next</button><button type="button" data-act="close">Close</button></div></dialog>
+
 <footer class="band foot">
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M1 2h20c0 3.2 2.8 4.6 8 4.6-3 2.4-6.6 3-9.6 3L17.6 13H22v5H5v-5h4.4L7.6 9.6C3.6 9.6 1 6.8 1 2z" fill="#ff3e56"/></svg>Crimson Anvil</a>
+    <a href="#docs">Documentation</a>
     <span>© 2026 Crimson Anvil. Claude is made by Anthropic. Crimson Anvil is independent and not affiliated with Anthropic.</span>
   </div>
 </footer>
@@ -471,5 +487,6 @@ function forge() {
 try { if (!window.THREE) throw 0; forge(); } catch (e) { hero.classList.add('no3d'); }
 }
 </script>
+<script src="docs/docs.js"></script>
 </body>
 </html>

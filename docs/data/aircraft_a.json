@@ -1,0 +1,1938 @@
+[
+ {
+  "id": "f15sa",
+  "title": "F-15SA",
+  "kind": "aircraft",
+  "status": "rejected, redone",
+  "dates": "2026-12-07 to 2026-12-08",
+  "summary": "A 1:100 scale model of the Boeing F-15SA (the two-seat F-15 flown by the Royal Saudi Air Force), built by Rumh in SolidWorks 2024 as one assembly of 121 components: fuselage with moving intake capsules, conformal fuel tanks, wings, twin fins, two working nozzles, hinged control surfaces, eight missiles and a retractable landing gear. A first complete model was ready in about five hours, but the owner rejected its look several times, so the intakes, the whole fuselage, the paint and finally the fuselage again (this time from dimensioned drawings) were redone. Of about 18 h 03 min of working time, 14 h 15 min was rework after the owner's reports. The last rebuild matches the master drawing to within 0.10 to 0.15 m at full size, but the fuselage camouflage, roundel and panel lines were not put back, and a final paint and canopy fix is still waiting.",
+  "facts": [
+   [
+    "Program and scale",
+    "SolidWorks 2024, scale 1:100 (1 model mm = 0.1 m); some new fuselage pieces were built in FreeCAD and brought into SolidWorks as STEP bodies"
+   ],
+   [
+    "Size of the assembly",
+    "121 components, 318 mates (the constraints that hold parts together), 0 mate errors"
+   ],
+   [
+    "Overall size after the last rebuild",
+    "194.09 x 56.90 x 130.60 mm (length x height x span), i.e. about 19.4 m long, 5.69 m high on the gear and 13.06 m span; published 19.43 m, 5.69 m and 13.05 m"
+   ],
+   [
+    "Match to the master drawing (stage 10)",
+    "Largest outline deviation at full size: side 98 mm, front 98 mm, bottom 127 mm, top 154 mm"
+   ],
+   [
+    "Moving parts",
+    "Flaps 0 to 30 deg, ailerons +-20 deg, stabilators -29 to +15 deg, rudders +-30 deg, intake capsules -4 to +11 deg, speed brake 0 to 45 deg, two nozzles (ring travel 0.20 to 1.675 mm), landing gear with doors"
+   ],
+   [
+    "Mass and centre of gravity",
+    "181.18 g for the solid 1:100 model after stage 10, centre of gravity at 25.8 % of the mean aerodynamic chord, gear down (171.14 g and 18.34 % before the fuselage redesigns)"
+   ],
+   [
+    "Working time",
+    "About 18 h 03 min in all: airframe 1 h 09 min, moving parts and gear 1 h 50 min, extras 37 min, checks 12 min, rework after the owner's reports 14 h 15 min"
+   ],
+   [
+    "Failed or stopped tool calls",
+    "Stage 8b: 17 of 111; stage 9: 33 of 118; stage 9b: 10 of about 100; stage 10: about 90 of about 236"
+   ],
+   [
+    "Simulation",
+    "Two coarse OpenFOAM airflow tests at 30 m/s and 4 deg angle of attack. First shape with missiles (108,027 cells): lift coefficient 0.216, drag coefficient 0.081. Rebuilt airframe without stores (106,925 cells): lift coefficient 0.247, drag coefficient 0.060, lift/drag 4.1. First looks only"
+   ],
+   [
+    "Motion study",
+    "Three sequences (gear up, flight controls, landing), 281 frames, every frame a checked pose with 0 mate errors"
+   ],
+   [
+    "File formats",
+    "SolidWorks parts and assembly, STEP (the assembly STEP is 215 MB), STL, MP4 motion and showcase videos, PNG photos at 3840 x 2160"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-07 11:21, stage 1",
+    "what": "References gathered by a helper agent (NASA three-view drawings and reports), then the fuselage, the two moving intake capsules and the conformal fuel tanks were built. The drawing's plan view was 5.5 % narrower than the published size, so each view was scaled separately. 47 min."
+   },
+   {
+    "when": "2026-12-07 12:08, stages 2 to 4",
+    "what": "Wings with flaps and ailerons (5 min), twin fins with rudders and stabilators on spindles (5 min), then the two-seat canopy, two working nozzles reused from the F-16C model and the speed brake (12 min)."
+   },
+   {
+    "when": "2026-12-07 12:31, stage 5",
+    "what": "Hinges with travel limits for 11 moving parts, pins in bores, four pylons with six AIM-120 and two AIM-9 missiles, and a pose tool. 26 min."
+   },
+   {
+    "when": "2026-12-07 12:57, stage 6",
+    "what": "Landing gear of 36 parts, designed so both gears retract forward and the main wheels lie flat inside the fuselage. Two forced SolidWorks restarts interrupted it. 84 min in three sittings."
+   },
+   {
+    "when": "2026-12-07 14:13, stage 6a",
+    "what": "The owner sent a screenshot showing tail surfaces inside the nozzles. The cause was five mirrored parts lost in the forced restarts; they were re-created and the tail layout checked against photos. 49 min."
+   },
+   {
+    "when": "2026-12-07 14:37, stage 6b",
+    "what": "Helper agents collected 11 more published reports and 27 photos, and the model was compared with the photos from matching angles."
+   },
+   {
+    "when": "2026-12-07 15:15, stage 6c",
+    "what": "The owner said the intakes had issues. The intake mouths were rebuilt to the published height with sharp top corners and ramps inside, and antenna pods added to the fin tips. 32 min."
+   },
+   {
+    "when": "2026-12-07 15:52, stages 7 and 8",
+    "what": "Materials and mass, a one-solid export with a coarse airflow test, two-tone paint with the air force roundel, motion videos, ten showcase photos and a 35 s video, then the final check and documents. 42 min together."
+   },
+   {
+    "when": "2026-12-07 16:34, stage 8b",
+    "what": "The owner pointed at faults in the showcase photos. The main gear doors were split in two, left-right symmetry was proven, panel lines, camouflage blotches and the fin flag were added, and the showcase redone. 1 h 17 min, with a usage-limit pause from 16:52 to 19:09 not counted."
+   },
+   {
+    "when": "2026-12-07 20:04, stage 9",
+    "what": "The owner asked for the fuselage and nose to be redesigned. A round radome, an oval forebody, a tall framed canopy, a flat upper deck and belly and slab-sided fuel tanks were built in FreeCAD and swapped into the fuselage so that 140 later features and all 318 mates survived. 1 h 59 min."
+   },
+   {
+    "when": "2026-12-07 22:05, stage 9b",
+    "what": "Second pass after the owner compared renders with two photos: one base colour with blotches running across all parts, new scene lighting, the roundel moved. Cameras fitted to the photos showed the intake and canopy were already within about 1 mm. 1 h 18 min."
+   },
+   {
+    "when": "2026-12-08 09:11, stage 10",
+    "what": "The owner said 'This is not okay. Fix it.' and supplied three dimensioned drawings. Fuselage, canopy, fuel tanks, fins and rudders were rebuilt from the drawing's cross-sections. The PC was restarted at 12:50 on the owner's request; work resumed at 13:58 and ended at 18:40. 8 h 20 min of work."
+   },
+   {
+    "when": "After 2026-12-08",
+    "what": "A request to finish the paint and fix the canopy was queued, to be done last. It had not been run when the project was paused."
+   }
+  ],
+  "failures": [
+   {
+    "what": "The first fuselage had a pointed wedge nose, a low canopy and rounded pod-like fuel tanks. The owner asked for the fuselage, the nose and everything except the wings to be redesigned.",
+    "cause": "The first fuselage followed a stylised NASA three-view drawing (of an F-15B) too literally, and photos were only consulted later.",
+    "fix": "Stage 9 rebuilt the radome (round, revolved), forebody, canopy, upper deck, belly and fuel tanks from photos. It took 1 h 59 min and was itself rejected the next morning.",
+    "source": "output/f15sa/STATUS.md, output/f15sa/build_comparison.md, HANDOFF.md"
+   },
+   {
+    "what": "After the redesign and its second pass the owner still rejected the model with 'This is not okay. Fix it.'",
+    "cause": "The shape had been built from photos and a stylised drawing, not from dimensioned drawings with cross-sections.",
+    "fix": "Stage 10 rebuilt fuselage, canopy, fuel tanks, fins and rudders from the owner's dimensioned drawings: outline within 98 mm (side, front), 127 mm (bottom) and 154 mm (top) of the master drawing at full size. The recorded lesson is that three rebuilds of the same fuselage cost 12 h.",
+    "source": "output/f15sa/STATUS.md, output/f15sa/build_comparison.md"
+   },
+   {
+    "what": "The reference drawing's plan view was 5.5 % narrower than the published span and length.",
+    "cause": "The artwork itself is out of proportion.",
+    "fix": "Each view was calibrated and scaled separately to the published length, span and height.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The intake duct could not be built as one loft through its raked lip (three attempts).",
+    "cause": "An intersecting lip plane, then a 3D-sketch lip profile, then an overshoot from smoothing.",
+    "fix": "Built as two lofts with guide curves.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "An edit to a script was refused by Rumh's own permission check, which read it as an attempt to open a private settings file.",
+    "cause": "A misreading by the check.",
+    "fix": "Not retried that way; a separate new script closed the airfoil sketches instead.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "One loft through all 14 wing sections bulged at the kinks in the trailing edge.",
+    "cause": "A single loft across the kinks.",
+    "fix": "Rebuilt as three lofts: 3,794.8 mm3 against 3,814.6 mm3 by hand (-0.5 %).",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "Saving the assembly re-pointed it to a copy with a new name.",
+    "cause": "Rumh's save tool never overwrites; the same thing had happened on the F-16C.",
+    "fix": "Saved back under its own name and the copy moved aside.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The keel and tail booms overlapped the nozzle shrouds by 0.44 mm3 each.",
+    "cause": "not recorded",
+    "fix": "The nozzle bodies were subtracted from the fuselage.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "Sweeps of the moving parts found three clashes: aileron against the wing at its outboard bore end (0.0004 mm3), intake capsules against the duct at +11 deg (0.168 mm3), and the speed brake swinging its front edge into its recess at 45 deg.",
+    "cause": "A bore that stopped short, capsule material below the pivot, and a hinge knuckle that was too small.",
+    "fix": "Bore extended, capsule material below the pivot removed, knuckle enlarged with a matching relief. A 0.0004 mm3 line contact at the aileron pin remains and was accepted.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "SolidWorks had to be force-restarted twice (14:03 and 14:06) during the landing-gear stage, and the mates made so far were lost.",
+    "cause": "The scripts that insert and mate the gear parts got stuck.",
+    "fix": "The mates were re-made later in small timed runs, saving between them: 312 mates, 0 errors.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "After those restarts the right stabilator sat straight through the right nozzle and 5.5 mm into the left one, the right nozzle shroud sat on the left engine, and the right fuel tank and pylons were on the left side. 43 mates were in error. The owner sent a screenshot of it.",
+    "cause": "Five parts had their right-hand (mirrored) versions only in memory. The unsaved restart dropped them, so the right-hand instances fell back to left-hand geometry and their mates dragged it into wrong places.",
+    "fix": "The mirrored versions were re-created and every part saved at once; the stabilator was put home and the 43 nozzle mates re-made. It cost 49 min. Parts and their mirrored versions are now saved immediately.",
+    "source": "output/f15sa/STATUS.md, HANDOFF.md"
+   },
+   {
+    "what": "While repairing the nozzle, two right-hand seals were re-mated on the wrong solution: turned forward into the shroud, 0.66 to 0.71 mm3 into the fuselage.",
+    "cause": "The tangent mate has two solutions.",
+    "fix": "Re-seated on the earlier pose with the roller tangent on the seal's other face.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "A stray grey outline showed around the model in views.",
+    "cause": "57 reference planes, axes and sketches of the parts were visible in the assembly.",
+    "fix": "They were hidden.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The owner said the intakes had issues: four equal rounded corners, a mouth about 1 mm too short at the bottom, no ramps inside, and walls pierced in places.",
+    "cause": "The duct sections were simple rounded rectangles (superellipses) and the mouth a flat cut.",
+    "fix": "Stage 6c rebuilt the mouth to the published height (y -2.29 to 8.77 mm) with sharp top corners, a lower outer radius of 22 % of the width and three ramps. 32 min.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The main drag-brace link stopped at -49.9 deg instead of reaching its stowed position.",
+    "cause": "Its limits had not been set for the yawed retraction axis.",
+    "fix": "Limits re-made as -69 to +3 deg.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "Gear parts grazed the fuselage: main doors against the skin (0.067 mm3), upper drag braces when stowed (0.0043 mm3), and later, found by a new mid-travel check, the brace at 50 % (0.0036 mm3) and the main tyre at 75 % (0.0042 mm3).",
+    "cause": "The wells had been cut for the end positions only.",
+    "fix": "Reliefs were cut from the fuselage with swept copies of the moving parts. All went to 0.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The one-solid export for simulation needed three tries; the first broke the fuselage in memory (volume 72,046 instead of about 44,044 mm3).",
+    "cause": "Suppressing the gear-well features for a clean copy broke the later combine features of the fuselage.",
+    "fix": "The saved fuselage was reloaded from disk and the export made with the wells left open. A lesson was saved.",
+    "source": "output/f15sa/STATUS.md, output/f15sa/simulation/README.md"
+   },
+   {
+    "what": "The first airflow run showed a side force and rolling moment that a symmetric aircraft should not have (CY 0.014, Cl 0.013).",
+    "cause": "Probably stray inner triangles on the right aft top of the exported STL; the assembly itself is symmetric.",
+    "fix": "Not re-run for that shape; logged as an open item.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The first showcase photos showed a 'twisted ribbon' hanging under the fuselage.",
+    "cause": "Each main gear door was one long skin piece covering both the wheel bay and the strut slot, left open at 90 deg with the gear down, so it hung as a curved blade beside each wheel.",
+    "fix": "Each door was split into a bay door (closed with the gear down) and a slim strut-slot door, as on the real aircraft. Checked at 13 steps of the retraction.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The owner saw a bulge beside the right intake in a head-on photo and suspected the model was not symmetric.",
+    "cause": "The photo was taken 8 deg off the nose, so the left fuel tank showed beside the intake and the right one was hidden.",
+    "fix": "No geometry change. All 55 left-right pairs were measured identical to 0.0000 mm and a dead-ahead view was rendered as proof.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The right fin showed left-hand geometry after the fin flag was added.",
+    "cause": "The script renamed the mirror folder's end marker instead of the new sketch and left the rollback bar above the mirror folder.",
+    "fix": "Marker renamed back and the bar moved to the end; the right fin is a mirror again (0.00001 mm). A lesson was saved.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "Paint did not show as intended: fin colours were hidden, and after the redesign the aircraft looked two-coloured by part (dark wings and tails, light fuselage).",
+    "cause": "Colours set at component level, assembly level and part level override face colours; and with the old lights every vertical face toward the camera rendered near-black.",
+    "fix": "Stage 9b removed the hidden colours, painted every part at one level with one light grey and blotches that run across part boundaries, and changed the scene lights.",
+    "source": "output/f15sa/STATUS.md, output/f15sa/build_comparison.md"
+   },
+   {
+    "what": "The fin flag, panel lines and camouflage were left out of the first showcase.",
+    "cause": "The fins carried a component-level paint and a mirror folder, so face colours needed a repaint of both hands.",
+    "fix": "Added in stage 8b. The flag's lettering and sword are plain white bands, and there are no serial numbers or badges.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The belly panel lines needed a second try.",
+    "cause": "The check counted tail-boom faces that had already been split as lying on the wrong side.",
+    "fix": "Redone with a check that ignores faces straddling the plane.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "FreeCAD gave wrong volumes when cutting the old fuselage body exported from SolidWorks.",
+    "cause": "An invalid-curve error in the boolean operation on the imported STEP body.",
+    "fix": "The old body is only modified in SolidWorks; FreeCAD builds the new pieces alone.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The new radome would not fuse with the forebody.",
+    "cause": "The revolved radome ended exactly on the forebody's first section.",
+    "fix": "The forebody now starts 3 % inside the radome.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "Subtracting the wing from the new fuel tank failed or produced a garbage body, and a first tank touched the wing by 0.03 mm3.",
+    "cause": "The wing root faces coincide with the fuselage skin.",
+    "fix": "The tank top is built 0.15 mm under the wing's lower skin, measured with vertical rays.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "A loft through the fuel-tank sections gave a third of the expected volume.",
+    "cause": "The sections were drawn clockwise.",
+    "fix": "Sections drawn counter-clockwise.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The owner found the intake box small and hidden in the stage 9 comparison pictures.",
+    "cause": "The comparison renders were taken from the wrong angles: about 20 deg too low for one photo, and from below for a photo that actually shows the top of the aircraft.",
+    "fix": "A camera was fitted to each photo by least squares from known points. Through those cameras the intake matched within 0.5 mm with the capsule drooped about 8 deg, so no geometry was changed.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "Six hinge-pin mates went into error after the camouflage was added.",
+    "cause": "The camouflage split lines also split the hinge cylinders and bores, so the mates lost their faces.",
+    "fix": "Re-made from the original points: 0 of 318 errors. A lesson was saved.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "Deleting the roundel also deleted two newer camouflage features.",
+    "cause": "They had been built after it and depended on it.",
+    "fix": "Rebuilt by re-running the camouflage script.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "A PC restart at 12:50 on 2026-12-08 lost the work of 12:29 to 12:45: a smoother set of fuselage surfaces and its swap into the fuselage.",
+    "cause": "The restart was requested by the owner; SolidWorks could not be reached to save first.",
+    "fix": "Work resumed at 13:58 from the last saved state, which was intact (121 components, 318 mates, no errors). The smoother surfaces were never swapped in.",
+    "source": "output/f15sa/STATUS.md, HANDOFF.md"
+   },
+   {
+    "what": "The top-view comparison reported a 0.36 m error that was not in the model.",
+    "cause": "The automatic trace of the drawing leaked through a broken line at the left boom edge.",
+    "fix": "The gap was closed and the view re-traced.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "Two of the supplied drawings disagree: one puts the fin leading edge 0.9 m and the trailing edge 0.5 m further forward than the other.",
+    "cause": "The drawings themselves differ.",
+    "fix": "A photo viewed through a camera fitted without using the fin was the tie-break; the master drawing was kept. The fin is within 0.02 m of it.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "A narrower intake capsule was tried and taken out again.",
+    "cause": "It opened a notch against the fixed duct behind it that deviated more (0.19 to 0.22 m) than the corner it fixed.",
+    "fix": "Reverted. The capsule's front corner remains 0.13 to 0.15 m wider than drawn.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "Removing broken camouflage features from the fuel tank also deleted its right-hand mirrored version; the tank also overlapped the wing skin (0.066 + 0.054 mm3 per side).",
+    "cause": "The features were deleted together with everything that depended on them.",
+    "fix": "The wing was subtracted, and the right tank rebuilt as a mirrored body and checked exactly mirrored.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The pose tool reported that a rudder hinge axis had moved 1.42 mm.",
+    "cause": "The fin had been moved in the rebuild but the stored hinge records had not.",
+    "fix": "The records were moved with the fin; no problems at rudders +-30 deg.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The canopy glass rendered as light and dark stripes.",
+    "cause": "The gold glass appearance on the new canopy's strip-shaped faces.",
+    "fix": "Recoloured smoky and nearly opaque. The final photos still show the canopy as dark bands, and a canopy fix is among the work still queued.",
+    "source": "output/f15sa/STATUS.md"
+   },
+   {
+    "what": "The union of all bodies into one solid for simulation hung for over 20 minutes and SolidWorks was force-restarted.",
+    "cause": "One boolean operation with the rebuilt fuselage, a 220 MB part.",
+    "fix": "Nothing unsaved was lost. The airflow test used a repaired STL of the airframe without stores instead.",
+    "source": "output/f15sa/STATUS.md, output/f15sa/simulation/README.md"
+   },
+   {
+    "what": "The fuselage camouflage, the roundel and the fuselage panel lines were lost in the stage 10 rebuild and not put back. The fuselage is plain light grey.",
+    "cause": "They had been made on the old skin. On the new 220 MB skin the split-line script ran 40 min without finishing and was stopped; a later paint script ran past its 290 s limit, which blocked further SolidWorks calls until it ended.",
+    "fix": "Not fixed. A paint-finishing request is queued.",
+    "source": "output/f15sa/STATUS.md, HANDOFF.md"
+   },
+   {
+    "what": "The rebuilt fuselage skin is made of hundreds of narrow faceted strips.",
+    "cause": "It was built as ruled lofts through densely spaced sections.",
+    "fix": "Showcase pictures are now rendered without edges so the strips do not show. The recorded lesson is to loft through few smooth sections.",
+    "source": "output/f15sa/STATUS.md, output/f15sa/build_comparison.md"
+   },
+   {
+    "what": "Details still missing or different: nose probes, antennas, formation lights, the stores carried on the fuel tanks; the fin spacing (3.28 m in the model, 3.61 m in one NASA report); the intakes sit 1.2 to 2.6 mm further forward than one report's stations.",
+    "cause": "Small details were not modelled, and the sources disagree.",
+    "fix": "Listed as open decisions for the owner.",
+    "source": "output/f15sa/STATUS.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/f15sa/01_showcase-final-front.jpg",
+    "caption": "The model after the rebuild from drawings (stage 10), standing on its gear. The fuselage is plain light grey because its camouflage was not put back, and the canopy shows as dark bands.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f15sa/02_showcase-final-rear.jpg",
+    "caption": "The same final state from behind: twin nozzles, camouflage blotches on wings and tails, the flag on the fins.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f15sa/03_showcase-final-top.jpg",
+    "caption": "Final state from above with the gear up.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f15sa/04_intake-before-after.jpg",
+    "caption": "Stage 6c, head-on close-up of one intake before (left) and after (right) the rebuild. The red lines mark the published top and bottom of the mouth; the new mouth reaches both and shows the ramps inside.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f15sa/05_failed-twisted-gear-doors.jpg",
+    "caption": "Failed state: a first showcase photo from low in front. Two curved blades hang between the main wheels; they are the one-piece main gear doors left open.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/f15sa/06_failed-first-fuselage.jpg",
+    "caption": "Rejected state: the model before the fuselage redesign, with a pointed nose, a low canopy and dark wings against a lighter body.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/f15sa/07_fuselage-redesign-before-after.jpg",
+    "caption": "Side view before (left) and after (right) the stage 9 fuselage redesign: rounder nose and a taller canopy with frames.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f15sa/08_failed-two-colour-paint.jpg",
+    "caption": "Rejected state after stage 9: the new fuselage shape, but the aircraft looks two-coloured by part.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/f15sa/09_failed-before-drawing-rebuild.jpg",
+    "caption": "The model after the second pass (one base colour with blotches across all parts). The owner rejected this shape the next morning, which led to the rebuild from drawings.",
+    "failed": true
+   }
+  ],
+  "files": [
+   "output/f15sa/STATUS.md",
+   "output/f15sa/build_comparison.md",
+   "output/f15sa/functional_check.md",
+   "output/f15sa/references.md",
+   "output/f15sa/simulation/README.md",
+   "output/f15sa/materials/materials_report.md",
+   "output/f15sa/views/rebuild10_overlay_deviations.json",
+   "output/cfd/f15sa_neutral_coarse_cg",
+   "output/cfd/f15sa_r10_clean_coarse_cg",
+   "HANDOFF.md"
+  ]
+ },
+ {
+  "id": "f16c",
+  "title": "F-16C Fighting Falcon",
+  "kind": "aircraft",
+  "status": "finished",
+  "dates": "2026-12-06 to 2026-12-07",
+  "summary": "A 1:100 scale model of the F-16C (Block 50/52 with the F110 engine), built by Rumh in SolidWorks 2024 as one assembly of separate parts: fuselage, chin intake, wings, tails, canopy, a nozzle that opens and closes, control surfaces on hinges with travel limits, two wingtip missiles and a retractable landing gear. The airframe was finished in one evening (2 h 23 min 51 s of working time); the next morning it gained a landing gear, panel lines, materials with mass and centre of gravity, one-solid exports for simulation, a coarse airflow test, motion videos and a showcase. The first landing gear was thrown away after its wheels kept turning sideways, and a second, more detailed gear was built from reference drawings the owner supplied.",
+  "facts": [
+   [
+    "Program and scale",
+    "SolidWorks 2024, scale 1:100 (1 model mm = 0.1 m), origin at the nose tip"
+   ],
+   [
+    "Size of the final assembly",
+    "82 components and 210 mates (the constraints that hold parts together), 0 mate errors, after the new landing gear (stage 8N)"
+   ],
+   [
+    "Length, nose tip to nozzle exit",
+    "150.30 mm = 15.03 m against 15.03 m published (first build: 149.80 mm = 14.98 m, -0.33 %)"
+   ],
+   [
+    "Span over the wingtip missiles",
+    "99.10 mm = 9.91 m against 9.96 m published (-0.51 %)"
+   ],
+   [
+    "Height on the landing gear",
+    "48.80 mm = 4.88 m against 4.88 m (USAF fact sheet, the owner's choice)"
+   ],
+   [
+    "Wing reference area",
+    "2785.8 mm2 = 27.86 m2 against 27.87 m2 published (-0.04 %); leading-edge sweep 40.000 deg"
+   ],
+   [
+    "Fuselage volume check",
+    "23,777.4 mm3 in SolidWorks against 23,773.9 mm3 by hand calculation (+0.015 %)"
+   ],
+   [
+    "Moving parts",
+    "Leading-edge flaps -2 to 25 deg, flaperons +-21.5 deg, stabilators +-25 deg, rudder +-30 deg (limits from NASA TP-1538); nozzle ring travel 0.200 to 1.675 mm; landing gear up, down or any percentage"
+   ],
+   [
+    "Mass and centre of gravity",
+    "74.60 g for the solid 1:100 model with materials assigned; centre of gravity at 32.64 % of the mean aerodynamic chord gear down, 32.52 % gear up"
+   ],
+   [
+    "Working time",
+    "Airframe stages 1 to 6: 2 h 23 min 51 s. Extras (stages 7 to G): 2 h 57 min, plus 15 min for a final gear-mate fix. New landing gear (stage 8N): 1 h 54 min"
+   ],
+   [
+    "Simulation",
+    "Coarse OpenFOAM airflow test: 103,459 cells, 30 m/s, 4 deg angle of attack: lift coefficient 0.307, drag coefficient 0.0655, lift/drag 4.7, pitching moment about the centre of gravity -0.036 (a first look only)"
+   ],
+   [
+    "File formats",
+    "SolidWorks parts and assembly (.SLDPRT, .SLDASM), STEP and STL in mm and in m, one-solid watertight exports for three poses, MP4 motion and showcase videos, PNG views"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-06 16:54, stage 1",
+    "what": "References collected (NASA TP-1538, a Lockheed Martin product card, the US Army FM 44-80 three-view drawing) and the fuselage built as a loft through 24 cross-sections, with the chin intake as its own part. The exported outline was within 0.08 mm of the Army drawing at 40 check points. 24 min 39 s."
+   },
+   {
+    "when": "2026-12-06 17:20, stage 2",
+    "what": "Wings with a NACA 64A204 airfoil, leading-edge flaps and flaperons as separate parts, and the wingtip launcher rails. The right side is a mirrored configuration of each left part. 18 min."
+   },
+   {
+    "when": "2026-12-06 17:38, stage 3",
+    "what": "Vertical fin with its base fairing, the rudder as its own part, two all-moving stabilators with 10 deg of anhedral, and two ventral fins. 17 min 31 s."
+   },
+   {
+    "when": "2026-12-06 17:58, stage 4",
+    "what": "Canopy cut from the fuselage skin, the F110 nozzle as a working mechanism (one sliding ring driving 12 petals and 12 seals) and the speed-brake booms. A usage-limit pause from 18:23 to 20:10 is not counted. 33 min 16 s of work."
+   },
+   {
+    "when": "2026-12-06 20:19, stage 5",
+    "what": "The plane mates of all seven control surfaces replaced by hinges with limit-angle mates, every surface swept through its travel with an interference check, two AIM-9 missiles added, and a pose tool written so the model can be posed by name. 40 min."
+   },
+   {
+    "when": "2026-12-06 21:01, stage 6",
+    "what": "Final check, exports, ten views, a comparison with the earlier F/A-18E build and a benchmark task. The model was declared complete without landing gear, and 14 open decisions were listed for the owner."
+   },
+   {
+    "when": "2026-12-07 01:10, stage 7",
+    "what": "The owner answered the open decisions. Small fixes followed: a pointed radome tip (length now exactly 15.03 m), the rudder hinge line moved so the rudder area is 1.08 m2, the rudder re-mated so it is fully defined, a sliver at a ventral fin root removed, 328 stray STL files moved aside. 13 min."
+   },
+   {
+    "when": "2026-12-07 01:39, stage 7b",
+    "what": "The owner pointed out that the tail surfaces were only held by mates, not physically attached. Stabilators were put on spindles in bores with a 0.05 mm running gap, and flaps, flaperons and rudder got hinge pins in bores. 49 min."
+   },
+   {
+    "when": "2026-12-07 01:23 and 03:18, stage 8",
+    "what": "First retractable landing gear: nine parts (a strut or leg, a wheel unit and a flush door per gear), wells cut into the fuselage, height on the gear 4.88 m. 1 h 12 min."
+   },
+   {
+    "when": "2026-12-07 04:16 to 05:03, stages C to G",
+    "what": "Panel lines (5 min), materials with mass and centre of gravity (3 min), one-solid exports and a coarse OpenFOAM test (5 min), three motion videos from 247 rendered frames (16 min), and a painted showcase with 12 photos and a 29 s video (14 min)."
+   },
+   {
+    "when": "2026-12-07 05:05 to 06:23",
+    "what": "The wheels of the first gear were found turned sideways in the saved model and in the first showcase photos. The limit mates were re-made with a signed angle, then a further wheel fix with down-lock mates was started and stopped on the owner's word."
+   },
+   {
+    "when": "2026-12-07 06:23, stage 8N",
+    "what": "The old gear was removed (its nine part files kept in a separate folder) and a new gear of 36 components built from the owner's reference drawings: strut, oleo, torque links, axle, hub, grooved tyre, a two-link drag brace, actuator and door for each leg. Photos, motion videos, exports and mass figures were re-made. 1 h 54 min."
+   },
+   {
+    "when": "2026-12-07 08:19, stage 7c",
+    "what": "The owner sent a screenshot showing the stabilators standing off the body. It turned out to show the model before stage 7b; the gap was re-measured at 0.0493 mm and nothing needed changing. 6 min."
+   }
+  ],
+  "failures": [
+   {
+    "what": "The first fuselage loft overshot the wing-root flange (half-width 14.72 mm instead of 14.32 mm) and dipped 0.2 mm below the belly at the bottom corners.",
+    "cause": "The guide curve along the flange tip overshot where the flange drops from 14.32 to 11.6 mm behind the wing, and the section splines sagged at the bottom corners.",
+    "fix": "Four more cross-section stations were added, the bottom-corner point moved, and the fuselage rebuilt from scratch: 23,777.4 mm3 against 23,773.9 mm3 by hand (+0.015 %). It worked.",
+    "source": "output/f16c/STATUS.md, output/f16c/build_times.json"
+   },
+   {
+    "what": "The 2 mm recess for the intake mouth broke through the top of the intake part and left a hole.",
+    "cause": "A blind cut from the raked lip face runs along that face's normal, so it travelled aft and upward at once.",
+    "fix": "Redone with the mouth top lower (y = -3.2 mm) and a 1.5 mm depth. It worked.",
+    "source": "output/f16c/build_times.json"
+   },
+   {
+    "what": "The US Air Force fact sheets could not be downloaded (HTTP 403), and the PDF library first tried (PyMuPDF) was not installed.",
+    "cause": "The sites refuse scripted clients; the library was missing.",
+    "fix": "Fact-sheet figures were taken from search snippets, and the NASA report was read with the pypdf scripts from the earlier F/A-18 build.",
+    "source": "output/f16c/build_times.json"
+   },
+   {
+    "what": "The leading-edge flap touched the fuselage and the wing tip, and a loose 1.37 mm3 sliver was left under the wing-root flange.",
+    "cause": "The flap picked up a sliver of the wing layer lying on the flange, and the bore in the wing that the flap nose turns in stopped short of the tip.",
+    "fix": "The flap was trimmed at z = 14.47 mm, the bore extended to the end, and the sliver deleted. Afterwards flap and flaperon touched nothing.",
+    "source": "output/f16c/STATUS.md, output/f16c/build_times.json"
+   },
+   {
+    "what": "The rudder touched the fin.",
+    "cause": "The same as the flap: the bore in the fin stopped short of the rudder's end cones.",
+    "fix": "Two extra cuts in the fin extended the bore. It worked.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The script that splits the canopy into glass and frame failed twice.",
+    "cause": "First a 'Memory is locked' error from a SolidWorks call made through late binding, then a cutting box placed at the wrong position, which gave an empty frame piece.",
+    "fix": "The call was rewritten and the box moved; the third run worked.",
+    "source": "output/f16c/STATUS.md, output/f16c/build_times.json"
+   },
+   {
+    "what": "The transition loft of the fixed nozzle came out at 98.7 mm3 against a hand estimate of 147.6 mm3.",
+    "cause": "It was lofted without guide curves, and the profiles alone did not hold the shape.",
+    "fix": "Deleted and lofted again with 4 guide curves: 147.7 mm3. It worked.",
+    "source": "output/f16c/build_times.json"
+   },
+   {
+    "what": "SolidWorks refused to mirror the loft feature of the speed-brake boom.",
+    "cause": "not recorded (a known refusal, noted in an earlier lesson)",
+    "fix": "The body itself was mirrored by a script instead.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "Inserting parts into the assembly failed for the leading-edge flap and later for the nozzle ring.",
+    "cause": "The SolidWorks insert call returns nothing when the part is not already loaded in memory.",
+    "fix": "The insert scripts now open each part silently first.",
+    "source": "output/f16c/build_times.json"
+   },
+   {
+    "what": "A SolidWorks Yes/No dialog that dismisses itself after 5 seconds interrupted tool calls in almost every stage.",
+    "cause": "SolidWorks shows the dialog after opening or closing certain documents.",
+    "fix": "Each time, the call was retried after waiting about 8 seconds; results were checked afterwards.",
+    "source": "output/f16c/build_times.json"
+   },
+   {
+    "what": "The rudder and right stabilator hinges came out over-defined, and the left stabilator was nudged by 0.006 deg.",
+    "cause": "A face-to-plane lock along the hinge axis fought the concentric pin by about 1e-6 rad.",
+    "fix": "The lock was redone with a single vertex on the plane. That left the rudder reading 'under-defined'; in stage 7 it was re-mated with identical reference axes and planes in both parts and became fully defined.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The leading-edge flap overlapped the wing by 0.0001 mm3 at 20 to 25 deg down.",
+    "cause": "Flap material inboard of the start of the bore swung outside the cut-out sector.",
+    "fix": "The bore in the wing was extended inboard. Both flaps then swept clean.",
+    "source": "output/f16c/STATUS.md, output/f16c/functional_check.md"
+   },
+   {
+    "what": "New reference planes and axes kept their default names, and the folder marker of the mirrored configuration was renamed instead (eight times).",
+    "cause": "A fault in Rumh's own reference tool in parts that hold a mirrored configuration.",
+    "fix": "The names were restored by a script.",
+    "source": "output/f16c/build_times.json"
+   },
+   {
+    "what": "Dragging the surfaces like a mouse to prove the travel limits gave inconsistent results: the stabilators did not move at all, the rudder stuck at +20 deg, one flap drag read 30 deg and a repeat stopped at 5 deg.",
+    "cause": "not recorded (the drag stalled at random places in the 46-part assembly)",
+    "fix": "The limits were proven from the limit mates instead (stops read from SolidWorks, values beyond them refused). The owner accepted this.",
+    "source": "output/f16c/functional_check.md"
+   },
+   {
+    "what": "The first complete model was 14.98 m long instead of 15.03 m (-0.33 %).",
+    "cause": "The nose ended in a 1.2 mm flat cap at x = 0.497 mm, not in a point.",
+    "fix": "A short pointed radome tip was added in stage 7: 150.30 mm = 15.03 m.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The rudder area was 1.17 m2 against 1.08 m2 published (+8 %).",
+    "cause": "The hinge line of the Army drawing had been kept.",
+    "fix": "On the owner's decision the hinge line was moved aft by 0.450 mm and the rudder rebuilt: exactly 1.08 m2.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "Interference Detection listed the fuselage and the right ventral fin overlapping by 0.0000 mm3.",
+    "cause": "The right ventral fin is a mirror image, so it met the mirror image of the fuselage, which is symmetric only to about 1e-6 mm.",
+    "fix": "The fuselage and its mirror image were both subtracted from the ventral fin. No interference remained.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "SolidWorks wrote 328 stray STL files, one per component, into the model folder.",
+    "cause": "Part STL exports were made while assembly documents were open.",
+    "fix": "On the owner's decision they were moved (not deleted) into their own folder.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The owner said the tail surfaces were not actually attached, only held by mates. The stabilator roots stood 0.12 to 0.16 mm off the fuselage.",
+    "cause": "The moving surfaces had been located by mates alone, with no pin or spindle joining them to the airframe.",
+    "fix": "Stage 7b: stabilators on spindles in bores with a 0.05 mm running gap; flaps, flaperons and rudder on hinge pins in bores. All were swept through full travel with no interference.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The pictures taken at the end of stage 7b were badly framed.",
+    "cause": "The zoom-to-box call used for framing.",
+    "fix": "A new framing helper puts a chosen model point at the picture centre at a chosen width; 16 new views were taken.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The first landing-gear wells were cut upward instead of downward.",
+    "cause": "not recorded",
+    "fix": "Found on the exported STL files, deleted and redone downward.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The open nose-gear door touched the side wall of its well (0.0069 mm3).",
+    "cause": "The straight hinge axis sits 0.045 mm under the skin at the door ends, but the skin sags about 0.02 mm mid-length, so the hinge corner swings 0.065 mm out.",
+    "fix": "The side wall was moved out 0.03 mm in a band at the skin.",
+    "source": "output/f16c/functional_check.md"
+   },
+   {
+    "what": "The main wheels clipped the main doors while retracting (0.5 to 1.7 mm3), and after the first fix the door hinge corner touched the skin (0.014 mm3).",
+    "cause": "Doors open only 30 deg stood in the wheels' path.",
+    "fix": "The doors now swing to 60 deg while the wheels pass, and two reliefs were cut above each main well.",
+    "source": "output/f16c/functional_check.md"
+   },
+   {
+    "what": "The wheels of the first gear turned sideways (by 90 deg) after a rebuild, a save or an interference check. The first set of showcase photos shows them like that.",
+    "cause": "The limit-angle mate of each wheel swivel has two solutions, and SolidWorks sometimes picked the mirror one. Finding this cost about 35 min.",
+    "fix": "First the pose script was made to check and repair every wheel after each step. When a plain save flipped them again, the three mates were re-made with a reference direction so the angle is signed and the mirror pose no longer satisfies the mate. Checked through a full retraction with no repair needed.",
+    "source": "output/f16c/STATUS.md, output/f16c/functional_check.md, output/f16c/build_comparison_extras.md"
+   },
+   {
+    "what": "A further wheel fix on the first gear (down-lock mates, re-shot photos, re-rendered motion frames) was stopped after an hour and the gear discarded.",
+    "cause": "The owner said to 'ditch the whole idea of fixing the wheels'. The project notes add that this gear had been built from a text description.",
+    "fix": "Stage 8N replaced it with a new 36-component gear built from reference drawings, with every tyre's axle measured after each step. The old part files were kept in a separate folder. This is also why reference-research tools were added to Rumh afterwards.",
+    "source": "output/f16c/STATUS.md, CLAUDE.md"
+   },
+   {
+    "what": "Rumh's panel-line tool refused the fuselage three times (no split line).",
+    "cause": "not recorded",
+    "fix": "The recipe from the F/A-18E build was run as a script instead; the right side needed one rerun.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "Saving the fuselage under a new name made the assembly point at the copy.",
+    "cause": "A save-as re-points open assemblies to the new file.",
+    "fix": "It was saved back over the original; the copy was moved aside. The fuselage instance has carried a different name since.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The first airflow run gave a wrong pitching-moment coefficient.",
+    "cause": "The moment reference point had been given in full-size metres in the file's own axes.",
+    "fix": "The run was repeated with the point at the gear-up centre of gravity (Cm -0.036).",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The left ventral fin would not unite with the fuselage for the one-solid export, and the united solid kept 7 tiny internal voids (0.002 to 0.010 mm3 each).",
+    "cause": "A sub-micron gap left by trimming the fin with the fuselage and its mirror image; the voids are the end gaps of pins and spindles.",
+    "fix": "The fin was moved 0.002 mm into the skin for the union. The voids remain in the solid; the outer-shell STL files used for airflow work drop them.",
+    "source": "output/f16c/simulation/README.md"
+   },
+   {
+    "what": "The first showcase photos showed the panel-line sketches as white lines, the greys looked too dark, and one video camera cut off the nose.",
+    "cause": "Sketches were left visible; lighting; framing.",
+    "fix": "Sketches were hidden and the set re-shot, the greys lightened once, and the camera re-framed.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "In the new gear, the main drag brace first folded into the well wall and then into the stowed tyre.",
+    "cause": "The position of the brace pivot on the strut.",
+    "fix": "The pivot was moved up to 23 % of the leg and the knee folds down and outboard; clear at 21 steps of the retraction.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "In the new gear, uniting two cylinders failed (error 547).",
+    "cause": "One cylinder was tangent to the other's end face.",
+    "fix": "The collar was moved.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "Newly inserted gear parts were frozen 55 to 96 mm away from their places. About 10 min lost.",
+    "cause": "The insert call places a part by the centre of its bounding box, and the lock mates then fixed the parts where they landed.",
+    "fix": "Locks deleted, parts set to their home position, locks re-made.",
+    "source": "output/f16c/STATUS.md, output/f16c/build_comparison_extras.md"
+   },
+   {
+    "what": "The new gear had 7 small overlaps between its own parts (0.0001 to 0.0011 mm3) with the gear up.",
+    "cause": "Brace links crossed when folded, the nose hub boss met the fork legs, the nose torque links sat in the collar, the main axle root touched the oleo arm, and the nose actuator rod passed through the trunnion pin when stowed.",
+    "fix": "Thinner brace bars, a shorter hub boss, moved torque links, a thinner axle root, a 0.9 mm crank and a hidden pocket in the intake. 13 parts were removed and rebuilt. Residual line contacts of 0.0001 to 0.0002 mm3 between gear parts were left.",
+    "source": "output/f16c/STATUS.md, output/f16c/functional_check.md"
+   },
+   {
+    "what": "Removing the 13 parts took 22 min, and SolidWorks became very slow (7.5 min for one mate script).",
+    "cause": "The removal script looked every mate up by name one at a time.",
+    "fix": "SolidWorks was saved, closed and reopened. Rumh's own restart tool failed in its save step with a TypeError, so a script saved and exited instead.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "Close-up photos of the new gear had to be framed twice.",
+    "cause": "The automatic crop of the photo script does not see white gear parts.",
+    "fix": "Close-ups now use the framing helper from stage 7b.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The new gear does not match the reference drawings in three places: main leg splay 38.5 deg against about 26 deg, the spacing of the main pivots, and the rake of the nose strut.",
+    "cause": "The wells, pivot bores and doors of the first gear were reused to work fast.",
+    "fix": "Not fixed; listed as still open. Matching them means new wells and doors.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "The owner sent a screenshot of the stabilators standing off the body after stage 7b had been reported done.",
+    "cause": "The screenshot file was written three minutes after stage 7b started, so it showed the model before the fix.",
+    "fix": "The current model was re-measured (root gap 0.0493 mm, spindles in contact) and photographed from the same angle. Nothing needed changing.",
+    "source": "output/f16c/STATUS.md"
+   },
+   {
+    "what": "No markings or decals; the fuselage is one grey.",
+    "cause": "Recorded as not practical through the SolidWorks programming interface at this scale.",
+    "fix": "Not done; listed as open.",
+    "source": "output/f16c/STATUS.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/f16c/01_showcase-front.jpg",
+    "caption": "The finished, painted model seen from the front and above: gold-tinted canopy, panel lines, a missile on each wingtip.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f16c/02_showcase-rear-nozzle.jpg",
+    "caption": "The finished model from behind, showing the nozzle petals, the stabilators and the ventral fins.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f16c/03_fuselage-design-vs-drawing.jpg",
+    "caption": "Stage 1 check: the model's guide curves (red) laid over the US Army three-view drawing in side and plan view; the magenta lines are the intake sections.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f16c/04_stage2-wings.jpg",
+    "caption": "After stage 2: bare fuselage with wings, flaps and wingtip rails, before tails, canopy and nozzle.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f16c/05_nozzle-open.jpg",
+    "caption": "Stage 4: the nozzle mechanism seen from behind in the open position, with its ring of petals and seals.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f16c/06_stabilator-spindle.jpg",
+    "caption": "Stage 7b: the spindle that carries the left stabilator, shown with the fuselage hidden. It was added after the owner said the tail was not physically attached.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f16c/07_failed-wheels-turned.jpg",
+    "caption": "Failed state: a photo from the first showcase set, with the wheels of the first landing gear turned sideways instead of standing upright.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/f16c/08_first-gear-discarded.jpg",
+    "caption": "The first landing gear after its wheel fix, seen from straight ahead: wheels upright, but each leg is a single bare strut. This gear was discarded and replaced.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/f16c/09_new-gear-landing.jpg",
+    "caption": "The model standing on the new landing gear (stage 8N) in the landing pose.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f16c/10_new-main-gear-detail.jpg",
+    "caption": "Detail of the new left main gear from below: grooved tyre, hub with bolt bosses, strut, brace and links.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/f16c/STATUS.md",
+   "output/f16c/build_times.json",
+   "output/f16c/build_comparison.md",
+   "output/f16c/build_comparison_extras.md",
+   "output/f16c/functional_check.md",
+   "output/f16c/references.md",
+   "output/f16c/simulation/README.md",
+   "output/f16c/materials/materials_report.md",
+   "output/f16c/showcase/f16c_facts.txt",
+   "output/cfd/f16c_neutral_coarse_cg",
+   "HANDOFF.md"
+  ]
+ },
+ {
+  "id": "f14d",
+  "title": "F-14D Tomcat",
+  "kind": "aircraft",
+  "status": "paused",
+  "dates": "2026-12-09 to 2026-12-10",
+  "summary": "A 1:100 SolidWorks assembly of the US Navy Grumman F-14D Super Tomcat with working variable-sweep wings (20 to 75 degrees), 30 hinged control surfaces, two opening engine nozzles, retractable landing gear with doors, missiles and drop tanks. Rumh built it on 9 and 10 December 2026 from a scanned F-14A magazine drawing set, 40 public photos and published dimensions, lofting the skins in FreeCAD and building the parts and assembly in SolidWorks. The owner rejected the first airframe as bumpy and then as too deep under the cockpit, which led to four redo rounds of the fuselage, wings and tail. The build then got its landing gear, materials, a coarse airflow simulation, partial paint, a motion study and ten showcase photos, and was paused at the owner's request before the showcase video and the final check stage.",
+  "facts": [
+   [
+    "Programs",
+    "SolidWorks 2024 (parts, assembly, mates, photos); FreeCAD run without a window (lofted skins, boolean and clearance checks); OpenFOAM v2606 (airflow run)"
+   ],
+   [
+    "Scale and overall size",
+    "1:100 (1 model mm = 0.1 m full size). Length 19.100 m vs 19.10 m published. Span 19.490 m at 20 deg sweep (published 19.54 m, -0.26 %), 11.689 m at 68 deg (11.65 m, +0.33 %), 10.183 m at 75 deg (10.15 m, +0.33 %)"
+   ],
+   [
+    "Other size checks",
+    "Wing reference area 52.47 m2 vs 52.5 m2 published (-0.07 %); stabilator span 9.970 m; fin tips 3.247 m apart (published 3.25 m); wheelbase 7.016 m vs 7.02 m (-0.06 %); main-wheel track 5.00 m vs 5.00 m. Height on the gear was not recorded as a final check"
+   ],
+   [
+    "Assembly",
+    "141 components and 371 mates (the constraints that hold parts together), 0 mate errors; 73 part files"
+   ],
+   [
+    "Moving parts",
+    "Wing sweep 20 to 75 deg on two pivots; 30 hinged parts with travel limits (slats, flaps, spoilers, stabilators, rudders, intake ramps, canopy, speed brakes); two nozzles of 1 ring + 12 petals + 12 seals each; 36 landing-gear parts and 6 doors on 22 limited joints"
+   ],
+   [
+    "Fuselage volume (model)",
+    "64 234 mm3 in the first version; 57 956.1 mm3 after the last surface redo; 55 606.55 mm3 after the gear wells and clearance cuts"
+   ],
+   [
+    "Mass and balance",
+    "190.46 g as a solid-filled 1:100 model; centre of gravity at 22.1 % of the mean aerodynamic chord with the gear down (21.9 % gear up)"
+   ],
+   [
+    "Stages",
+    "Planned stages 0 to 8; reached stage 7 (extras). Six redo rounds: two found by Rumh's own drawing comparisons, two after the owner's reviews and two after supervisor reviews"
+   ],
+   [
+    "Working time",
+    "Stages 0 to 5: 754 min (389 build + 365 rework). Stage 6 landing gear: 317 min (200 build + 117 rework). Stage 7 was not totalled in the records"
+   ],
+   [
+    "Simulations",
+    "One coarse airflow run (OpenFOAM, 30 m/s, 4 deg angle of attack, wings at 20 deg, gear up, 245 625 cells): CL 0.459, CD 0.0848, L/D 5.4. A motion study of 91 posed frames in three sequences. No stress analysis is recorded"
+   ],
+   [
+    "Shape checks at the end",
+    "Side-on photo: nose top line within 0.006 m. Final drawing comparisons, largest difference per view: 0.236 m side, 0.392 m top, 0.173 m front (each traced to a known drawing or tracing issue, see the failures list)"
+   ],
+   [
+    "File formats",
+    "SolidWorks parts and assembly (SLDPRT, SLDASM), STEP (assembly 118.7 MB at the 01:45 save), STL, 3840 x 2160 PNG photos, MP4 motion videos"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-09 01:05 to 01:07, stage 0",
+    "what": "Check that the previous jet (the Typhoon) was fully wrapped up; nothing was left to finish."
+   },
+   {
+    "when": "01:07 to 01:40 and 07:05 to 07:15, stage 1 references",
+    "what": "A scanned 1:72 magazine drawing set of the F-14A was calibrated on the 19.10 m length, with 11 cross-sections, 40 photos and published data collected into a master dimension table. The owner paused the work from 01:40 to 07:05; a reference supplement (26 F-14D photos, a four-view drawing, station data) was prepared during the pause."
+   },
+   {
+    "when": "07:16 to 08:18, stage 1b fuselage",
+    "what": "Fuselage with the fixed wing gloves, flat centre body, two engine nacelles, tail fairing, twin chin pod and box air intakes with two moving ramps per side, lofted in FreeCAD and imported into SolidWorks as one solid of 64 234 mm3. About 15 FreeCAD rebuilds were needed before the body and glove could be joined."
+   },
+   {
+    "when": "08:20 to 09:02, stage 2 wings",
+    "what": "Variable-sweep outer wings with slats, flaps, an auxiliary flap and four spoilers per side, wing pivots limited to 20 to 75 deg, and slots cut into the gloves so the wings can swing without touching. Spans at 20, 68 and 75 deg were all within 1 % of the published values."
+   },
+   {
+    "when": "09:05 to 09:19, redo R2",
+    "what": "Rumh's own side-view comparison showed the hump on the back over the wing box was missing (0.249 m off). A hump was added and the difference fell to 0.070 m."
+   },
+   {
+    "when": "09:21 to 09:43, stage 3 tails",
+    "what": "Twin outward-leaning fins with rudders, all-moving stabilators on spindles and two ventral fins. Length 19.100 m, fin top 3.192 m, stabilator span 9.970 m."
+   },
+   {
+    "when": "09:45 to 11:38, stage 4 canopy, nozzles, speed brakes",
+    "what": "Glass canopy and windscreen, two working engine nozzles and upper and lower speed brakes: 90 components, 267 mates, 0 errors. 66 of the 113 minutes were spent waiting for one slow script that mated the left nozzle."
+   },
+   {
+    "when": "11:40 to 12:23, redo R4",
+    "what": "The nozzle comparison showed the engines sat too close together. Engine, nacelle and nozzle centres were moved from 1.31 m to 1.42 m either side of the centre line, and the nacelles, tail fairing, speed brakes and ventral fin roots were re-cut."
+   },
+   {
+    "when": "12:05, owner's review",
+    "what": "The owner rejected the model: fuselage and nose bumpy, wings not straight, 'It doesn't look like the one in real life'. It was logged as a failed analysis."
+   },
+   {
+    "when": "12:24 to 13:28, redo R5",
+    "what": "A surface audit with shaded and zebra-stripe close-ups found 10 defects. Fuselage, nose, wings and stabilators were rebuilt from straight lines, real airfoil sections and a few smooth sections, and swapped into the assembly."
+   },
+   {
+    "when": "13:30 to 14:11, redo R5c",
+    "what": "Second owner correction: the forward fuselage was too deep because the open nose-gear doors on the parked-aircraft drawing had been traced as skin. The fuselage was rebuilt from scratch on closed-skin lines; the belly at the front cockpit moved from -0.735 m to -0.425 m."
+   },
+   {
+    "when": "14:12 to 14:20",
+    "what": "Stage 5 was started and stopped after 8 minutes by a supervisor review of the new fuselage, which found it still not smooth. The session was then cut by a usage limit until 14:31."
+   },
+   {
+    "when": "14:31 to 17:05, redo R5d",
+    "what": "The fuselage became one single loft from the nose tip to 17.2 m behind it, the nose top line was matched to a side-on photo, and the canopy and windscreen were turned 1.3 deg nose-down and trimmed to the new body."
+   },
+   {
+    "when": "17:00 to 17:50, redo R5e",
+    "what": "A second supervisor review said the area under the glove 'looks broken'. Most of it was a fault of the picture renderer; the real fault, stair-stepped wing-slot outlines, was replaced by smooth curves."
+   },
+   {
+    "when": "17:50 to 19:27, stage 5 hinges, limits, stores",
+    "what": "30 hinged parts got hinge and travel-limit mates, clashes found at extreme poses were cut away, a pose tool was written, and missiles, pylons and drop tanks were added: 99 components, 278 mates, 0 errors."
+   },
+   {
+    "when": "19:31 to 00:16 and 00:30 to 01:11, stage 6 landing gear",
+    "what": "36 gear parts, 6 flush doors, wells and a retraction sequence. The first main-door design failed its own clash check and was replaced; SolidWorks hung and was force-restarted three times; two Phoenix missiles were removed and the tanks moved to clear the doors. The session was cut by a usage limit at 00:16 and resumed at 00:30."
+   },
+   {
+    "when": "2026-12-10 01:11 to 02:50, stage 7 first part",
+    "what": "Flap cove smoothed, materials assigned, mass and balance computed, a one-piece export made for a coarse OpenFOAM airflow run, and floating missiles seated on their rails."
+   },
+   {
+    "when": "02:52 to 03:24, panel lines and paint",
+    "what": "The panel-line script ran past its 360 s limit and only the radome joint line was made. The US Navy grey paint was then applied without the upper/lower boundary line, so the whole fuselage is light grey with a black radome."
+   },
+   {
+    "when": "03:27 to 04:49, motion study and final comparisons",
+    "what": "Three motion sequences (take-off, control check, landing and parking) were rendered as 91 frames and cut into videos, while drawing and photo comparisons for the final stage were computed offline."
+   },
+   {
+    "when": "04:50 to 05:07, showcase and pause",
+    "what": "Ten 3840 x 2160 photos and two 48-frame turntables were rendered. At 05:07 the owner asked to save and pause everything; the showcase video and stage 8 (final checks and documents) were left open."
+   }
+  ],
+  "failures": [
+   {
+    "what": "The owner rejected the airframe at 12:05 after stages 1b to 4: fuselage and nose bumpy, wings and body lines not straight, 'It looks wanky... It doesn't look like the one in real life'. It was logged as a failed analysis.",
+    "cause": "The only shape check was a silhouette comparison with the drawing (aim under 0.1 m), which cannot see ripples between sections. Every section was traced from scanned magazine drawings and the lofts were forced through every noisy traced point; separate bodies were fused where one smooth surface was needed; no curvature, zebra-stripe or close-up check against photos was ever made.",
+    "fix": "Redo R5 (64 min): a surface audit listed 10 defects, then fuselage, nose, wings and stabilators were rebuilt from straight lines, real airfoils and a few smooth sections. A new rule requires curvature plots, zebra renders and photo close-ups before any stage is called done. Two more review rounds were still needed (see below).",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Wing and stabilator outlines were wavy: the wing tip was a long traced curve that looked like a bent leading edge, and the stabilator had an S-shaped leading edge and a bumpy tip.",
+    "cause": "Planform outlines were traced from the drawing and the wing was a smooth loft through 12 sections with kinks, instead of straight lines between known corner points.",
+    "fix": "In redo R5 the wings, flaps, slats, spoilers and stabilators were rebuilt with straight leading edges, trailing edges and hinge lines and NACA 64A airfoil sections, then swapped into the assembly with all 267 mates intact.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Second owner correction at 13:30: the forward fuselage was too deep and too wide under the cockpit. The belly was drawn 0.70 to 0.74 m below the nose datum where the real closed skin is about 0.42 m below it.",
+    "cause": "The reference drawing shows a parked aircraft with the nose-gear doors hanging open and the boarding ladder out. The lowest dark line of the side view (the edge of the open doors) was traced as the fuselage bottom, and the first redo smoothed that wrong data instead of questioning it.",
+    "fix": "Redo R5c (40 min): every open or hanging item in every view was marked and excluded, and the fuselage was rebuilt from scratch on closed-skin lines. The belly at the front cockpit went from -0.735 m to -0.425 m and 1 904 mm3 of false volume was removed; an in-flight photo then matched the belly within 0.11 m.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "A supervisor review at 14:20 found the rebuilt fuselage still not smooth: islands in the zebra stripes on the nose, a visible seam 6.4 m behind the nose, jagged sliver faces under the glove, and a nose top line that sat above the photo.",
+    "cause": "The smoothing curves themselves wiggled; the body was still two lofts meeting at a flat step face of 0.48 mm2; part of the glove hung in front of the intake mouth and left slivers; and the photo used for checking had been fitted with a mark that depended on the model itself. The magazine side view also turned out 0.1 to 0.17 m too tall over the nose.",
+    "fix": "Redo R5d (154 min): one single loft through 63 sections from the nose tip to 17.2 m behind it, the glove growing out of the body side as a plate, and the top line set from a square side-on photo. The top line error fell from up to +0.13 m to within 0.006 m and the seam disappeared.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "During redo R5d the first single-loft body had a 0.4 m vertical wrinkle where the glove starts.",
+    "cause": "The matching points of neighbouring sections were placed by fraction of the outline length, so they slid around the section from one station to the next.",
+    "fix": "The points were anchored by normalised height instead; the wrinkle went away. Recorded as a lesson.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "After redo R5d the cockpit sill is still 0.1 to 0.2 m higher than the side-on photo shows, and the canopy outline no longer matches the drawing as well (0.057 m became 0.136 m).",
+    "cause": "The canopy from stage 4 is a rigid part shaped to the too-tall drawing; turning it 1.3 deg nose-down could not fully follow the photo.",
+    "fix": "Not fixed: a new canopy shaped to the photo would be needed. Listed as an open decision.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "A second supervisor review said the area under the glove, from the intake mouth back along the wing slot, 'looks broken': flat triangles, a triangle fan, a floating flat sheet and jagged slivers.",
+    "cause": "Two causes. Most of it was the evidence renderer, which sorted whole triangles by depth and coloured each one flat, so large flat faces were drawn over nearer geometry. The real defect was that the wing-slot cutters and the fairing lids over them had stair-stepped outlines (0.025 m steps) taken from a pixel grid.",
+    "fix": "Redo R5e (50 min, 10 min over its time box): a new renderer with a proper depth buffer and smooth shading, and slot and lid outlines rebuilt as smooth curves. The fuselage went from 361 to 261 faces. A narrow crease face, a small dimple ahead of the intake lip and a slightly feathered lid edge were left.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The stage-2 side-view comparison showed the model's back 0.249 m lower than the drawing over the wing box.",
+    "cause": "The first fuselage had no dorsal hump over the wing carry-through; two independent drawings both show one.",
+    "fix": "Redo R2 (14 min): a hump was lofted and fused on; the difference fell to 0.070 m. This fused patch was later criticised in the surface audit as an S-shaped ripple and was replaced in redo R5 by a hump built into the main loft.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The engines, nacelles and nozzles were placed 1.31 m either side of the centre line, 0.11 m too far inboard; the stage-4 nozzle comparison was 0.18 m off in side view and 0.47 m in top view.",
+    "cause": "Stage 1 took the spacing from one rear photo using an assumed fin-tip spacing that the same photo contradicts; no published number for the engine spacing was found.",
+    "fix": "Redo R4 (43 min): three drawing sections, a second four-view drawing and a re-check of the photo gave 1.42 m (+-0.04 m). Nacelles, tail fairing, speed brakes and ventral fin roots were re-cut and the nozzles moved. The shift later showed up as a kink in the nacelle outline, listed in the redo R5 surface audit.",
+    "source": "output/f14d/work/r4_engine_spacing.md"
+   },
+   {
+    "what": "All heights measured on the side and front drawings in stage 1 were 0.158 m too high (for example the fin top was first read as 3.35 m instead of 3.19 m).",
+    "cause": "The origin of the side view had been set at the foot of a dimension line 0.158 m below the radome tip instead of on the tip itself.",
+    "fix": "The origin of both views was moved up 26 pixels in stage 1b, the old calibration file was kept, and dimension lines and ground lines were masked so only the aircraft is traced.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Several reference figures were wrong, in conflict or missing: the first data sheet put the wing pivot about 9.2 m from the nose (real value about 11.05 m); one source gave the stabilator span as 10.27 m against 9.97 m; nozzle exit diameter, engine spacing, intake ramp angles and centre-of-gravity limits were not found in any public source; two photos were indexed with the wrong viewing side.",
+    "cause": "No official dimensioned F-14D drawing was found online, and the main shape source is an F-14A drawing (different chin pod, nozzles and glove vanes).",
+    "fix": "The pivot was corrected from a station diagram, the stabilator span was settled at 9.97 m on two photos, and the missing values were entered as marked estimates. The photo labels were corrected by camera fitting during the final comparisons.",
+    "source": "output/f14d/reference/supplement/supplement.md"
+   },
+   {
+    "what": "The first fuselage loft rang: one loft through the step behind the cockpit produced bumps of 0.3 to 0.5 m on the spine further aft, and a low-order setting bulged the glove edge by 0.16 m.",
+    "cause": "A single smooth loft was forced through an abrupt step in the sections.",
+    "fix": "Split into a forward loft and a separate upper-body loft with different settings. This two-loft junction was itself criticised later and replaced by one loft in redo R5d.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Joining the fuselage core and the wing glove failed for every shape tweak: FreeCAD produced an invalid solid and SolidWorks silently left the glove out. About 15 FreeCAD rebuilds and 25 minutes were lost.",
+    "cause": "Solid-to-solid joins of nearly touching lofted surfaces are fragile; three other spots had faces that grazed or coincided.",
+    "fix": "The two shapes were merged as 2D outlines at each station and lofted as one surface, so no solid join is needed; the grazing faces were moved apart by at least 0.02 m.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Three import and cleanup steps damaged the fuselage in stage 1b: a FreeCAD cleanup command inflated the body from 67.7k to 100k mm3; SolidWorks' combine command silently dropped the main body; and loading a STEP file with the same name as the open part inserted it into the part with duplicate bodies.",
+    "cause": "Tool behaviour that was not known beforehand.",
+    "fix": "The cleanup command was not used on the final body, the combine was called with every body as a tool and no main body, and the transfer files were renamed.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The tail fairing between the engines folded on itself when it was part of the main body loft, and as a separate loft it left a 0.07 m step on top of the fuselage 17.2 m behind the nose.",
+    "cause": "The fairing shape changes too fast for the body loft; the separate loft did not blend into the body.",
+    "fix": "It was given its own loft in stage 1b; the step stayed through stage 4 (the speed brakes were built as stepped plates to follow it) and was listed among the 10 defects that the redo R5 rebuild addressed.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "In stage 2 SolidWorks showed a 'critically low memory' dialog, and a FreeCAD job that fused 23 rotated copies of the wing root ran for more than 300 s.",
+    "cause": "Six FreeCAD workers ran in parallel at about 3 GB each while SolidWorks was open.",
+    "fix": "The workers were stopped and the dialog answered No. The swept volume of the wing was computed as a height map instead (3 s, then 45 s in FreeCAD).",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The wing-slot cutter was first placed in the wrong spot (overlaps of 7 to 16 mm3), and a finely sampled cutter surface made the fuselage STEP file 54 MB.",
+    "cause": "The x and z coordinates of the outline were swapped; the surface grid was 0.05 m.",
+    "fix": "Coordinates corrected (overlap then 0.000) and the grid coarsened to 0.10 m with a wider safety margin, giving an 8.2 MB file.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The drawing's wing at 68 deg sweep is not its own 20 deg wing turned about the published pivot (leading edge 0.09 to 0.15 m outboard, tip 0.15 m higher), and its trailing edge lies up to 0.19 m further aft than the published wing geometry.",
+    "cause": "Inconsistency inside the reference drawing; a first 0.19 m reading at the trailing edge was also partly a tracing artefact along a dashed line.",
+    "fix": "Not changed: published span, area and pivot win over the drawing. The final comparison still shows 0.185 m in top view and 0.173 m in front view at the wing.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Several tail lofts failed in stage 3: closed airfoil outlines gave invalid solids and garbage cuts, tilted sections did not close, a fin fused to its fairing before cutting was invalid, the ventral fin ran 1.5 m too far aft under the nacelle, and the stabilator overshot its corner by 0.033 m.",
+    "cause": "Closed curves treated as one spline, coordinates rounded off their tilted planes, wrong order of fuse and cut, and extrapolated sections.",
+    "fix": "Open curves with a short closing line, points projected back onto their planes, cut first then fuse, sections clamped and the stabilator clipped at 19.10 m. All parts then checked clean.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The side-view comparison reports 0.236 m at the ventral fin from stage 3 to the final table, and an early comparison run was 1.95 m off sideways.",
+    "cause": "The automatic trace of the drawing lost the fin's straight lower edge and followed an inner curve; the 1.95 m offset came from centring an asymmetric pose (one wing at 20 deg, one at 68 deg).",
+    "fix": "A separate check against the drawn lines gives 0.064 m, confirmed by a photo; the comparison was re-run without centring. The 0.236 m figure remains in the table as a known artefact.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Mating the left engine nozzle (1 ring, 12 petals, 12 seals) took 66 minutes, with each mate taking 40 to 60 s and getting slower.",
+    "cause": "With 90 components and the wing-sweep limit mates active, every new mate triggered two full solves of the assembly.",
+    "fix": "A fast script (no rebuild per mate, screen updates off, finished pieces and limit mates suspended while mating) did the right nozzle in 2 minutes with 0 errors and was reused for the 29 hinges of stage 5 (185 s).",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The canopy swung into the spine from 1 deg of opening when hinged at the recommended point, and with the hinge moved the open canopy stands 0.58 m higher at the front than on a photo of the real aircraft.",
+    "cause": "The real canopy turns about a point at its rear bottom and dips into a well in the spine; the model has no such well.",
+    "fix": "The hinge was moved to the rear top so the canopy opens cleanly from 0 to 30 deg. The height difference when open is listed as an open decision, not fixed.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Speed-brake construction failed several ways: FreeCAD cuts on the whole fuselage returned empty or invalid shapes, one trim returned a 42 mm3 garbage solid, tiny fuselage slivers (0.0002 to 0.0013 mm3) clashed with the panels, and the lower panels swung into the recess wall at 45 to 60 deg.",
+    "cause": "Fragile whole-body cuts, nearly coincident panel and recess surfaces, and a hinge line placed at mid-height of the panel's front edge.",
+    "fix": "The cut was done in SolidWorks on a local crop, a second cut removed the slivers, and the lower hinge was moved to the lowest front-edge point. A graze of 0.0001 to 0.0003 mm3 of the upper brake at 15 to 30 deg was noted; a fix is not recorded.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Paths were mangled in generated scripts, in exports and in the records: two STL exports went to a mangled path, generated scripts had broken headers, the status file contains form-feed characters in three path names, and the original F-14 request file had its status path mangled the same way.",
+    "cause": "Backslash sequences in generated text were read as escape codes (a backslash followed by 'f' becomes a form feed); shell here-documents also collapsed double backslashes.",
+    "fix": "Generator scripts were written with the editor instead of the shell and the failed exports were repeated. The characters in the status file were not cleaned up.",
+    "source": "HANDOFF.md"
+   },
+   {
+    "what": "Sessions were cut or restarted several times: a restart around 12:26 found the assembly unsaved, the redo R5 notes had to be reconstructed from files and logs (the wings had been left at 55 and 48 deg), a usage limit cut the work at 14:20 and again at 00:16, and the landing-gear section of the status file was never written by the session that did the work.",
+    "cause": "Usage limits and session restarts; the exact reason for the 12:26 and 16:59 restarts is not recorded.",
+    "fix": "The assembly was saved after the restart, the wings were reset, and the missing accounts were reconstructed afterwards from the tool-call log and work files.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "In stage 5 the right-wing control surfaces first moved the wrong way (trailing edge up for a positive command), and the first hinge run stopped half way and left 8 duplicate limit mates.",
+    "cause": "Hinge directions mirror with a sign flip for spanwise hinge lines; an identity check in the script was too tight.",
+    "fix": "Found by the pose tool's test-point check; the surfaces were re-mated and the duplicates deleted.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "At extreme poses parts ran into each other: auxiliary flaps into the glove (7.4 mm3 each), flaps into spoilers (0.05 to 2.2 mm3), intake ramps into the intake roof, and the stabilators into the swept wings (up to 7.7 mm3 at 75 deg sweep).",
+    "cause": "Flap and ramp noses were not round about their hinge lines, and at high sweep the wing tips lie over the stabilators.",
+    "fix": "Flap and ramp noses were trimmed to cylinders about their hinges, the spoilers grooved and a clearance cut made in the fuselage. The pose tool now limits stabilator travel to -21..+12 deg aft of 60 deg sweep and -10..+10 deg in oversweep.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The pose tool reported false errors of 2 to 4 deg for wing surfaces at 75 deg sweep, and FreeCAD cuts on parts exported from SolidWorks came back unchanged or as garbage.",
+    "cause": "Surface angles were measured in assembly axes although the surfaces ride on the swept wing; the exported flap and spoiler shapes did not survive FreeCAD's boolean operations.",
+    "fix": "Each part is now measured relative to the part it is hinged on; FreeCAD only makes simple cutters and SolidWorks does the cuts.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The first main-gear door (one flush door per side) could never work: with the gear down it cut into the tyre (1.45 mm3), hub, strut and fuselage, and no opening angle cleared both the moving gear and the drop tank. About 2 hours of build (door, wells, 87 mates) had been done before this was found.",
+    "cause": "The door's opening angle was checked against the gear travel only after the door was cut and the wells dug. Four alternatives tried offline (door carried by the strut, offset hinge, longer door, new gear geometry) also failed.",
+    "fix": "Design 2: a bay door plus a separate slot door for the strut per side, with two fixed skin fills; the old doors were deleted. Lesson recorded: map door angle against gear travel with the real door shape before cutting anything.",
+    "source": "output/f14d/work/s6/stage6_history.txt"
+   },
+   {
+    "what": "The two AIM-54C Phoenix missiles added in stage 5 had to be deleted and both drop tanks with their pylons moved inboard (1.30 m to 1.05 m from the centre line).",
+    "cause": "Stores were placed without the gear in mind: the bay door sweeps through the missile at 10 to 45 deg, the main wheel touches it at 80 % retraction, and the door hit the tank at 120 deg (1.86 mm3 each side).",
+    "fix": "Missiles removed, tanks and pylons moved and re-locked; the sequence then ran clean. The benchmark task file still lists the AIM-54s.",
+    "source": "output/f14d/work/s6/stage6_history.txt"
+   },
+   {
+    "what": "Cutting the landing-gear wells hung SolidWorks: 4 script timeouts and 3 forced restarts (21:07, 21:31, 21:44) with unsaved work lost, about 54 minutes of waiting. FreeCAD's attempt to fuse 245 cylinders gave invalid solids, and simple box-shaped wells broke through the skin.",
+    "cause": "A subtract with hundreds of tool bodies on the heavy fuselage is too much for the feature-based combine command.",
+    "fix": "The cuts were done with SolidWorks' low-level modeler on a copy of the body, with duplicate tools removed and touching tools nudged apart, then swapped in once: 339 operations in 882 s, none skipped.",
+    "source": "output/f14d/work/s6/stage6_history.txt"
+   },
+   {
+    "what": "After a script timed out, the next SolidWorks calls were refused as 'busy' (22:02 and 22:21), and failed door scripts left scratch parts open that had to be closed five times.",
+    "cause": "A timed-out script keeps running inside SolidWorks; in the door script a keep-inside cut failed twice and the hinge pins would not join the door in 5 runs.",
+    "fix": "Rumh waited for the background script to end and closed the scratch documents; the door script was reworked until it passed.",
+    "source": "output/f14d/work/s6/stage6_history.txt"
+   },
+   {
+    "what": "In two runs of the door script the fuselage part was left with no body at all (volume change -55 622.6 mm3), and one left-side cut returned an error that was not followed up.",
+    "cause": "The script deleted the old body before checking that the new one had been created.",
+    "fix": "A later run at 23:46 completed the swap. Lesson recorded: insert and check the new body before deleting the old one.",
+    "source": "output/f14d/work/s6/stage6_history.txt"
+   },
+   {
+    "what": "After the resume, with the gear down the slot doors still overlapped the skin (left 0.50 mm3, right 0.29 mm3); every cut of the fuselage by the left slot door failed, and trimming the right slot door crashed SolidWorks twice.",
+    "cause": "The first relief cut stopped short of the doors' full-open angles; nearly coincident faces left by earlier cuts made later cuts fail.",
+    "fix": "Relief cuts at the full-open angles, the left slot door itself trimmed, and the right door made as an exact mirror of the trimmed left one. Nothing was lost in the crashes because every part had been saved. Gear down, gear up and the sequence then showed only tiny pin-fit contacts.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "Cosmetic and housekeeping leftovers from the landing gear: the main wells are a faceted shell of 322 cylinders, small notches run along the bay-door hinge lines, the gear pose script carries comments copied from other jets, and the nose-axle reference point from stage 1 (y -15.9 model mm) is not the height the gear actually uses (y -14.11 model mm).",
+    "cause": "Time; the wells were cut as a swept envelope and the relief in 4 deg steps.",
+    "fix": "Not fixed; listed as known items (visible only with the doors open or from below).",
+    "source": "output/f14d/work/s6/stage6_history.txt"
+   },
+   {
+    "what": "The cove behind the auxiliary flap had a saw-tooth edge (teeth of about 0.05 m full size), and two attempts to smooth it with many fine cuts mostly failed with a modeler error; a normal extruded cut from the same sketch was refused.",
+    "cause": "The cove had been cut with 14 turned copies of the flap; new cutters lay exactly on faces left by those copies.",
+    "fix": "Third attempt: the exact swept outline of the flap was computed offline, grown by 0.024 mm and cut once per side (10.83 mm3 removed). The teeth are gone.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The one-piece export for the airflow run hung: the script that unites all parts was still in its second pass after 30 minutes and SolidWorks was force-restarted at 02:28 (33 minutes lost; the material assignment had to be re-applied).",
+    "cause": "Every union with the stage-6 fuselage, which has thousands of well, door and relief faces, is slow.",
+    "fix": "A second recipe used the clean pre-gear fuselage with a 4-minute time box: 23 parts were united and 37 stayed as separate touching solids, so the 'one solid' is really an airframe plus 37 closed bodies. 62 holes in the mesh were closed; 703 edges where bodies touch remain non-manifold.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The airflow result is only a rough indication: wall cell sizes (y+) range from 12 to 9 690, some cells are skewed above 4 and the mesh check failed one test.",
+    "cause": "Coarse mesh of 245 625 cells on a body made of touching solids.",
+    "fix": "Not fixed; the record states that skin friction is not trustworthy. Details are in the separate CFD entry (run folder 'f14d_neutral_coarse').",
+    "source": "output/cfd/f14d_neutral_coarse/status.json"
+   },
+   {
+    "what": "A contact check found that the two AIM-9 and two AIM-7 missiles were floating: the AIM-9s sat 0.0032 mm below their rails and the AIM-7s had line contact only. Renaming the store mates in stage 5 had also not taken effect.",
+    "cause": "Stores were placed by coordinates without a contact check.",
+    "fix": "The four missiles were moved 0.0052 mm and 0.002 mm into their rails and re-locked with named mates; every store now touches its pylon and the pylons touch the fuselage.",
+    "source": "output/f14d/STATUS.md"
+   },
+   {
+    "what": "The panel-line script did not finish within its 360 s limit and only the first of eight line groups (the radome joint ring, 233.7 s) was made. Two forced-restart calls then failed with a 'tuple object is not callable' error while saving.",
+    "cause": "One split line on the 1 885-face fuselage took almost four minutes; the cause of the restart error is not recorded.",
+    "fix": "SolidWorks became responsive again and the part was saved. The other seven groups (anti-glare panel, gun bay, probe and avionics doors, spine and engine panels, and the paint boundary) were not run again before the pause.",
+    "source": "logs/tool_calls.log"
+   },
+   {
+    "what": "The US Navy two-grey paint is incomplete: on the fuselage 1 668 faces are light grey, 7 black (radome) and 211 white (intake ducts, nose well) and none dark grey, so the fuselage top is light while wings and fins are dark. All six gear doors were painted one colour instead of grey outside and white inside.",
+    "cause": "The boundary line between upper and lower colour was never cut (see the panel-line failure), and the paint script found no usable door faces at part level (its log shows 0 outer and 0 inner faces for every door), so it fell back to whole-component colour.",
+    "fix": "Not fixed before the pause; the showcase photos show this state. The pause note lists a paint check as part of the remaining work.",
+    "source": "output/f14d/panels/tps_log.json"
+   },
+   {
+    "what": "The fuselage volume read 55 597.22 mm3 after the radome joint line was added, against 55 606.55 mm3 before, although a split line should remove no material.",
+    "cause": "not recorded",
+    "fix": "not recorded",
+    "source": "logs/tool_calls.log"
+   },
+   {
+    "what": "The motion study was far slower than planned: the first frame took 97.8 s and later ones about 41 s, so the planned 260 frames would have taken about 3 hours. The first take-off frames were also framed wrongly and were re-rendered twice (kept in folders named '_old_small' and '_old_boxframing').",
+    "cause": "Every frame is fully posed and checked (all surfaces measured, 371 mates). The fixed view box did not frame the jet as intended.",
+    "fix": "Every third frame was kept (91 frames: 23, 34 and 34) and the camera was changed to zoom-to-fit with a 1.24 zoom. All frames report 0 problems. Parts of the take-off and landing sequences were rendered a second time at 04:34 to 04:47; the reason is not recorded.",
+    "source": "output/f14d/motion/f14d_m01_subsample.py"
+   },
+   {
+    "what": "The pose tool has a known gap: a gear-only command can let surfaces that are held only by limit mates drift when the assembly re-solves.",
+    "cause": "On a gear move the tool wrote back only the surfaces it was asked for.",
+    "fix": "The motion frames avoid it by asking for every surface in every frame. The status file says the tool was changed to write back unasked surfaces, but that this was 'not yet re-tested in SolidWorks'.",
+    "source": "output/f14d/motion/README.txt"
+   },
+   {
+    "what": "The final drawing comparisons still exceed the 0.1 m aim in places: 0.174 m at the forward fuselage side, 0.392 m at the nozzles in top view, 0.185 m at the wing in top view.",
+    "cause": "Where drawing and photos disagree the nose follows the photos (the drawing is 0.1 to 0.17 m too tall there); the drawing shows the older TF30 engine nozzles of the F-14A; the published wing chord is used instead of the drawn one.",
+    "fix": "Accepted and documented; no region got worse after the last surface redo. Camera-fitted comparisons with four photos were also computed (overlap scores 0.93 to 0.97).",
+    "source": "output/f14d/work/f8_overlay_table.json"
+   },
+   {
+    "what": "The job is unfinished: the showcase video was not assembled (ten photos and two 48-frame turntables exist), and stage 8 was not done: there is no functional check table, and the benchmark task and the five-jet comparison document still contain unfilled placeholders. The owner's verdict on the reworked surfaces is not recorded.",
+    "cause": "The owner asked to save and pause everything at 05:07 on 2026-12-10.",
+    "fix": "Everything was saved and closed; a continuation request was prepared but not launched. Resuming waits for the owner's word.",
+    "source": "output/f14d/build_comparison.md"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/f14d/01_showcase-landing-front-left.jpg",
+    "caption": "Showcase photo in landing configuration, seen from the front left: wings at 20 deg with slats and flaps down, landing gear down, black radome, drop tanks and missiles under the fuselage.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f14d/02_showcase-wings-swept-top.jpg",
+    "caption": "Showcase photo with the wings swept back to 68 deg and the gear up, seen from above. The fuselage top is light grey while wings and fins are dark grey: the boundary between the two paint colours was never cut on the fuselage.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f14d/03_showcase-underside-rear.jpg",
+    "caption": "Showcase photo of the underside from the rear with the wings swept: the two engine nozzles, closed gear doors, ventral fins, drop tanks and missiles.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f14d/04_landing-gear-down-close.jpg",
+    "caption": "Landing gear down, before painting: twin-wheel nose gear, a main gear leg with its open doors, and the stepped, faceted main gear well that was cut as the swept volume of the retracting gear.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f14d/05_motion-parked-oversweep.jpg",
+    "caption": "Last frame of the landing motion sequence: the aircraft parked on its gear with the wings in the 75 deg oversweep position. The title bar lists the state of every moving part.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f14d/06_failed-bumpy-nose-audit.jpg",
+    "caption": "The rejected first airframe: shaded view (top) and zebra-stripe view (bottom) of the nose from the side. The lumpy highlights, the wavy stripes and the deep belly under the cockpit are the defects the owner complained about.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/f14d/07_nose-after-rework.jpg",
+    "caption": "The same side view after the redo rounds: a shallower, smooth forward fuselage with continuous zebra stripes. The jagged patch at the right edge, under the glove, is the renderer fault that was tracked down in the next round.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/f14d/08_failed-traced-wing-tip.jpg",
+    "caption": "Wing tip of the rejected first wing seen from above: the tip outline was a long traced curve, so the leading edge looked bent instead of straight.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/f14d/09_failed-intake-render-artefacts.jpg",
+    "caption": "The picture that made a reviewer say the intake and glove underside 'looks broken': big flat triangles and a floating sheet. Most of it was a fault of the picture renderer, not of the model; the real defect was a stair-stepped wing-slot outline.",
+    "failed": true
+   }
+  ],
+  "files": [
+   "output/f14d/STATUS.md",
+   "output/f14d/build_comparison.md",
+   "output/f14d/BRIEF_COMMON.md",
+   "output/f14d/work/s6/stage6_history.txt",
+   "output/f14d/work/r4_engine_spacing.md",
+   "output/f14d/reference/supplement/supplement.md",
+   "output/f14d/reference/dimensions_used.md",
+   "output/f14d/panels/README.txt",
+   "output/f14d/panels/build_log.json",
+   "output/f14d/panels/tps_log.json",
+   "output/f14d/panels/c10_paint_log.json",
+   "output/f14d/motion/README.txt",
+   "output/f14d/showcase/README.txt",
+   "output/f14d/materials/m04_mass_gear_down.json",
+   "output/f14d/work/f8_overlay_table.json",
+   "output/f14d/work/f8_photo_dev.json",
+   "output/cfd/f14d_neutral_coarse/status.json",
+   "HANDOFF.md"
+  ]
+ },
+ {
+  "id": "typhoon",
+  "title": "Eurofighter Typhoon",
+  "kind": "aircraft",
+  "status": "finished",
+  "dates": "2026-12-08 to 2026-12-09",
+  "summary": "A 1:100 model of a Royal Saudi Air Force Eurofighter Typhoon (Tranche 2/3 single-seat), built by Rumh as one SolidWorks 2024 assembly of 121 components (61 different parts) with working canards, slats, flaperons, rudder, intake lip, airbrake, canopy, two opening engine nozzles, retracting landing gear and six missiles. It was the fourth jet of the series and was finished in a single pass: 4 h 55 min of working time between 18:34 on 2026-12-08 and 01:04 on 2026-12-09, with no rework stage asked for by the owner. Each airframe stage was checked against a calibrated line drawing, and the final model matches the published length, span and height (15.96 / 10.95 / 5.28 m) with drawing-outline deviations of about 0.10 m full size. A coarse OpenFOAM flow test, a 201-frame motion study and showcase pictures were made the same night; a larger Ansys Fluent test campaign followed on 2026-12-10 to 2026-12-11.",
+  "facts": [
+   [
+    "Subject and scale",
+    "Eurofighter Typhoon, Royal Saudi Air Force, Tranche 2/3 single-seat, 1:100 (1 model mm = 0.1 m full size)"
+   ],
+   [
+    "Programs",
+    "SolidWorks 2024 for the assembly; each skin part was first shaped in FreeCAD from drawing sections and brought in as a STEP file; OpenFOAM for the flow test"
+   ],
+   [
+    "Assembly",
+    "121 components, 317 mates (the constraints that hold parts together in a SolidWorks assembly), 0 mate errors"
+   ],
+   [
+    "Size against published",
+    "15.960 m long, 10.951 m span, 5.280 m high (published 15.96 / 10.95 / 5.28 m); wheelbase 4.180 m (published 4.18 m), main-wheel track 3.960 m"
+   ],
+   [
+    "Wing area",
+    "52.1 m2 against 50 m2 published (+4.2 %); the drawings themselves give about 52 m2"
+   ],
+   [
+    "Largest drawing-outline deviation (final)",
+    "side 0.098 m, top 0.098 m (0.150 m at the wingtip-pod outer edge), bottom 0.106 m (0.161 m at the pod edge), front 0.110 m, all full size"
+   ],
+   [
+    "Moving parts",
+    "14 hinged parts on pins, spindles or piano hinges with stop limits (2 canards, 4 slats, 4 flaperons, rudder, intake lip, airbrake, canopy), two nozzles with 12 petals and 12 seals each, 38 landing-gear parts, 2 Meteor + 2 AIM-120C + 2 IRIS-T missiles"
+   ],
+   [
+    "Mass and balance",
+    "65.99 g as a solid-filled model with materials on 61 of 61 parts; centre of gravity at 33.1 % of the mean aerodynamic chord (34.5 % on the published-area wing)"
+   ],
+   [
+    "Build time",
+    "4 h 55 min working time in 13 stages (5 h 12 min of clock time without the 22:40 to 23:58 usage-limit pause); about 13 min of that was rework inside stages"
+   ],
+   [
+    "Tool calls",
+    "328 logged tool calls, 41 of them failed (12.5 %)"
+   ],
+   [
+    "Simulations",
+    "Coarse OpenFOAM run (107 175 cells, 30 m/s, 4 deg): CL 0.186, CD 0.0445, L/D 4.2, Cm +0.0067; motion study of 201 frames with 0 problems; later an Ansys Fluent campaign of 12 cases plus a wing stress check (documented separately)"
+   ],
+   [
+    "Files made",
+    "SolidWorks parts and assembly (.SLDPRT / .SLDASM), STEP and STL of every part and of the whole aircraft, a one-solid simulation body, 10 pictures at 3840 x 2160, 4 motion videos and a 32.5 s showcase video (MP4)"
+   ]
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-08, before the start",
+    "what": "The Typhoon request waited in a queue behind the F-15SA rebuild. A hand-over script was set to start a fresh Rumh session for it as soon as the F-15SA job reported back."
+   },
+   {
+    "when": "Stage 0, 18:34 to 19:03 (5 min of work)",
+    "what": "Wrap-up check of the previous jet: the F-15SA was complete, but its last rebuild had left 58 files marked as changed; all 58 were saved and closed before the Typhoon began."
+   },
+   {
+    "when": "Stage 1, 18:36 to 19:00 (24 min)",
+    "what": "References first, by three helper agents in parallel and before any modelling: two line drawings calibrated on the 15.96 m length (9 views, 10 cross-sections), 30 photographs, and the manufacturer's published data. No control-surface travel was found published anywhere."
+   },
+   {
+    "when": "19:01 to 19:15 (14 min, not a build stage)",
+    "what": "A helper agent collected the stage times of the three earlier jets for the later comparison."
+   },
+   {
+    "when": "Stage 1b, 19:15 to 19:35 (20 min)",
+    "what": "Fuselage with chin intake and a separate moving lower intake lip: a smooth FreeCAD loft through 19 sections, imported into SolidWorks as one light solid (0.64 MB STEP, 32 692.5 mm3). An overlay tool compared it with the drawing: side 0.092, top 0.070, bottom 0.073, front 0.076 m largest deviation."
+   },
+   {
+    "when": "Stage 2, 19:35 to 20:11 (36 min)",
+    "what": "Delta wing with wingtip pod, inboard and outboard slats and flaperons, first assembly with mirrored right-hand parts. Span 10.951 m; wing overlay 0.098 m in top view away from the pod edge."
+   },
+   {
+    "when": "Stage 3, 20:11 to 20:30 (19 min)",
+    "what": "Fin, rudder and all-moving canards on spindles; the canard root was shaped to keep a running gap of at least 0.0648 mm to the fuselage over the whole -50 to +20 deg travel. Length 15.960 m; 16 components, 45 mates, no interference."
+   },
+   {
+    "when": "Stage 4, 20:32 to 20:55 (23 min)",
+    "what": "Glass canopy with a fixed windscreen, two working EJ200 nozzles (the earlier jets' nozzle part set scaled by 0.88), spine airbrake and tail cone. 71 components, 210 mates, 0 errors."
+   },
+   {
+    "when": "Stage 5, 20:57 to 21:45 (48 min)",
+    "what": "Real hinges with stop limits for 14 moving parts, pins and piano hinges, six missiles on ejector units and pylons, and a posing tool (named poses such as landing, take-off, full roll). Every stop held in the sweeps and no interference at neutral or at either extreme pose. 83 components, 234 mates."
+   },
+   {
+    "when": "Stage 6, 21:46 to 22:40 (54 min)",
+    "what": "Landing gear of 38 parts with wells, flush doors and a retraction sequence: nose gear swings rearward 130 deg, main gear inward 95 deg with the wheels lying flat. Checked clean at 0, 25, 50, 85 and 100 % retraction. 121 components, 317 mates; height 5.280 m."
+   },
+   {
+    "when": "22:40 to 23:58",
+    "what": "The job was stopped by the usage limit. On resume all files of stages 0 to 6 were found saved (22:38 to 22:40) and work continued at stage 7; the pause is not counted."
+   },
+   {
+    "when": "Stage 7a, 23:58 to 00:02 (4 min)",
+    "what": "Materials on 61 of 61 parts (carbon-fibre composite skins, titanium canards, aluminium-lithium slats, acrylic canopy, Inconel nozzles, steel gear), mass 65.99 g and centre of gravity."
+   },
+   {
+    "when": "Stage 7b, 00:02 to 00:08 (6 min; the flow run finished at 00:12)",
+    "what": "All parts united into one solid in 66 s for simulation, and a coarse OpenFOAM run at 30 m/s and 4 deg angle of attack: CL 0.186, CD 0.0445, L/D 4.2, Cm +0.0067."
+   },
+   {
+    "when": "Stage 7c, 00:08 to 00:23 (15 min)",
+    "what": "Panel lines (6 split-line features), RSAF grey paint with darker blotches, radome and the Saudi flag on the fin, and a motion study of 201 frames in three sequences (gear up, flight controls, landing) with 0 problems; four videos."
+   },
+   {
+    "when": "Stage 7d, 00:23 to 00:29 (6 min)",
+    "what": "Showcase: 10 pictures at 3840 x 2160 and two turntables. The fin and blotches first rendered almost black; the colours were re-lit (2 min of rework)."
+   },
+   {
+    "when": "Stage 8, 00:29 to 01:04 (35 min)",
+    "what": "Final overlays on the drawing and on six photographs, functional check table (18 rows, all pass), exports, showcase video and the four-jet comparison. A canard that drifted during gear-only moves was found and fixed in the posing tool (8 min of rework, two gear sequences re-rendered)."
+   },
+   {
+    "when": "2026-12-09, 01:04",
+    "what": "End of the build. The session notes of that night record it as finished at 01:05 after 4 h 55 min with no rework; Rumh was paused at about 01:40 on the owner's request with the next jet (F-14D) only just started."
+   },
+   {
+    "when": "2026-12-10 20:49 to 2026-12-11 02:42",
+    "what": "Ansys Fluent test campaign on the full-size model: 12 cases (angle-of-attack sweep 0 to 30 deg at Mach 0.25, a sideslip case, Mach 0.85, Mach 1.2 and Mach 1.6) and a 9 g wing-box stress check in Ansys Mechanical. It is documented in the simulation section of this site."
+   }
+  ],
+  "failures": [
+   {
+    "what": "Before the Typhoon could start, the previous jet (F-15SA) was found with 58 files still marked as changed after its final rebuild.",
+    "cause": "The forced rebuild flags documents as changed although no geometry changed (volume within 0.005 mm3).",
+    "fix": "All 58 files were saved (0 failed) and every document closed. Three items of that earlier job (fuselage camouflage, smooth skin swap, one-solid part with stores) were left as documented limits and not redone.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "No control-surface travel for the Typhoon was found in any published source.",
+    "cause": "The data is not published.",
+    "fix": "Every travel in the model is an estimate (canards -50 to +20 deg, flaperons +/-25, slats 0 to 20, rudder +/-30, intake lip 0 to 25, airbrake 60, canopy 50 deg) and is listed as an open decision for the owner.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The two reference drawings give a span of 11.0 to 11.2 m, 0.7 to 2.3 % more than the published 10.95 m, and a leading-edge sweep of 52 deg against 53 deg published.",
+    "cause": "The drawings and the manufacturer figures disagree.",
+    "fix": "Rule set before modelling: the manufacturer number wins for overall size, the drawing gives the shape. Result: the wing overlay shows 0.150 m (top) and 0.161 m (bottom) at the wingtip-pod outer edge, and the wing area is 52.1 m2 against 50 m2 published (+4.2 %). Accepted and listed as an open decision.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The first fuselage trial did not match the side drawing: the overlay reported a largest deviation of 1.14 m (95 % of points within 0.15 m), with the flagged points along the fin-root fairing on the spine.",
+    "cause": "Not recorded for this trial as a whole; the recorded fuselage mistakes are the next four items.",
+    "fix": "Four trials were made between 19:26 and 19:30: largest deviation 1.14, 0.93, 0.89 and 0.89 m, with 95 % of points within 0.15, 0.095, 0.066 and 0.055 m. The remaining large point sat at x 13.75 m, inside the band under the fin that the final fuselage comparison leaves out; the SolidWorks part then measured 0.092 m largest and 0.054 m for 95 %.",
+    "source": "output/typhoon/work/fus1_dev.json"
+   },
+   {
+    "what": "The fuselage loft bulged below the belly line at the intake.",
+    "cause": "A cubic loft between a forebody section and a box-shaped intake section overshoots.",
+    "fix": "The loft was kept inside the intake box in that region. Worked.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The intake box was 0.19 m too wide in plan view at its mouth.",
+    "cause": "Not recorded.",
+    "fix": "The box was narrowed at the front.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The two intake duct pockets would have cut through the intake side walls at the raked mouth.",
+    "cause": "The pockets were first sized independently of the box walls.",
+    "fix": "The pockets were made from the intake box itself, shrunk by the 0.6 mm wall thickness.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "A fillet on the fin-root fairing failed in FreeCAD with the error 'StdFail_NotDone'.",
+    "cause": "FreeCAD's fillet operation could not be built on that shape (no further cause recorded).",
+    "fix": "The fairing was built as a loft of rounded sections instead.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The overlay tool could not read its region file.",
+    "cause": "The file had been written by PowerShell with a byte-order mark at the start.",
+    "fix": "The overlay tool now reads the file in a way that accepts the mark.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The front-view drawing has an uncertain vertical position.",
+    "cause": "Its reference row came from the fin top (3.56 m) and is uncertain.",
+    "fix": "The front view was fitted 0.10 m down for all comparisons; kept as an open decision.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "FreeCAD reported wrong volume and area for the wing loft: an end cap of 340 mm2 for a 184 mm2 section, and 3 941 mm3 for a body that is really 3 058 mm3.",
+    "cause": "FreeCAD's own volume and area calculation is wrong for interpolated spline lofts; the geometry itself was right (checked by slices and mesh volume).",
+    "fix": "Volumes are now taken from a fine mesh of the body. Recorded as a lesson.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The slat pieces swallowed the nose of the wingtip pod.",
+    "cause": "The slat end planes are square to the swept hinge line and reached 2.5 mm further outboard at the leading edge.",
+    "fix": "The hinge-axis ends were moved inboard and a zone around the pod was kept out of the slat regions.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The wing build timed out (over 300 s).",
+    "cause": "The wingtip pod had been made as a revolved body stretched with a geometry transform, which is slow.",
+    "fix": "The pod was rebuilt as a loft of elliptical sections.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "With 1 deg of anhedral the wing tip sat 0.15 m too low against the front-view drawing.",
+    "cause": "The chosen anhedral did not match the drawing.",
+    "fix": "Anhedral set to 0, with 4 deg of washout and tip camber instead. Photos suggest 0 to 2 deg, so it stays an open decision.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The gap between the inboard and outboard flaperon showed as a notch in the trailing edge in the plan overlay.",
+    "cause": "The split gap of 0.3 mm (model) was too wide.",
+    "fix": "Reduced to 0.2 mm.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "A PowerShell command that edits a script file in place was refused by Rumh's own permission check in stages 2, 4 and 6, and in stage 8 a command comparing old and new video frames was refused and never run.",
+    "cause": "The check misread the commands as touching a 'private settings file'.",
+    "fix": "The same edits were made with the file editor each time. The frame comparison was skipped; the frames were re-rendered anyway. The misreading itself is not recorded as fixed.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "A SolidWorks script call to 'CreateSelectData' failed.",
+    "cause": "In this programming interface it is a property, not a method.",
+    "fix": "Recorded as a note for later scripts; the exact change is not recorded.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The front-view wing overlay shows 0.110 m at an under-wing fairing.",
+    "cause": "The drawing shows a pylon or actuator fairing under the wing that the model does not have.",
+    "fix": "Not modelled; accepted and reported as the largest front-view deviation.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The first fin undershot the drawn trailing edge by 0.3 m between 2.9 and 3.1 m height.",
+    "cause": "One smooth loft through all 9 fin sections wiggled because of the short tip sections.",
+    "fix": "The fin was split into a body loft and a tip loft.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The fin loft overshot the trailing-edge corner to 15.99 m, past the published length.",
+    "cause": "Loft overshoot at the corner.",
+    "fix": "Clipped at 15.96 m.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The first canard root build timed out (over 300 s).",
+    "cause": "It fused 29 rotated copies of the fuselage to find the clearance shape over the canard's travel.",
+    "fix": "Replaced by sampling the fuselage half-width on 81 slices and cutting the canard with one spline surface: 32 s.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The canard sat too high: the front view showed a 0.13 m mismatch with the pivot at 0.20 m height.",
+    "cause": "The side and front drawings disagree by 0.13 m about the canard height.",
+    "fix": "The pivot was moved to 0.16 m (splitting the difference) and the pivot axis in the fuselage was re-made. Open decision.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "A STEP import through the SolidWorks script runner failed.",
+    "cause": "The file path was written with forward slashes.",
+    "fix": "Not recorded beyond the note (the imports that followed worked).",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "SolidWorks documents come back marked as changed after every rebuild even with no geometry change.",
+    "cause": "SolidWorks behaviour.",
+    "fix": "After each stage everything is saved and then all documents are closed at once straight after the save.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The canopy collided when opening: its rear frame moved down into the spine (0.23 mm3 overlap at 50 deg) and towards the airbrake, and its front frame touched the windscreen (0.0002 mm3 at 2 deg).",
+    "cause": "The hinge was first placed at the canopy's rear-bottom corner.",
+    "fix": "Hinge moved to the rear top and the joint between windscreen and canopy made a cylinder about the hinge axis with a 0.05 mm gap: clean from 0 to 60 deg.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The first airbrake panel ran down the steep shoulders of the spine to 0.84 m height.",
+    "cause": "The panel box was too wide (half width 3.6 mm model).",
+    "fix": "Narrowed to a half width of 3.0 mm.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "Cutting the nozzle recesses left two slivers of 0.1 mm3 between the two nozzle bodies.",
+    "cause": "Leftover material from the cut.",
+    "fix": "Removed together with the cut, leaving one body.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "SolidWorks refused to join bodies when a main body and tool bodies were given.",
+    "cause": "Its combine-add feature wants no main body and all bodies listed as tools.",
+    "fix": "The call was changed accordingly.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "Setting the colour of imported bodies through the feature returned False.",
+    "cause": "The feature-level colour call does not work on imported body features.",
+    "fix": "Colours were set face by face instead.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The canopy overlay shows 0.10 to 0.11 m at two points.",
+    "cause": "They are the ends of the compared region: a small drawn fitting at the windscreen base and the canopy-to-spine junction.",
+    "fix": "Accepted; the canopy outline itself is within 0.04 m.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The nozzle size is a compromise: exit diameter 0.52 m closed to 0.77 m open.",
+    "cause": "The drawing shows about 0.70 m while the published estimates are 0.55 / 0.80 m.",
+    "fix": "The earlier jets' nozzle set was scaled by 0.88; left as an open decision.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "When the assembly was opened for stage 5 the canopy and windscreen were switched off (suppressed).",
+    "cause": "Two never-saved documents with the same titles, left over from stage 4, blocked the real files (open error 65536: a file with the same title is already open).",
+    "fix": "The leftover documents were closed and the two components switched back on.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "A SolidWorks body-intersection test returned nothing, so the script could not tell which body to add a hinge lug to.",
+    "cause": "The call does not return results in this programming interface.",
+    "fix": "The main body is chosen by name or as the largest body.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "A join step could not find its body.",
+    "cause": "SolidWorks renames the main body after each combine.",
+    "fix": "The script looks up the renamed body before the next step.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "Adding the canopy hinge lugs to the fuselage failed.",
+    "cause": "Their web was at hinge height, 0.4 mm above the deck, so it did not touch the fuselage.",
+    "fix": "Replaced by a post rising from the spine behind the canopy.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The intake-lip hinge pin stuck out of the 0.13 mm thick intake wall.",
+    "cause": "The pin was made too long (half length 9.0 mm).",
+    "fix": "Shortened to 8.74 mm.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The intake lip could not swing freely: its sides swept into the rounded lower corners of the intake box (0.03 to 0.12 mm3 at 5 to 25 deg).",
+    "cause": "The lip was exactly the material removed from the fuselage, with zero gap.",
+    "fix": "First the lip was trimmed behind its hinge and its sides shaved; then a relief was cut into the fuselage from the lip's swept positions (-0.26 mm3). No contact inside the travel afterwards.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The first calculation of that swept relief timed out (over 300 s).",
+    "cause": "0.5 deg steps over the whole lip and fuselage.",
+    "fix": "1.25 deg steps on two small clipped windows; fast.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The script that mirrors parts to the right-hand side crashed after making the right outer pylon.",
+    "cause": "It assumed the right wing was one of the parts being mirrored in that run.",
+    "fix": "The script was patched and the right pylon was mated by the missile script.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The IRIS-T missile's upper strakes touched the outboard slat at 20 deg (0.0022 mm3).",
+    "cause": "The missile hung too close under the slat.",
+    "fix": "The launcher rail got an adapter 0.5 mm lower and the missiles were moved down 0.5 mm.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The intake lip and canopy show small contacts (up to 0.082 mm3) at 0.05 deg beyond their closed stop.",
+    "cause": "Both parts sit flush with zero gap by design.",
+    "fix": "Accepted: no contact at 0 deg or anywhere inside the travel.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The fuselage missiles hang on ejector units below the fuselage instead of sitting half-sunk in troughs, so the forward missiles are 0.08 to 0.15 m lower than on the real aircraft.",
+    "cause": "Troughs would cut into the intake duct walls beside the forward stations.",
+    "fix": "Left as a limit and open decision. Meteor missiles on the forward stations are also not confirmed for the RSAF; an all-AIM-120C alternative fits the same ejectors.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The hinge knuckles of canopy, airbrake and slats stand 0.012 to 0.015 m proud of the skin.",
+    "cause": "They are real piano hinges on the surface.",
+    "fix": "Accepted as visible fittings.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The main wheel swept through the tail of the forward Meteor missile at 60 to 75 % retraction.",
+    "cause": "The first main-gear station (x 9.42 m) was too far forward.",
+    "fix": "Main and nose gear moved 0.14 m further aft; they end 0.17 to 0.20 m aft of where a photo puts them.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The stowed main tyre poked 0.3 mm through the closed bay door.",
+    "cause": "The lower fuselage side is steep there.",
+    "fix": "The leg pivot was moved 0.5 mm up and 0.2 mm inboard, which reduced the track from 4.00 to 3.96 m.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The nose-gear brace knee and actuator hit the stowed nose tyre.",
+    "cause": "They lay in the tyre's plane.",
+    "fix": "Moved outboard to 1.3 to 1.45 mm (model) from the centre line.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The nose lower brace could not be limited by one stop.",
+    "cause": "Its travel crossed 180 deg.",
+    "fix": "The knee was put on the other side (travel -11 to +3 deg).",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The main-gear torque links met the actuator with the gear up.",
+    "cause": "Not recorded beyond the clash.",
+    "fix": "The actuator's top pivot was moved outboard into the wing.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The first gear check found the main actuator top pins inside the wing with no hole for them.",
+    "cause": "The bores had not been cut.",
+    "fix": "Bores were cut in the wing.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The part STL files could not be used for the offline gear design.",
+    "cause": "SolidWorks moves exported part STLs into positive coordinates.",
+    "fix": "Fuselage and wing were exported again in model axes.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "An inside/outside test gave false hits on the centre plane.",
+    "cause": "It used the wrong grid cell at z = 0.",
+    "fix": "Not recorded beyond the note.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The nose-gear skin door came out as two pieces that do not touch.",
+    "cause": "The door is two skin pieces split at x 6.40 m.",
+    "fix": "Kept as one part with two bodies.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The model stands level, while photos show the real jet about 1.5 to 2 deg nose-up with a longer nose leg (intake bottom to nose axle 0.49 m in the model against about 0.9 to 1.1 m in photos).",
+    "cause": "The published height of 5.28 m was kept with a level stance.",
+    "fix": "Not changed; open decision (a nose leg 0.1 to 0.15 m longer would give 5.39 m height).",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "Smaller gear limits left as they are: main bay doors closed with the gear down (a hanging door would touch the ground), an open notch of 0.17 x 0.27 m in the wing underside beside each leg pivot with the gear up, nose-bay walls visible inside the intake mouths, and the nose wheel dipping 0.02 m below the ground line early in the retraction.",
+    "cause": "Design choices and simplifications of the 1:100 gear.",
+    "fix": "Accepted and listed as open decisions.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The job stopped at 22:40.",
+    "cause": "The usage limit of the AI subscription was reached.",
+    "fix": "It resumed at 23:58; everything up to stage 6 had been saved at 22:38 to 22:40, so nothing was lost. The 78 minutes are not counted.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "SolidWorks' own STL export of the one-solid simulation body lost the forebody: the mesh started at x 22 mm although the solid is complete.",
+    "cause": "Not recorded (it happened with both custom and fine export settings).",
+    "fix": "The body was meshed from its STEP file in FreeCAD instead: watertight, volume -0.02 % against SolidWorks. The bad STL files are kept only as evidence. About 3 min of rework.",
+    "source": "output/typhoon/simulation/README.md"
+   },
+   {
+    "what": "The first coarse flow run gave wrong moments (a pitching-moment coefficient of 30.38 in the first run against 0.0067 in the rerun).",
+    "cause": "The moment reference point was given in metres in a file whose axes are in millimetres.",
+    "fix": "Rerun with the point corrected; the forces were the same in both runs.",
+    "source": "output/typhoon/simulation/README.md"
+   },
+   {
+    "what": "Four touching parts blocked the union into one solid.",
+    "cause": "Parts that touch exactly do not unite cleanly.",
+    "fix": "They were nudged by 0.002 to 0.01 mm; the union of 42 parts then took 66 s.",
+    "source": "output/typhoon/simulation/README.md"
+   },
+   {
+    "what": "The coarse flow result is only a rough test: wall resolution y+ of 32 to 11 200, some mesh cells skewed above 4, and small side forces on a symmetric case (CY -0.005).",
+    "cause": "A coarse mesh of 107 175 cells.",
+    "fix": "Stated as a limit: skin friction is not trustworthy. No finer OpenFOAM run was made in this build.",
+    "source": "output/typhoon/simulation/README.md"
+   },
+   {
+    "what": "In the first showcase renders the fin and the paint blotches came out almost black beside the fuselage.",
+    "cause": "The face colours had been written with an ambient light value of 0.6 while the body colours carry 1.0.",
+    "fix": "Every face colour was re-lit with the body's lighting values (removing the face colour was refused by SolidWorks; re-lighting worked). About 2 min of rework.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The flight-controls motion sequence was rendered at 00:17 to 00:20, before that lighting fix (00:23 to 00:29), and its frames still show the dark fin and radome.",
+    "cause": "Only the gear-up and landing sequences were re-rendered later.",
+    "fix": "Not recorded.",
+    "source": "output/typhoon/motion/controls_0051.png"
+   },
+   {
+    "what": "No RSAF roundels, titles or serial numbers on the model.",
+    "cause": "Wing roundels need different geometry on the left and right wing, which are one part with a mirrored version; RSAF photos show none on the fuselage sides.",
+    "fix": "Left out; open decision.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The centre of gravity (33 to 35 % of the mean chord) is that of a solid-filled model, tail-heavy against the real jet.",
+    "cause": "Engines, fuel and avionics are not represented; no published range exists to compare with.",
+    "fix": "Stated as a limit.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "A request to move only the landing gear let the left canard drift to -4.37 deg and the left inboard slat to -0.05 deg.",
+    "cause": "Surfaces held only by limit mates are free inside their range when the gear move re-solves the assembly, and only the surfaces asked for were checked.",
+    "fix": "The posing tool now measures every surface before a gear move and writes it back afterwards; gear up and down re-checked with all surfaces at 0.000. The gear-up and landing sequences were re-rendered and every video rebuilt. 8 min of rework.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "The overlays on six photographs show larger differences than the drawing overlays: largest 0.10 to 0.34 m, 95 % within 0.06 to 0.21 m.",
+    "cause": "Mostly things in the photos (deflected canards, an idle nozzle, heat haze, an outline-detection slip at the canopy rear), plus three real model items: the fuel-vent pipe at the fin root is missing (about 0.3 m), the fin-tip rear corner is about 0.10 to 0.12 m low against photos, and the gear may sit 0.25 to 0.5 m short against taxi photos.",
+    "fix": "Not changed; the vent pipe and the blade antenna under the nose (0.18 m in the side overlay) are listed as not modelled.",
+    "source": "output/typhoon/STATUS.md"
+   },
+   {
+    "what": "Compared with the previous jet's first pass, this first pass was 1.29 times slower (4 h 55 min against 3 h 48 min); the wing took 36 min against 5, the tails 19 against 5 and the final checks 35 against 9.",
+    "cause": "Each part was built from drawing sections and checked against the drawing in its own stage, with new kinds of parts and two FreeCAD timeouts; the final stage waited 17 min for the photo overlays.",
+    "fix": "Accepted: the previous jet's quick first pass needed 14 h 15 min of rework afterwards, the Typhoon none.",
+    "source": "output/typhoon/build_comparison.md"
+   },
+   {
+    "what": "In the later Ansys Fluent campaign the first two subsonic runs showed spurious fast blobs in the wake and force swings of +/-13 %.",
+    "cause": "They used the pressure-based coupled solver.",
+    "fix": "Both were repeated with the density-based solver, which was then used for all 12 cases.",
+    "source": "output/cfd/typhoon_test_campaign/results/results_summary.txt"
+   },
+   {
+    "what": "The 9 g wing stress check of that campaign did not pass: peak stress 421 MPa at limit load and 631 MPa at ultimate load against an assumed allowable of 300 MPa (margin factor 0.48).",
+    "cause": "The wing-box skin and spar sizes are assumptions, not Typhoon data.",
+    "fix": "Reported as it is, with the note that it tests an assumed box, not the real aircraft.",
+    "source": "output/cfd/typhoon_test_campaign/results/results_summary.txt"
+   },
+   {
+    "what": "Several planned tests of the campaign were not run: control-surface effectiveness, dynamic stability, intake and engine-jet effects, and mesh independence.",
+    "cause": "Time (each deflection needs a new export and mesh, about 45 min) and the student licence limit of about 1 million cells.",
+    "fix": "Listed as not run with the reason in the test programme.",
+    "source": "output/cfd/typhoon_test_campaign/results/Typhoon_test_programme.txt"
+   }
+  ],
+  "images": [
+   {
+    "src": "docs/img/typhoon/01_showcase-landing-front-left.jpg",
+    "caption": "The finished model in landing configuration, seen from the front left: gear down, slats drooped, missiles under the fuselage and wing, smoky gold canopy glass, RSAF grey paint with panel lines and the Saudi flag on the fin.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon/02_showcase-landing-rear-left.jpg",
+    "caption": "Landing configuration from the rear left: the two nozzles with their 12 petals each, flaperons down, canards deflected and the wingtip pods.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon/03_showcase-clean-underside.jpg",
+    "caption": "Gear up, seen from below and behind: flush gear doors, two Meteor and two AIM-120C missiles on ejector units under the fuselage and an IRIS-T on each outer wing pylon.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon/04_fuselage-first-trial-overlay.jpg",
+    "caption": "The first fuselage trial (red) laid over the public-domain side drawing (green). The tool reports a largest deviation of 1.14 m and flags points of 0.43 to 1.14 m along the fin-root fairing; three more trials followed before the part was accepted at 0.092 m.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/typhoon/05_chin-intake-and-lip.jpg",
+    "caption": "Stage 1b check render of the chin intake from below: the box-shaped intake with its central splitter and the separate moving lower lip (orange).",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon/06_final-overlay-top.jpg",
+    "caption": "Final airframe (red) over the top-view drawing (green), whole outline. The only large differences are things the drawing shows and the model does not carry: an under-wing drop tank and a wing missile (1.03 m). Part by part the largest top-view deviation is 0.098 m, or 0.150 m at the wingtip-pod edge where the model follows the published span.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon/07_gear-down-underside.jpg",
+    "caption": "Shaded check render from the landing-gear stage, seen from below with the gear down: the nose wheel behind the chin intake, the two main wheels under the wing roots and the missiles on their carriers. The nose is cut off by the camera in this render.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon/08_gear-frame-before-after-fix.jpg",
+    "caption": "The same frame of the gear-up sequence before and after two fixes. Left: the first render, with fin, blotch and radome almost black because of the wrong colour lighting; this is also the sequence in which the left canard drifted to -4.37 deg during the gear move. Right: re-rendered after the lighting fix and the posing-tool fix.",
+    "failed": true
+   },
+   {
+    "src": "docs/img/typhoon/09_landing-roll-motion-frame.jpg",
+    "caption": "Last frame of the landing motion sequence: gear down, canards turned 50 deg leading-edge down as ground brakes, airbrake open 60 deg, slats 20 deg, intake lip 25 deg, nozzles at idle.",
+    "failed": false
+   },
+   {
+    "src": "docs/img/typhoon/10_coarse-cfd-convergence.jpg",
+    "caption": "Convergence of the coarse OpenFOAM run on the one-solid body (4 deg angle of attack, 30 m/s): lift, drag and side-force coefficients settle within about 50 iterations and the residuals drop by three orders or more over 500 iterations.",
+    "failed": false
+   }
+  ],
+  "files": [
+   "output/typhoon/STATUS.md",
+   "output/typhoon/build_comparison.md",
+   "output/typhoon/functional_check.md",
+   "output/typhoon/BRIEF_COMMON.md",
+   "output/typhoon/simulation/README.md",
+   "output/typhoon/reference/references.md",
+   "output/typhoon/reference/published_data.md",
+   "output/typhoon/showcase/photos",
+   "output/typhoon/showcase/typhoon_showcase.mp4",
+   "output/typhoon/motion/typhoon_motion_all_sequences.mp4",
+   "output/typhoon/renders",
+   "output/cad/typhoon.SLDASM",
+   "output/cfd/typhoon_neutral_coarse_cg2/status.json",
+   "output/cfd/typhoon_test_campaign/results/results_summary.txt",
+   "HANDOFF.md"
+  ]
+ }
+]
